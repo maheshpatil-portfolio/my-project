@@ -315,7 +315,7 @@ figcaption { margin-top: .6rem; font-size: .85rem; color: var(--muted); }
   .services, .info-grid { grid-template-columns: 1fr; }
   .hero-facts { grid-template-columns: 1fr 1fr; gap: 1.1rem 1rem; padding: 1.1rem; }
   .hero-links { grid-column: 1 / -1; }
-  .hero-script { right: 0; }
+  .hero-script { right: 0; font-size: .58em; }
   .title-block { padding-right: 1.5em; }
   .job { grid-template-columns: 1fr; padding: 1.3rem; }
   .job-head > div, .job ul { grid-column: 1; }

@@ -8,11 +8,11 @@
 
   document.querySelectorAll("[data-site]").forEach((el) => { if (SITE[el.dataset.site]) el.textContent = SITE[el.dataset.site]; });
   $("#year").textContent = new Date().getFullYear();
-  if (typeof PROJECTS !== "undefined" && !PROJECTS.length) {
-    document.querySelectorAll('a[href="index.html#work"]').forEach((a) => {
-      if (a.closest(".nav-links")) a.hidden = true; else a.href = "index.html#case-studies";
-    });
-  }
+  // "More work" in the menu: shown only when the home page has category work (or placeholders) to show
+  const hasMore = (typeof CATEGORIES === "undefined" ? [] : CATEGORIES)
+    .some((c) => (c.items || []).length || (SITE.showPlaceholders && (c.placeholders || []).length));
+  const navMore = $("#nav-more");
+  if (navMore) navMore.hidden = !hasMore;
   const toggle = $(".nav-toggle"), links = $(".nav-links");
   toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", links.classList.toggle("open")));
 
