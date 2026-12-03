@@ -54,6 +54,7 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 - After every push: wait for the live site to match (`curl` js/data.js vs local), then check it in Playwright via the proxy.
 
 ## Decisions (newest first)
+- 2026-12-03 — Owner kept seeing old styles (browser cache). CSS/JS links in index.html and project.html now carry `?v=<date>`; **bump that value whenever css/ or js/ files change** so visitors get the new files.
 - 2026-12-03 — Owner asked for consistent padding: the menu bar now uses the same left/right edges as the page content (`.nav` padding matches `.wrap`), the big name is optically aligned to the left edge, and the handwritten word ends at the end of the name.
 - 2026-12-03 — Owner drops exported designs in `uploads/` (see `uploads/README.md` for folder + file names; `notes.txt` per folder gives photo source / brand). Claude pulls, converts to WebP into `assets/images/...`, adds to `js/data.js`, then can delete the originals from `uploads/`.
 - 2026-12-03 — Live-site check (owner asked): no errors, no broken images, no sideways scroll. Fixed: link preview (`og:` tags + `assets/images/share-card.jpg`, a simple name card using the Kesar Lane "Scent of a memory" post; regenerate it when that post is replaced), tab icon (`favicon.svg`), "More work" link on project pages (`#nav-more` in project.html, shown by case.js when categories have items or placeholders), bigger handwritten word on phone. Still open (owner): finish real designs, updated CV PDF, LinkedIn link, say "hide placeholders" before sharing.
