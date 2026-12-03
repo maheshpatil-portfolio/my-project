@@ -54,6 +54,7 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 - After every push: wait for the live site to match (`curl` js/data.js vs local), then check it in Playwright via the proxy.
 
 ## Decisions (newest first)
+- 2026-12-03 — Owner: hero looked off-centre (name stopped short of the right edge). The big name is now sized from the content width (`16cqw` on `.hero-name`, container = `.hero > .wrap`) so it runs edge to edge, matching the menu and info panel on every screen size.
 - 2026-12-03 — Owner kept seeing old styles (browser cache). CSS/JS links in index.html and project.html now carry `?v=<date>`; **bump that value whenever css/ or js/ files change** so visitors get the new files.
 - 2026-12-03 — Owner asked for consistent padding: the menu bar now uses the same left/right edges as the page content (`.nav` padding matches `.wrap`), the big name is optically aligned to the left edge, and the handwritten word ends at the end of the name.
 - 2026-12-03 — Owner drops exported designs in `uploads/` (see `uploads/README.md` for folder + file names; `notes.txt` per folder gives photo source / brand). Claude pulls, converts to WebP into `assets/images/...`, adds to `js/data.js`, then can delete the originals from `uploads/`.
