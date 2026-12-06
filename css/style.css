@@ -419,3 +419,27 @@ body.viewer-open { overflow: hidden; }
 .brands-list.logos li:hover img { opacity: 1; }
 .brands:has(.logos) { align-items: center; }
 @media (max-width: 700px) { .brands-list.logos { gap: 1rem 1.8rem; } .brands-list.logos img { height: calc(var(--h) * .8); } }
+
+/* Hero facts with icons */
+.hero-facts > div { display: grid; grid-template-columns: auto 1fr; column-gap: .8rem; align-content: start; }
+.hero-facts > div > dt, .hero-facts > div > dd { grid-column: 2; }
+.hf-ic { grid-row: 1 / span 2; align-self: center; width: 2.5rem; height: 2.5rem; border-radius: .8rem; display: grid; place-items: center; background: rgba(232,149,47,.12); border: 1px solid rgba(232,149,47,.28); }
+.hf-ic svg, .ln-ic { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hf-ic svg { width: 1.15rem; height: 1.15rem; }
+.hero-facts .link { display: inline-flex; align-items: center; gap: .4rem; }
+.ln-ic { width: 1em; height: 1em; flex: none; }
+@media (max-width: 700px) { .hf-ic { width: 2.1rem; height: 2.1rem; border-radius: .65rem; } .hf-ic svg { width: 1rem; height: 1rem; } .hero-facts > div { column-gap: .6rem; } }
+.hf-ic { align-self: start; margin-top: .1rem; }
+.hero-facts dd { hyphens: none; }
+.hero-links dd { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+.hero-links .link { white-space: nowrap; }
+@media (min-width: 1200px) { .hero-facts { grid-template-columns: repeat(4, auto); justify-content: space-between; } }
+@media (min-width: 701px) and (max-width: 1199px) { .hero-facts { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) { .hero-facts { grid-template-columns: 1fr; gap: 1rem; } }
+/* Logos span the full content width, edge to edge */
+.brands:has(.logos) { display: block; }
+.brands:has(.logos) > :first-child { display: block; margin-bottom: 1.1rem; }
+.brands-list.logos { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 1.5rem; width: 100%; }
+@media (max-width: 700px) {
+  .brands-list.logos { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; row-gap: 1.4rem; }
+}
