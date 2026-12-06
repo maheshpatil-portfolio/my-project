@@ -1,0 +1,46 @@
+KIRO ONE – 60 s product film · Production notes (v2)
+
+DELIVERED
+- KIRO-ONE-v2.mp4 ............ 1920x1080, 30 fps, exactly 60.0 s (1,800 frames), H.264 + AAC 48 kHz
+- audio/kiro-mix.wav ........ full mix, -13.9 LUFS integrated, -1.4 dBTP true peak
+- audio/kiro-music.wav ...... music stem
+- audio/kiro-sfx.wav ........ sound-effects stem
+- audio/audio.py ............ the source that generates both stems (edit timings/notes and re-run)
+- Build-KIRO-ONE-Project.jsx  builds the After Effects project (see README.txt)
+- frames/ ................... the 17 scene plates (cleaned versions)
+
+AUDIO LICENSING
+- All music and sound effects are ORIGINAL, synthesised from code by Claude for this project.
+  No samples, loops or third-party recordings were used. Free to use in your portfolio and online.
+- Music: 100 BPM, A-minor colour (Am9 – Fmaj7 – Cmaj7 – G6). Drop lands on 6.0 s (product reveal).
+  Half-time pulse during the demos, full groove from 29 s, lift at 45 s, resolves at 54 s,
+  three-note bell "sonic signature" (A–E–A) on the logo at 55.2 s.
+- SFX are synced to the picture: ring roll, match-cut flash, headlight flicker and hum, light sweep,
+  dashboard ticks, orange wipe, battery-cell blips, motor whine, brake deceleration, regen sparkle,
+  X-ray scan, whip transitions, acceleration whine with counter ticks, plug clunk, charging steps,
+  phone taps / lock / pin drop, leaf shimmer and rustle, card thumps, logo whoosh.
+- Honest limit: synthesised audio is clean but simpler than a composer's track. For a stronger
+  result, swap the music stem for a licensed track (e.g. Artlist / Musicbed / Epidemic Sound) and
+  keep the SFX stem.
+
+PICTURE – CHANGES IN v2
+- Re-timed to your approved timeline, exactly 60 s.
+- On-screen text updated to your brief (Visible from 200 m · Speed. Range. Navigation. ·
+  Silent. No belts. No oil. · Regenerative braking · Room for a full-face helmet ·
+  0–40 km/h in 3.2 seconds · Full charge in 4 hours · Check. Lock. Unlock. Locate. · Zero).
+- Regen accuracy: removed the AI "brake → battery" energy lines from the front-brake frame.
+  Energy recovery is now only shown flowing from the rear hub motor to the battery.
+- New transitions: ring → headlight match-cut flash, orange wipe (dashboard → battery),
+  light-streak whips (storage → acceleration → charging), plus film grain on every frame.
+
+KNOWN LIMITATIONS (honest)
+1. No native .aep: After Effects is not available in the build environment, so the project is
+   delivered as a script that builds it. It could not be test-run here.
+2. Code-made effects in the MP4 (battery cells, speed/number counters, phone app UI, leaf badge,
+   charging panel, regen dots, headlight flare) are NOT in the AE script; they need rebuilding in
+   AE with shape layers, Trim Paths and expressions.
+3. Depth/parallax is limited: every scene is one flat AI image. True 2.5D needs cut-out layers
+   (see ASSET REQUESTS).
+4. Scene 4 still has no dedicated side-profile render (Frame 4 never arrived as a file).
+5. Scooter consistency: the frames differ slightly in panel shapes, seat stitching and rear
+   bodywork (AI generation). Fixing this properly needs one consistent master render or 3D model.
