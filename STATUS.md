@@ -123,3 +123,4 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 - 2026-12-06: New designed résumé (site style: dark header, Poppins, saffron) with portfolio link, in `work/resume/` (source resume.html, render.js). UI/UX cert and Figma removed per positioning. Title: "Graphic Designer · Motion Graphic Designer" only (owner, 2026-12-06). Behance link removed from résumé (owner). Replaced assets/Mahesh-Patil-Resume.pdf on live site (owner OK, 2026-12-06).
 - 2026-12-06: Site button label is "Resume (PDF)" (owner: write Resume, not Résumé).
 - 2026-12-06: Experience is "11+ years" everywhere (site + resume), per resume dates (~11 yr 7 mo, Dec 2014–now). Owner OK.
+- 2026-12-06: Resume header got graphic elements (dot grid, saffron rings, motion path with bezier handles + keyframe diamonds, contact icons) in work/resume. Not yet on live site.
