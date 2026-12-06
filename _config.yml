@@ -1,0 +1,8 @@
+# GitHub Pages (Jekyll) build settings.
+# Working files stay in the repository but are NOT published on the website.
+exclude:
+  - STATUS.md
+  - CLAUDE.md
+  - README.md
+  - work/
+  - uploads/
