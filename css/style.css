@@ -528,3 +528,6 @@ body.viewer-open { overflow: hidden; }
 .about-side .tools li:hover { border-color: var(--accent); }
 .tool-ab { display: grid; place-items: center; width: 1.55rem; height: 1.55rem; border-radius: 5px; background: rgba(232,149,47,.16); color: var(--accent); font-weight: 700; font-size: .7rem; }
 @media (max-width: 640px) { .about-cards { grid-template-columns: 1fr; } .about-text .about-lead { padding-left: 1rem; } }
+/* Timeline dots: centre exactly on the line (line centre = left + 1px) */
+.timeline .job::before { box-sizing: border-box; left: calc(-2rem + .45rem + 1px); transform: translateX(-50%); }
+@media (max-width: 640px) { .timeline .job::before { left: calc(-1.3rem + .25rem + 1px); } }
