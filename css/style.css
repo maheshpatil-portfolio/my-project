@@ -531,3 +531,41 @@ body.viewer-open { overflow: hidden; }
 /* Timeline dots: centre exactly on the line (line centre = left + 1px) */
 .timeline .job::before { box-sizing: border-box; left: calc(-2rem + .45rem + 1px); transform: translateX(-50%); }
 @media (max-width: 640px) { .timeline .job::before { left: calc(-1.3rem + .25rem + 1px); } }
+
+/* ---------- Hero background graphics (motion path, rings, dot grid) ---------- */
+.hero { position: relative; overflow: hidden; }
+.hero > .wrap { position: relative; z-index: 1; }
+.hero-deco { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.hd-flow { animation: hdFlow 2.4s linear infinite; }
+@keyframes hdFlow { to { stroke-dashoffset: -24; } }
+.hd-spin { transform-box: fill-box; transform-origin: center; animation: hdSpin 40s linear infinite; }
+@keyframes hdSpin { to { transform: rotate(360deg); } }
+.hd-pulse { transform-box: fill-box; transform-origin: center; animation: hdPulse 5s ease-in-out infinite; }
+@keyframes hdPulse { 50% { transform: scale(1.12); stroke-opacity: .3; } }
+.hd-key { transform-box: fill-box; transform-origin: center; animation: hdKey 3.5s ease-in-out infinite; }
+.hd-key2 { animation-delay: 1.75s; }
+@keyframes hdKey { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+.hd-handle { transform-box: view-box; transform-origin: 1200px 555px; animation: hdHandle 7s ease-in-out infinite; }
+@keyframes hdHandle { 50% { transform: rotate(-8deg); } }
+.hd-cross { animation: hdBlink 4s ease-in-out infinite; }
+.hd-cross2 { animation-delay: 2s; }
+@keyframes hdBlink { 50% { opacity: .35; } }
+@media (max-width: 700px) { .hero-deco { opacity: .7; } }
+@media (prefers-reduced-motion: reduce) { .hero-deco * { animation: none !important; } .hd-mover { display: none; } }
+@media (max-width: 1100px) { .hero-deco .hd-desk { display: none; } }
+
+/* ---------- Section decorations (js/deco.js) ---------- */
+.band.has-deco { position: relative; overflow: hidden; }
+.band.has-deco > .wrap { position: relative; z-index: 1; }
+.sec-deco { position: absolute; top: 0; width: min(520px, 60vw); height: auto; pointer-events: none; z-index: 0; }
+.sec-deco-r { right: 0; }
+.sec-deco-l { left: 0; }
+.sec-path { position: absolute; left: 0; bottom: 0; width: 100%; height: 200px; pointer-events: none; z-index: 0; }
+.sd-spin { transform-box: fill-box; transform-origin: center; animation: hdSpin 50s linear infinite; }
+.sd-key { transform-box: fill-box; transform-origin: center; animation: hdKey 4s ease-in-out infinite; }
+.sd-cross { animation: hdBlink 5s ease-in-out infinite; }
+.sd-flow { animation: hdFlow 2.8s linear infinite; }
+@media (max-width: 700px) { .sec-deco { width: 300px; opacity: .8; } .sec-path { height: 120px; } }
+@media (prefers-reduced-motion: reduce) { .sec-deco *, .sec-path * { animation: none !important; } .sec-path circle { display: none; } }
+main.deco-main { position: relative; overflow: hidden; }
+main.deco-main > :not(.sec-deco):not(.sec-path) { position: relative; z-index: 1; }
