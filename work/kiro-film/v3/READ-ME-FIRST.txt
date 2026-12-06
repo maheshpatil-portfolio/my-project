@@ -1,0 +1,31 @@
+KIRO ONE – our version (v4, 1:34) – After Effects kit
+
+HOW TO OPEN
+1. Download BOTH zips and unzip them into ONE folder, so it looks like:
+     KIRO-ONE-AE/
+       Build-KIRO-ONE-v4.jsx
+       footage/   (16 video clips)
+       stills/    (number-cards background)
+       audio/     (music.wav, sfx.wav, full-mix.wav)
+2. Install the font Poppins (fonts.google.com/specimen/Poppins).
+3. Open After Effects > File > Scripts > Run Script File... > Build-KIRO-ONE-v4.jsx
+4. Save straight away: File > Save As > KIRO_ONE.aep
+
+WHAT YOU GET
+- Folders: 01_MASTER_COMP, 02_SCENE_PRECOMPS, 03_FOOTAGE, 04_STILLS, 05_TYPOGRAPHY, 06_AUDIO
+- KIRO_ONE_v4_MASTER (1920x1080, 30 fps, 94.2 s): 17 scene precomps with crossfades,
+  BRAND_CONTROLLER null (change Mango Orange / White / Grey once, all text updates),
+  white flash ring→headlight, vignette, music + SFX layers (full mix muted, for reference).
+- Each scene precomp: the clip with its slow camera scale, a soft dark SHADE behind the text,
+  editable text layers (kicker / headline / sub) with slide-up animation.
+- Counters are expressions on Source Text: "0→200 m", "0.0→3.2 seconds", "CHARGING 0→100%",
+  number cards 120 / 3.2 / 4. Edit the numbers inside the expression.
+
+NOTES
+- The script could not be test-run on our side (no After Effects there). If you get an error,
+  send a screenshot of the message.
+- Scene 13 (app): the phone UI is already composited into the clip (s13ui.mp4), so it can't be
+  edited in AE. Ask for the UI source if you want to rebuild it.
+- Logo on the end card is plain text: colour the first "O" of ONE orange with the Character panel.
+- Footage: AI-generated clips (Google Veo via Gemini), edited by Claude. Music and SFX: original,
+  generated in code – free to use.
