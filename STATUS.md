@@ -121,3 +121,4 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 5. Real past work (Vivo / Coolpad / Genpact) if shareable → More Work.
 6. Remove `inProgress` from a case study once its work is final (all 3 currently show "In progress").
 - 2026-12-06: New designed résumé (site style: dark header, Poppins, saffron) with portfolio link, in `work/resume/` (source resume.html, render.js). UI/UX cert and Figma removed per positioning. Title: "Graphic Designer · Motion Graphic Designer" only (owner, 2026-12-06). Behance link removed from résumé (owner). Replaced assets/Mahesh-Patil-Resume.pdf on live site (owner OK, 2026-12-06).
+- 2026-12-06: Site button label is "Resume (PDF)" (owner: write Resume, not Résumé).
