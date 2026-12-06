@@ -570,12 +570,12 @@ const CATEGORIES = [
   },
   {
     id: "motion", title: "Motion", script: "Graphics", ratio: "16 / 9",
-    note: "Logo animations, kinetic type and social videos.",
-    items: [],
-    placeholders: [
-      "Logo animation (5–10 s, YouTube link)",
-      "Kinetic typography / explainer",
-      "Social reel (9:16)",
+    note: "Logo reveals, data animation and social promos. These first clips were animated by Claude (Made with AI); my own edits will replace them.",
+    items: [
+      { video: "assets/videos/kiro-one-logo-reveal.mp4", poster: "assets/videos/kiro-one-logo-reveal.webp", brand: "Kiro One", title: "Logo reveal", ai: "Claude", tag: "Made with AI" },
+      { video: "assets/videos/suryana-results-opener.mp4", poster: "assets/videos/suryana-results-opener.webp", brand: "Suryana", title: "Results opener", ai: "Claude", tag: "Made with AI" },
+      { video: "assets/videos/kesar-lane-post-promo.mp4", poster: "assets/videos/kesar-lane-post-promo.webp", brand: "Kesar Lane", title: "Post promo", ai: "Claude", tag: "Made with AI" },
     ],
+    placeholders: [],
   },
 ];

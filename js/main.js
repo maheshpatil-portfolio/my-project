@@ -273,7 +273,10 @@
       const ig = c.frame === "instagram";
       const tile = (inner) => ig ? `<div class="ig-card">${IG}${inner}${IG_FOOT}</div>` : inner;
       const items = (c.items || []).map((it) => {
-        const media = it.video ? videoHtml(it.video)
+        const aiTag = it.ai ? `<span class="ai-tag tr">${escapeHtml(it.tag || "Made with AI")}</span>` : "";
+        const media = it.video && isVideoFile(it.video)
+          ? `<div class="cat-img" style="aspect-ratio:${escapeHtml(c.ratio || "16 / 9")}"><video src="${escapeHtml(it.video)}"${it.poster ? ` poster="${escapeHtml(it.poster)}"` : ""} muted loop playsinline preload="metadata" ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "controls" : "autoplay"} aria-label="${escapeHtml([it.brand, it.title].filter(Boolean).join(" — "))}"></video>${aiTag}</div>`
+          : it.video ? videoHtml(it.video)
           : `<div class="cat-img" style="aspect-ratio:${escapeHtml(c.ratio || "4 / 3")}"><img src="${escapeHtml(it.src)}"${it.fit === "contain" ? ` class="fit-contain"${it.bg ? ` style="background:${escapeHtml(it.bg)}"` : ""}` : ""} alt="${escapeHtml([it.brand, it.title].filter(Boolean).join(" — "))}" loading="lazy">${it.ai ? `<span class="ai-tag tr">${escapeHtml(it.tag || "Made with AI")}</span>` : ""}</div>`;
         return `<figure class="cat-item">${tile(media)}<figcaption><strong>${escapeHtml(it.brand || "")}</strong>${it.brand && it.title ? " · " : ""}${escapeHtml(it.title || "")}</figcaption></figure>`;
       }).join("");
