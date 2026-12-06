@@ -300,8 +300,11 @@
     (rest.length ? `<div class="about-cards">${rest.map((t, i) => `<div class="about-card"><h3><span class="ic-tile"><svg viewBox="0 0 24 24" aria-hidden="true">${AIC[i % AIC.length]}</svg></span>${escapeHtml((SITE.aboutLabels || [])[i] || "")}</h3><p>${escapeHtml(t)}</p></div>`).join("")}</div>` : "");
   $("#stats").hidden = !(SITE.stats && SITE.stats.length);
   $("#stats").innerHTML = (SITE.stats || []).map((s) => `<div class="stat"><strong>${escapeHtml(s.value)}</strong><span>${escapeHtml(s.label)}</span></div>`).join("");
-  const ABBR = { "Photoshop": "Ps", "Illustrator": "Ai", "InDesign": "Id", "Premiere Pro": "Pr", "After Effects": "Ae", "CorelDRAW": "Cd", "PowerPoint": "Pp", "ChatGPT": "Gp", "Midjourney": "Mj", "Leonardo AI": "Le" };
-  $("#tools").innerHTML = SITE.tools.map((t) => `<li>${(SITE.toolIcons || {})[t] ? `<span class="tool-ab tool-logo" aria-hidden="true"><img src="${escapeHtml(SITE.toolIcons[t])}" alt="" loading="lazy"></span>` : `<span class="tool-ab" aria-hidden="true">${escapeHtml(ABBR[t] || t.slice(0, 2))}</span>`}${escapeHtml(t)}</li>`).join("");
+  const ABBR = { "Google Flow": "Fl", "Google Vids": "Vi", "Higgsfield": "Hf" };
+  const toolLi = (t) => `<li>${(SITE.toolIcons || {})[t] ? `<span class="tool-ab tool-logo" aria-hidden="true"><img src="${escapeHtml(SITE.toolIcons[t])}" alt="" loading="lazy"></span>` : `<span class="tool-ab" aria-hidden="true">${escapeHtml(ABBR[t] || t.slice(0, 2))}</span>`}${escapeHtml(t)}</li>`;
+  const groups = SITE.toolGroups || (SITE.tools ? [{ label: "", items: SITE.tools }] : []);
+  const toolsEl = $("#tools");
+  toolsEl.outerHTML = groups.map((g) => `${g.label ? `<p class="tool-group">${escapeHtml(g.label)}</p>` : ""}<ul class="tools">${g.items.map(toolLi).join("")}</ul>`).join("");
 
   const email = $("#email-link");
   email.textContent = SITE.email;

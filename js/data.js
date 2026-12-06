@@ -18,7 +18,7 @@ const SITE = {
   showPlaceholders: false,
 
   // Your résumé/CV PDF in assets/. Leave empty ("") to hide the "Download résumé" button.
-  resume: "assets/Mahesh-Patil-Resume.pdf?v=20261206d",
+  resume: "assets/Mahesh-Patil-Resume.pdf?v=20261206e",
 
   // A PDF version of your portfolio (many companies in India ask for one). Leave "" to hide the button.
   portfolioPdf: "",
@@ -44,7 +44,7 @@ const SITE = {
 
   about: [
     "I'm Mahesh Patil, a Graphic Designer and Motion Graphic Designer with 11+ years of experience in branding, motion graphics, video editing and visual storytelling. I create impactful digital and print design using Adobe Creative Suite and AI-powered creative workflows, and have led teams and creative projects for global brands across technology, retail and consumer industries.",
-    "I care about clean design, strong storytelling and brand consistency across digital, print and motion. I work closely with marketing, business and IT teams, and use AI tools like ChatGPT, Midjourney and Leonardo AI to explore concepts faster without compromising craft.",
+    "I care about clean design, strong storytelling and brand consistency across digital, print and motion. I work closely with marketing, business and IT teams, and use AI tools like ChatGPT, Claude and Google Gemini to explore concepts faster without compromising craft.",
     "I'm looking for my next full-time role as a lead or senior designer, where I can shape a brand's visual voice and help a creative team do its best work.",
   ],
 
@@ -59,9 +59,10 @@ const SITE = {
     { value: "3", label: "Awards" },
   ],
 
-  tools: [
-    "Photoshop", "Illustrator", "InDesign", "Premiere Pro", "After Effects",
-    "CorelDRAW", "PowerPoint", "ChatGPT", "Midjourney", "Leonardo AI",
+  // Tools, grouped (owner's list, Dec 2026). Same list on the resume.
+  toolGroups: [
+    { label: "Adobe", items: ["Photoshop", "Illustrator", "Premiere Pro", "After Effects", "InDesign"] },
+    { label: "AI tools", items: ["ChatGPT", "Claude", "Google Gemini", "Google Flow", "Google Vids", "Higgsfield", "ElevenLabs"] },
   ],
   // Tool logos (Simple Icons, CC0 SVGs; trademarks belong to their owners). Tools without one show a 2-letter tile.
   toolIcons: {
@@ -70,9 +71,10 @@ const SITE = {
     "InDesign": "assets/images/tools/indesign.svg",
     "Premiere Pro": "assets/images/tools/premiere-pro.svg",
     "After Effects": "assets/images/tools/after-effects.svg",
-    "CorelDRAW": "assets/images/tools/coreldraw.svg",
-    "PowerPoint": "assets/images/tools/powerpoint.svg",
     "ChatGPT": "assets/images/tools/chatgpt.svg",
+    "Claude": "assets/images/tools/claude.svg",
+    "Google Gemini": "assets/images/tools/gemini.svg",
+    "ElevenLabs": "assets/images/tools/elevenlabs.svg",
   },
 
   services: [
@@ -94,7 +96,7 @@ const SITE = {
         "Develop graphics, banners and digital assets aligned with brand guidelines.",
         "Design and enhance digital forms in line with design standards.",
         "Collaborate with business, IT and project teams to deliver creative solutions.",
-        "Use AI tools (ChatGPT, Midjourney, Leonardo AI) for concept generation and creative workflows.",
+        "Use AI tools (ChatGPT, Claude, Google Gemini) for concept generation and creative workflows.",
         "Maintain design documentation and quality across all visual deliverables.",
       ],
     },

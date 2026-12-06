@@ -571,3 +571,5 @@ main.deco-main { position: relative; overflow: hidden; }
 main.deco-main > :not(.sec-deco):not(.sec-path) { position: relative; z-index: 1; }
 .tool-ab.tool-logo { background: rgba(255,255,255,.06); }
 .tool-logo img { width: 1.15rem; height: 1.15rem; display: block; }
+.about-side .tool-group { margin: 1rem 0 .5rem; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #a9a9a4; }
+.about-side h3 + .tool-group { margin-top: .2rem; }
