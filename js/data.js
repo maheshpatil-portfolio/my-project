@@ -492,13 +492,13 @@ const PROJECTS = [];
 const CATEGORIES = [
   {
     id: "presentations", title: "Presentation", script: "Design", ratio: "16 / 9",
-    note: "Corporate decks, infographics and report pages.",
-    items: [],
-    placeholders: [
-      "Corporate deck: cover + 2 inside slides (before/after if possible)",
-      "Infographic set: 3–4 data visuals",
-      "Annual report / brochure spread",
+    note: "Corporate decks, infographics and report pages. Suryana is a concept brand; slides tagged Made with AI are AI drafts being rebuilt.",
+    items: [
+      { src: "assets/images/concepts/suryana-renewables/ai/work-deck-cover.webp", brand: "Suryana", title: "Deck cover", ai: "ChatGPT", tag: "Made with AI" },
+      { src: "assets/images/concepts/suryana-renewables/ai/work-deck-revenue.webp", brand: "Suryana", title: "Data slide", ai: "ChatGPT", tag: "Made with AI" },
+      { src: "assets/images/concepts/suryana-renewables/ai/work-deck-process.webp", brand: "Suryana", title: "Process infographic", ai: "ChatGPT", tag: "Made with AI" },
     ],
+    placeholders: [],
   },
   {
     id: "social", title: "Social", script: "Media", ratio: "1 / 1", frame: "instagram",
@@ -526,22 +526,24 @@ const CATEGORIES = [
   {
     id: "print", title: "Print", script: "Media", ratio: "3 / 4",
     note: "Posters, flyers, brochures and standees.",
-    items: [],
+    items: [
+      { src: "assets/images/concepts/kiro-one/ai/work-launch-poster.webp", brand: "Kiro One", title: "Launch poster", ai: "ChatGPT", tag: "Made with AI" },
+      { src: "assets/images/concepts/kiro-one/ai/work-test-ride-flyer.webp", brand: "Kiro One", title: "Test ride flyer", ai: "ChatGPT", tag: "Made with AI" },
+      { src: "assets/images/concepts/suryana-renewables/ai/work-annual-report.webp", brand: "Suryana", title: "Annual report", fit: "contain", ai: "ChatGPT", tag: "Made with AI" },
+    ],
     placeholders: [
-      "A3 poster",
-      "Flyer / leaflet",
-      "Brochure cover + spread",
       "Roll-up standee",
     ],
   },
   {
     id: "retail", title: "Retail", script: "Branding", ratio: "4 / 3",
     note: "In-store branding: danglers, standees, signage and POSM.",
-    items: [],
+    items: [
+      { src: "assets/images/concepts/kesar-lane/ai/work-shop-signage.webp", brand: "Kesar Lane", title: "Shop signage", ai: "ChatGPT", tag: "Made with AI" },
+    ],
     placeholders: [
       "Vivo / Coolpad in-store branding photo",
       "Dangler or shelf strip",
-      "Shop signage / fascia",
       "POSM kit layout",
     ],
   },
