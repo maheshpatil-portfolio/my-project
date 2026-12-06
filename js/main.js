@@ -204,7 +204,12 @@
 
   /* ---------- Brands ---------- */
   if ((SITE.brands || []).length) {
-    $("#brands-list").innerHTML = SITE.brands.map((x) => `<li>${escapeHtml(x)}</li>`).join("");
+    const logos = SITE.brandLogos || {};
+    const allLogos = SITE.brands.every((x) => logos[x]);
+    $("#brands-list").classList.toggle("logos", allLogos);
+    $("#brands-list").innerHTML = SITE.brands.map((x) => logos[x]
+      ? `<li><img src="${escapeHtml(logos[x].src)}" alt="${escapeHtml(x)}" title="${escapeHtml(x)}" style="--h:${Number(logos[x].h) || 26}px" loading="lazy"></li>`
+      : `<li>${escapeHtml(x)}</li>`).join("");
     $("#brands").hidden = false;
   }
 

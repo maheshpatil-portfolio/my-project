@@ -411,3 +411,11 @@ body.viewer-open { overflow: hidden; }
 .cs-card-img, .cat-img { overflow: hidden; }
 .anim .hero-name > span:first-child { background: none; color: inherit; }
 .anim .hero-name .ch { background: linear-gradient(180deg, #ffffff 0%, #9a9a96 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Worked-with strip as white logos */
+.brands-list.logos { align-items: center; gap: 1.2rem 2.6rem; }
+.brands-list.logos li::after { content: none !important; }
+.brands-list.logos img { display: block; height: var(--h); width: auto; filter: brightness(0) invert(1); opacity: .62; transition: opacity .25s ease; }
+.brands-list.logos li:hover img { opacity: 1; }
+.brands:has(.logos) { align-items: center; }
+@media (max-width: 700px) { .brands-list.logos { gap: 1rem 1.8rem; } .brands-list.logos img { height: calc(var(--h) * .8); } }

@@ -25,6 +25,15 @@ const SITE = {
 
   // Companies you've worked for — shown as a strip under the intro.
   brands: ["Genpact", "NetScore Technologies", "Coolpad", "Vivo", "Avantel", "AGX Retail"],
+  // Logos for the strip (shown in white). h = height in px, to balance visual weight.
+  brandLogos: {
+    "Genpact": { src: "assets/images/brands/genpact.svg", h: 36 },
+    "NetScore Technologies": { src: "assets/images/brands/netscore.svg", h: 36 },
+    "Coolpad": { src: "assets/images/brands/coolpad.svg", h: 20 },
+    "Vivo": { src: "assets/images/brands/vivo.svg", h: 17 },
+    "Avantel": { src: "assets/images/brands/avantel.svg", h: 24 },
+    "AGX Retail": { src: "assets/images/brands/agx-retail.svg", h: 23 },
+  },
 
   // SHOWREEL (60–90 s, strongest shot first). Leave showreel "" to hide the button and section.
   showreel: "",            // YouTube / Vimeo link, or "assets/videos/showreel.mp4"
