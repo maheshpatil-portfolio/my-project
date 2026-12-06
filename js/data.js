@@ -5,9 +5,9 @@
 
 const SITE = {
   name: "Mahesh Patil",
-  role: "Graphic Designer & Motion Graphics Editor · 11+ yrs",
+  role: "Graphic Designer & Motion Graphic Designer · 11+ yrs",
   // Handwritten script line under the name in the intro.
-  heroScript: "Designer & Motion Editor",
+  heroScript: "Graphic & Motion",
   tagline: "I build brand systems, campaigns, presentations and motion that stay consistent from the first sketch to the final frame.",
   location: "Hyderabad, India",
   email: "maheshpatil1@hotmail.com",
@@ -18,7 +18,7 @@ const SITE = {
   showPlaceholders: false,
 
   // Your résumé/CV PDF in assets/. Leave empty ("") to hide the "Download résumé" button.
-  resume: "assets/Mahesh-Patil-Resume.pdf?v=20261206c",
+  resume: "assets/Mahesh-Patil-Resume.pdf?v=20261206d",
 
   // A PDF version of your portfolio (many companies in India ask for one). Leave "" to hide the button.
   portfolioPdf: "",
@@ -34,7 +34,7 @@ const SITE = {
   showreelBreakdown: [],
 
   about: [
-    "I'm Mahesh Patil, a Lead Graphic Designer with 11+ years of experience in branding, graphic design, motion graphics and visual storytelling. I've built brand, retail and marketing creative for Vivo and Coolpad, led a team of designers and video editors, and today create presentations, infographics and digital assets for global stakeholders at Genpact.",
+    "I'm Mahesh Patil, a Graphic Designer and Motion Graphic Designer with 11+ years of experience in branding, motion graphics, video editing and visual storytelling. I create impactful digital and print design using Adobe Creative Suite and AI-powered creative workflows, and have led teams and creative projects for global brands across technology, retail and consumer industries.",
     "I care about clean design, strong storytelling and brand consistency across digital, print and motion. I work closely with marketing, business and IT teams, and use AI tools like ChatGPT, Midjourney and Leonardo AI to explore concepts faster without compromising craft.",
     "I'm looking for my next full-time role as a lead or senior designer, where I can shape a brand's visual voice and help a creative team do its best work.",
   ],
@@ -48,7 +48,7 @@ const SITE = {
 
   tools: [
     "Photoshop", "Illustrator", "InDesign", "Premiere Pro", "After Effects",
-    "CorelDRAW", "ChatGPT", "Midjourney", "Leonardo AI",
+    "CorelDRAW", "PowerPoint", "ChatGPT", "Midjourney", "Leonardo AI",
   ],
 
   services: [
@@ -66,9 +66,12 @@ const SITE = {
       dates: "Jul 2023 – Present",
       location: "Hyderabad",
       points: [
-        "Design PowerPoint presentations, infographics, marketing creatives and on-brand digital assets.",
-        "Design and improve digital forms for usability and adherence to design standards.",
-        "Use ChatGPT, Midjourney and Leonardo AI for concept generation and faster creative workflows.",
+        "Create visually engaging PowerPoint presentations, infographics and marketing creatives.",
+        "Develop graphics, banners and digital assets aligned with brand guidelines.",
+        "Design and enhance digital forms in line with design standards.",
+        "Collaborate with business, IT and project teams to deliver creative solutions.",
+        "Use AI tools (ChatGPT, Midjourney, Leonardo AI) for concept generation and creative workflows.",
+        "Maintain design documentation and quality across all visual deliverables.",
       ],
     },
     {
@@ -77,9 +80,11 @@ const SITE = {
       dates: "Sep 2021 – Jun 2023",
       location: "Hyderabad",
       points: [
-        "Created presentations, marketing creatives and branding for global stakeholders.",
-        "Designed motion graphics, videos and digital assets with Adobe Creative Suite.",
-        "Partnered with the Marketing Director (USA) on visual content and campaigns.",
+        "Created presentations, marketing creatives and branding materials for global stakeholders.",
+        "Designed motion graphics, videos and digital assets using Adobe Creative Suite.",
+        "Worked with the Marketing Director (USA) on visual content and campaigns.",
+        "Maintained brand consistency across digital, print and social media.",
+        "Used AI and creative tools to improve design quality and streamline workflows.",
       ],
     },
     {
@@ -88,8 +93,10 @@ const SITE = {
       dates: "Jan 2021 – Sep 2021",
       location: "Hyderabad",
       points: [
-        "Led a team of designers and video editors to deliver projects on time.",
+        "Led a team of designers and video editors to deliver creative projects on time.",
         "Created branding materials, presentations, videos and marketing creatives.",
+        "Worked with stakeholders to understand requirements and deliver effective design solutions.",
+        "Ensured high-quality output and brand consistency; managed workflows, assets and documentation.",
       ],
     },
     {
@@ -98,8 +105,11 @@ const SITE = {
       dates: "Aug 2018 – Oct 2020",
       location: "Bangalore",
       points: [
-        "Designed brochures, flyers, social posts and print materials for retail clients.",
-        "Coordinated vendors, printers and agencies; managed estimates and artwork.",
+        "Created branding materials, marketing creatives and print designs for retail clients.",
+        "Designed brochures, flyers, social media posts and promotional materials.",
+        "Worked with clients and internal teams to understand requirements and deliver creative solutions.",
+        "Coordinated with vendors, printers and agencies for timely execution.",
+        "Managed estimates, cost sheets and artwork in Photoshop, Illustrator and CorelDRAW.",
       ],
     },
     {
@@ -108,8 +118,11 @@ const SITE = {
       dates: "Nov 2016 – Jul 2018",
       location: "Bangalore",
       points: [
-        "Developed branding, marketing creatives and campaigns for digital and print.",
-        "Created motion graphics, videos and visual content.",
+        "Developed branding materials, marketing creatives and promotional campaigns for digital and print.",
+        "Created motion graphics, videos and visual content using Adobe Creative Suite.",
+        "Worked with cross-functional teams on engaging, brand-consistent designs.",
+        "Designed brochures, advertisements, social media creatives and other marketing assets.",
+        "Ensured adherence to brand guidelines while driving creative innovation.",
       ],
     },
     {
@@ -118,8 +131,11 @@ const SITE = {
       dates: "Dec 2014 – Jun 2016",
       location: "Bangalore",
       points: [
-        "Created retail and in-store branding, posters, banners and promotional materials.",
-        "Managed end-to-end execution of branding campaigns with sales teams and agencies.",
+        "Created branding materials, marketing creatives and retail branding assets for digital and print.",
+        "Designed brochures, posters, banners, in-store branding and promotional materials.",
+        "Worked with sales teams, vendors and agencies for seamless branding execution.",
+        "Developed visual concepts and graphics aligned with brand guidelines and marketing goals.",
+        "Managed end-to-end execution of branding campaigns with consistent design quality.",
       ],
     },
   ],
@@ -138,7 +154,7 @@ const SITE = {
 
   certifications: ["Adobe Photoshop Certified"],
 
-  languages: ["English", "Hindi", "Kannada", "Telugu"],
+  languages: ["English (Proficient)", "Hindi (Native)", "Kannada (Native)", "Telugu (Intermediate)"],
 
   socials: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/mahesh-patil-14380896" },

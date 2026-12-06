@@ -124,3 +124,4 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 - 2026-12-06: Site button label is "Resume (PDF)" (owner: write Resume, not Résumé).
 - 2026-12-06: Experience is "11+ years" everywhere (site + resume), per resume dates (~11 yr 7 mo, Dec 2014–now). Owner OK.
 - 2026-12-06: Resume header got graphic elements (dot grid, saffron rings, motion path with bezier handles + keyframe diamonds, contact icons) in work/resume. Live (owner OK).
+- 2026-12-06: Owner: website and resume content must be the same. Site now uses resume wording: role "Graphic Designer & Motion Graphic Designer", hero script "Graphic & Motion", About para 1 = resume summary, all experience bullets = resume bullets, tools incl. PowerPoint, languages with levels. Resume: HiPo (High Potential), tools list = site tools. Keep both in sync on every future edit.
