@@ -1,0 +1,119 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#000;font-family:Poppins,sans-serif;color:#fff}
+.sc{position:absolute;inset:0;overflow:hidden;opacity:0}
+.sc video,.sc img.pl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.abs{position:absolute}.O{color:#FF8A00}.script{font-family:'Kaushan Script';color:#FF8A00;font-weight:400}
+.tx{opacity:0}.ov{position:absolute;inset:0;z-index:15;text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.kicker{font-size:26px;letter-spacing:.32em;color:#d3d9de;font-weight:600}
+.hd{font-size:82px;font-weight:800;line-height:1.06;margin-top:10px}
+.rc{position:absolute;font-style:italic;text-transform:uppercase;font-weight:800;line-height:.98;letter-spacing:-.005em;text-shadow:0 4px 30px rgba(0,0,0,.85)}
+.rc .w{font-size:54px;color:#fff;display:block}
+.rc .o{font-size:112px;color:#FF8A00;display:block}
+.rc .s{font-size:24px;font-weight:600;font-style:normal;text-transform:none;letter-spacing:.02em;color:#e6eaee;display:block;margin-top:16px}
+.sub{font-size:30px;font-weight:500;margin-top:18px;color:#eef1f3}
+.mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-right:.08em}.mask>span{display:inline-block}
+.shL{position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 12% 18%,rgba(0,0,0,.72),transparent 70%);z-index:14;opacity:0}
+.shR{position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 88% 20%,rgba(0,0,0,.72),transparent 70%);z-index:14;opacity:0}
+.shRm{position:absolute;inset:0;background:radial-gradient(ellipse 45% 50% at 82% 62%,rgba(0,0,0,.6),transparent 72%);z-index:14;opacity:0}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.5) 100%);z-index:30}
+#flash{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 50%,#fff 0,#f2f4f6 40%,#9aa4af 85%);mix-blend-mode:screen;z-index:40}
+#wipe{position:absolute;inset:0;background:#FF8A00;z-index:41;transform:translateX(-101%)}
+#streak{position:absolute;left:0;top:50%;height:6px;width:1920px;margin-top:-3px;z-index:42;background:linear-gradient(90deg,transparent,#ffd08a,#FF8A00,transparent);opacity:0;filter:blur(2px)}
+.oline{height:5px;background:#FF8A00;transform-origin:left;transform:scaleX(0)}
+.card{position:absolute;top:278px;height:473px;padding:56px 40px;opacity:0}
+</style></head><body>
+<div id="stage"></div>
+<div id="vig"></div><div id="wipe"></div><div id="streak"></div><div id="flash"></div>
+<canvas id="grain" width="480" height="270" style="position:absolute;inset:0;width:1920px;height:1080px;z-index:50;opacity:.06;mix-blend-mode:overlay"></canvas>
+<script>
+const $=id=>document.getElementById(id);
+const C=x=>Math.min(1,Math.max(0,x)),P=(t,a,b)=>C((t-a)/(b-a)),E=p=>1-Math.pow(1-p,3),EI=p=>p*p*p,EIO=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const rise=(el,p,d=40)=>{if(!el)return;el.style.opacity=p;el.style.transform=`translateY(${(1-p)*d}px)`};
+const maskIn=(el,p)=>{el.style.transform=`translateY(${(1-E(p))*112}%)`};
+
+// [id, src, dur, off, opts]
+const L=[
+ ['rA','rA.mp4',5.7,0],
+ ['s03','s03.mp4',6.0,.05],
+ ['rB','rB.mp4',4.5,0],
+ ['rC','rC.mp4',3.0,0],
+ ['s06','s06.mp4',5.4,0],
+ ['rD','rD.mp4',2.0,0],
+ ['s07','s07.mp4',4.2,.4],
+ ['rE','rE2.mp4',2.9,0],
+ ['s08','s08.mp4',3.0,.6],
+ ['rF','rF.mp4',3.4,0],
+ ['s09','s09.mp4',4.2,0],
+ ['s09b','s09b.mp4',3.6,.6],
+ ['rG','rG.mp4',2.3,0],
+ ['rH','rH.mp4',2.6,0],
+ ['s10','s10.mp4',5.4,0],
+ ['s11','s11.mp4',5.4,0],
+ ['rI','rI.mp4',2.4,0],
+ ['s12','s12.mp4',4.2,0],
+ ['rJ','rJ.mp4',3.85,0],
+ ['s13','s13ui.mp4',6.0,0,{scale:1.12}],
+ ['s14','s14.mp4',5.4,0],
+ ['rK','rK.mp4',4.3,0],
+ ['rL','rL.mp4',4.9,0],
+ ['s16','s16.mp4',7.2,0]];
+const T0={}; let acc=0; for(const e of L){T0[e[0]]=acc; acc+=e[2];} T0.end=acc;
+const DUR=+acc.toFixed(2);
+const SC=[];
+function scene(id,src,a,b,off,html,fn,opt={}){
+ const d=document.createElement('div');d.className='sc';d.id=id;
+ const media=src.endsWith('.mp4')?`<video src="seg2/${src}" muted preload="auto"></video>`:`<img class="pl" src="seg2/${src}">`;
+ d.innerHTML=`<div class="cam" style="position:absolute;inset:0">${media}${opt.cam||''}</div>${opt.sh?`<div class="${opt.sh}"></div>`:''}<div class="ov">${html||''}</div>`;
+ $('stage').appendChild(d);
+ SC.push({id,a,b,off,el:d,v:d.querySelector('video'),cam:d.querySelector('.cam'),fn:fn||(()=>{}),sc:opt.scale||1,sh:d.querySelector('.shL,.shR,.shRm')});
+}
+// reference-style caption: white line(s) + big orange line + optional sub
+const rc=(id,w,o,sub,pos)=>`<div class="rc" style="${pos}">${w.map((x,i)=>`<span class="mask" style="display:block"><span class="w" id="${id}w${i}">${x}</span></span>`).join('')}<span class="mask" style="display:block"><span class="o" id="${id}o">${o}</span></span>${sub?`<span class="s tx" id="${id}s">${sub}</span>`:''}</div>`;
+const rcA=(id,t,a,b,nw)=>{const o=1-P(t,b-.35,b-.03);for(let i=0;i<nw;i++){const e=$(id+'w'+i);maskIn(e,P(t,a+i*.1,a+.5+i*.1));e.parentNode.style.opacity=o;}
+ const e=$(id+'o'); maskIn(e,P(t,a+.15+nw*.1,a+.75+nw*.1)); e.parentNode.style.opacity=o; const s=$(id+'s'); if(s) rise(s,P(t,a+.7,a+1.1)*o,16);};
+const W=(id)=>[T0[id], T0[id]+L.find(e=>e[0]===id)[2]];
+function add(id,html,fn,opt){const e=L.find(x=>x[0]===id);const [a,b]=W(id);scene(id,e[1],a,b,e[3],html,(t,s)=>fn&&fn(t,s,a,b),Object.assign({scale:(e[4]||{}).scale},opt||{}));}
+
+add('rA',`<div class="abs tx" id="t1" style="left:0;right:0;top:860px;text-align:center;font-size:40px;font-weight:500">Something <span class="script" style="font-size:52px">quiet</span> is coming.</div>`,(t,s,a,b)=>{rise($('t1'),P(t,a+.9,a+1.4)*(1-P(t,a+2.6,a+2.9)),24);});
+add('s03',`<div class="abs" style="left:120px;top:400px"><div class="kicker tx" id="k3">MEET THE</div>
+ <div style="font-size:108px;font-weight:800;letter-spacing:.08em;line-height:1.05;margin-top:12px;white-space:nowrap"><span class="mask"><span id="L1">KIRO</span></span> <span class="mask"><span id="L2"><span class="O">O</span>NE</span></span></div>
+ <div class="oline" id="ln3" style="width:340px;margin-top:22px"></div><div class="sub tx" id="u3">Electric. Effortless. Everyday.</div></div>`,(t,s,a,b)=>{
+ s.cam.style.transform=`scale(${1.08-.08*E(P(t,a,a+.9))})`;
+ const o=1-P(t,b-.4,b-.05); rise($('k3'),P(t,a+1.4,a+1.8)*o,20); maskIn($('L1'),P(t,a+1.55,a+2.15)); maskIn($('L2'),P(t,a+1.7,a+2.3));
+ $('L1').parentNode.parentNode.style.opacity=o; $('ln3').style.transform=`scaleX(${E(P(t,a+2.2,a+2.8))*o})`; rise($('u3'),P(t,a+2.5,a+3.0)*o,20);},{sh:'shL'});
+add('rB',rc('cB',['Clean lines.'],'Zero fuss.','','left:110px;top:90px'),(t,s,a,b)=>rcA('cB',t,a+.5,b,1),{sh:'shL'});
+add('s06',rc('c6',['Speed. Range.'],'Navigation.','Everything at a glance.','left:110px;top:600px'),(t,s,a,b)=>{s.cam.style.transform=`scale(${1+.04*P(t,a,b)})`;rcA('c6',t,a+.6,b,1);},{sh:'shL'});
+add('rC','',null); add('rD','',null); add('s07','',null);
+add('rE',rc('cE',['On one charge'],'120 km','Low and central, for a steady ride.','right:90px;top:250px;text-align:right'),(t,s,a,b)=>rcA('cE',t,a+.2,b+.3,1));
+add('s08','',null);
+add('rF','',null); add('s09',rc('c9',['Strong'],'Front disc.','Confident stops, every time.','right:100px;top:90px;text-align:right'),(t,s,a,b)=>rcA('c9',t,a+.5,b,1),{sh:'shR'});
+add('s09b','',null); add('rG','',null); add('rH','',null);
+add('s10',rc('c10',['Room for a'],'Full-face helmet','Seat stays shut. Space stays smart.','left:110px;top:90px'),(t,s,a,b)=>rcA('c10',t,a+.5,b,1),{sh:'shL'});
+add('s11','',(t,s,a,b)=>{const sh=P(t,a+.3,a+1)*(1-P(t,b-.6,b));s.cam.style.transform=`translate(${Math.sin(t*53)*2*sh}px,${Math.cos(t*47)*1.5*sh}px) scale(1.02)`;});
+add('rI','',null); add('s12','',null); add('rJ','',null);
+add('s13',rc('c13',['Check. Lock.'],'Unlock. Locate.','Your scooter, in your pocket.','left:110px;top:90px'),(t,s,a,b)=>rcA('c13',t,a+.5,b,1),{sh:'shL'});
+add('s14','',null); add('rK','',null); add('rL','',null);
+add('s16',`<div class="abs" style="left:0;right:0;top:95px;text-align:center">
+ <div style="font-size:120px;font-weight:800;letter-spacing:.12em;line-height:1;white-space:nowrap"><span class="mask"><span id="E1">KIRO</span></span> <span class="mask"><span id="E2"><span class="O">O</span>NE</span></span></div>
+ <div class="oline" id="eln" style="width:440px;margin:30px auto 0;transform-origin:center"></div>
+ <div class="tx" id="etag" style="margin-top:26px;font-size:42px;font-weight:500">Ride electric. Ride <span class="script" style="font-size:54px">quiet.</span></div>
+ <div class="tx" id="ecta" style="margin-top:26px"><span style="display:inline-block;border:3px solid #fff;border-radius:60px;padding:14px 46px;font-size:28px;font-weight:600">Book a test ride</span><span style="display:inline-block;margin-left:30px;font-size:20px;color:#c4ccd4;letter-spacing:.3em;vertical-align:middle">LAUNCHING 2026</span></div></div>`,
+ (t,s,a,e)=>{maskIn($('E1'),P(t,a+1.2,a+1.9));maskIn($('E2'),P(t,a+1.4,a+2.1));$('eln').style.transform=`scaleX(${E(P(t,a+2.0,a+2.6))})`;rise($('etag'),P(t,a+2.4,a+3.0),26);rise($('ecta'),P(t,a+2.9,a+3.5),26);s.el.style.filter=`brightness(${1-P(t,e-.9,e)})`;});
+let TR=[];
+let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function grain(){const c=$('grain').getContext('2d');const d=c.createImageData(480,270);for(let i=0;i<d.data.length;i+=4){const v=rnd()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}c.putImageData(d,0,0)}
+async function seek(v,time){ if(!(Math.abs(v.currentTime-time)<1e-4&&v.readyState>=2)){await new Promise(r=>{v.addEventListener('seeked',r,{once:true});v.currentTime=time;});}
+ if(v.requestVideoFrameCallback){await Promise.race([new Promise(r=>v.requestVideoFrameCallback(()=>r())),new Promise(r=>setTimeout(r,120))]);} }
+window.ready=async()=>{ for(const s of SC) if(s.v&&s.v.readyState<2) await new Promise(r=>s.v.addEventListener('loadeddata',r,{once:true}));};
+window.onFrame=async function(t){
+ seed=1+Math.floor(t*30)*7919; grain();
+ for(const s of SC){const on=t>=s.a&&t<s.b+(s.id==='s16'?0:0.3); s.el.style.display=on?'block':'none';
+  if(on){ if(s.v){await seek(s.v,Math.min(s.v.duration-0.04,s.off+(t-s.a)));}
+   if(s.sc!==1&&!s.cam.style.transform) {} 
+   s.cam.style.transform=''; if(s.sc!==1){s.cam.style.transform=`scale(${s.sc})`;}
+   s.fn(t,s); s.el.style.opacity=s.a===0?1:Math.min(1,P(t,s.a,s.a+.3));
+   if(s.sh) s.sh.style.opacity=Math.min(P(t,s.a+.1,s.a+.6),1-P(t,s.b-.3,s.b));}}
+};
+</script></body></html>
