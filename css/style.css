@@ -338,3 +338,22 @@ figcaption { margin-top: .6rem; font-size: .85rem; color: var(--muted); }
 /* Owner request (Dec 2026): no "Made with AI" badges on images; disclosure is one line per section/project instead. */
 .ai-tag { display: none !important; }
 .cat-item.cat-wide { grid-column: 1 / -1; }
+
+/* ---------- Image viewer (click to enlarge) ---------- */
+.cat-img img, .fig-img img { cursor: zoom-in; }
+.viewer { position: fixed; inset: 0; z-index: 200; background: rgba(8,8,10,.97); display: flex; align-items: center; justify-content: center; padding: 3.5rem 4.5rem; }
+.viewer[hidden] { display: none; }
+.viewer-fig { margin: 0; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: .9rem; }
+.viewer-fig img { max-width: 100%; max-height: calc(100vh - 9rem); object-fit: contain; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.viewer-fig figcaption { color: #e6e6e3; font-size: .95rem; text-align: center; }
+.viewer-close { position: absolute; top: 1rem; right: 1.2rem; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; font-size: 1.2rem; }
+.viewer-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; font-size: 2rem; line-height: 1; }
+.viewer-nav.prev { left: 1rem; } .viewer-nav.next { right: 1rem; }
+.viewer-close:hover, .viewer-nav:hover { background: var(--accent); color: #111; }
+.viewer.single .viewer-nav { display: none; }
+body.viewer-open { overflow: hidden; }
+@media (max-width: 640px) {
+  .viewer { padding: 3.5rem .8rem; }
+  .viewer-nav { top: auto; bottom: 1rem; transform: none; width: 46px; height: 46px; }
+  .viewer-fig img { max-height: calc(100vh - 11rem); }
+}

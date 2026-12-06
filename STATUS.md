@@ -54,6 +54,7 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 - After every push: wait for the live site to match (`curl` js/data.js vs local), then check it in Playwright via the proxy.
 
 ## Decisions (newest first)
+- 2026-12-06 — Owner: clicking a work image should open it large. Added `js/viewer.js` (loaded on index + project pages): click/Enter on any `.cat-img img` or `.fig-img img` opens a full-screen viewer with caption, ←/→ (and swipe) through the same grid/section, Esc/✕/backdrop to close.
 - 2026-12-06 — Owner replaced the Kiro One film link with https://youtu.be/6AP5FiuG2Ng (updated in Motion Graphics + Kiro One page).
 - 2026-12-06 — Kiro One launch film (v5, 1:42) is on YouTube (Unlisted): https://youtu.be/6AP5FiuG2Ng . Added as a full-width first item in Motion Graphics (`wide: true`) and as a "Launch film" section on the Kiro One page.
 - 2026-12-06 — Owner asked to remove the "Made with AI" labels on the live site. Done as a compromise: image badges hidden (`.ai-tag{display:none}` in style.css; `ai` flags kept in data so they can return), but one short disclosure line stays per More Work section ("visuals are AI-assisted") and on concept case pages ("Visuals are AI-assisted (generated, then art-directed, edited and designed by me)"); cards say "AI-assisted visuals". Reason: fully hiding AI origin would mislead recruiters. Pending: V5 film upload (YouTube Unlisted link or "use small version").
