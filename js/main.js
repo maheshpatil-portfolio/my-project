@@ -274,7 +274,7 @@
       const tile = (inner) => ig ? `<div class="ig-card">${IG}${inner}${IG_FOOT}</div>` : inner;
       const items = (c.items || []).map((it) => {
         const media = it.video ? videoHtml(it.video)
-          : `<div class="cat-img" style="aspect-ratio:${escapeHtml(c.ratio || "4 / 3")}"><img src="${escapeHtml(it.src)}" alt="${escapeHtml([it.brand, it.title].filter(Boolean).join(" — "))}" loading="lazy">${it.ai ? `<span class="ai-tag">${escapeHtml(it.tag || "Made with AI")}</span>` : ""}</div>`;
+          : `<div class="cat-img" style="aspect-ratio:${escapeHtml(c.ratio || "4 / 3")}"><img src="${escapeHtml(it.src)}" alt="${escapeHtml([it.brand, it.title].filter(Boolean).join(" — "))}" loading="lazy">${it.ai ? `<span class="ai-tag tr">${escapeHtml(it.tag || "Made with AI")}</span>` : ""}</div>`;
         return `<figure class="cat-item">${tile(media)}<figcaption><strong>${escapeHtml(it.brand || "")}</strong>${it.brand && it.title ? " · " : ""}${escapeHtml(it.title || "")}</figcaption></figure>`;
       }).join("");
       const holders = showPh ? (c.placeholders || []).map((t) =>

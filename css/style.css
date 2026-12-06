@@ -328,3 +328,6 @@ figcaption { margin-top: .6rem; font-size: .85rem; color: var(--muted); }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* AI tag in the top-right corner (used where the top-left holds a logo) */
+.ai-tag.tr { left: auto; right: .6rem; }

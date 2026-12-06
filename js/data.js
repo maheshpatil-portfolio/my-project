@@ -264,8 +264,19 @@ const CASE_STUDIES = [
         ],
       },
       {
+        heading: "Topical posts",
+        text: ["One idea per occasion, one fixed frame. Concepts by me; these first versions are AI-generated and are being rebuilt by hand."],
+        layout: "grid",
+        images: [
+          { src: "assets/images/concepts/kiro-one/ai/social-republic-day.webp", ai: "ChatGPT", tagPos: "tr", alt: "Republic Day post: the scooter headlight drawn as the Ashoka Chakra", caption: "Republic Day" },
+          { src: "assets/images/concepts/kiro-one/ai/social-environment-day.webp", ai: "ChatGPT", tagPos: "tr", alt: "World Environment Day post: a charging plug whose cable grows into a plant", caption: "Environment Day" },
+          { src: "assets/images/concepts/kiro-one/ai/social-diwali.webp", ai: "ChatGPT", tagPos: "tr", alt: "Diwali post: a row of diyas lighting the road behind the scooter", caption: "Diwali" },
+          { src: "assets/images/concepts/kiro-one/ai/social-launch.webp", ai: "ChatGPT", tagPos: "tr", alt: "Launch post: the scooter riding out of a large zero on an orange background", caption: "Launch" },
+        ],
+      },
+      {
         heading: "Coming next",
-        list: ["Posters", "Standee & dangler", "Social posts", "30s launch video"],
+        list: ["Posters", "Standee & dangler", "Rebuilt social posts", "30s launch video"],
       },
     ],
   },
@@ -490,14 +501,18 @@ const CATEGORIES = [
   },
   {
     id: "social", title: "Social", script: "Media", ratio: "1 / 1", frame: "instagram",
-    note: "Posts, carousels and stories for brands. Kesar Lane is a concept brand; its product photos are AI-made.",
+    note: "Posts, carousels and stories for brands. Kesar Lane and Kiro One are concept brands; Kesar Lane product photos are AI-made, and posts tagged Made with AI are AI drafts being rebuilt.",
     items: [
       { src: "assets/images/concepts/kesar-lane/campaign/post-memory.webp", brand: "Kesar Lane", title: "Scent of a memory" },
       { src: "assets/images/concepts/kesar-lane/campaign/post-gifts.webp", brand: "Kesar Lane", title: "Gifts that glow" },
       { src: "assets/images/concepts/kesar-lane/campaign/post-calm.webp", brand: "Kesar Lane", title: "Moment of calm" },
+      // Kiro One topical posts: complete layouts from ChatGPT, shown as placeholders until the owner's rebuilt versions arrive (then drop ai/tag)
+      { src: "assets/images/concepts/kiro-one/ai/social-republic-day.webp", brand: "Kiro One", title: "Republic Day", ai: "ChatGPT", tag: "Made with AI" },
+      { src: "assets/images/concepts/kiro-one/ai/social-environment-day.webp", brand: "Kiro One", title: "Environment Day", ai: "ChatGPT", tag: "Made with AI" },
+      { src: "assets/images/concepts/kiro-one/ai/social-diwali.webp", brand: "Kiro One", title: "Diwali", ai: "ChatGPT", tag: "Made with AI" },
+      { src: "assets/images/concepts/kiro-one/ai/social-launch.webp", brand: "Kiro One", title: "Launch", ai: "ChatGPT", tag: "Made with AI" },
     ],
     placeholders: [
-      "Product launch post",
       "Offer / sale post",
       "Carousel cover",
       "Corporate / hiring post",
