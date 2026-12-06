@@ -29,8 +29,6 @@
       ${dark ? `<svg class="sec-path" viewBox="0 0 1600 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
         <path id="${id}path" d="M-20 170 C 260 170, 380 80, 640 95 S 1060 175, 1300 120 S 1540 60, 1640 80" fill="none"/>
         <use href="#${id}path" class="sd-flow" stroke="#fff" stroke-opacity=".18" stroke-width="1.3" stroke-dasharray="5 7" fill="none"/>
-        <circle r="5" fill="#e8952f"><animateMotion dur="11s" repeatCount="indefinite"><mpath href="#${id}path"/></animateMotion></circle>
-        <circle r="14" fill="#e8952f" fill-opacity=".16"><animateMotion dur="11s" repeatCount="indefinite"><mpath href="#${id}path"/></animateMotion></circle>
       </svg>` : ""}`);
   });
 })();
