@@ -110,8 +110,10 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 - 2026-11-27 — Old Behance work removed from the site; no NDA project; LinkedIn link added; portfolio link added to his LinkedIn.
 
 ## Next steps
-0. Owner fills **More Work** categories with real work: send images + brand + one line each; add to `CATEGORIES[].items` as WebP in `assets/images/work/` (visible on the normal link while `SITE.showPlaceholders` is true).
-1. Kesar Lane: owner continues the campaign (story, packaging + gift tag, bag + card, brand guidelines). Add each to "Brand & social" as it arrives; when the set is done, an overview image becomes the hero.
-2. Suryana: owner rebuilds the slides by hand in PowerPoint (+ the "before" slide); his versions replace the AI ones, with no AI label. Then owner's own designs (slides, posters, in-store kit, motion videos) replace AI images over time; remove `inProgress` when a project is finished.
-3. Owner to update his CV PDF (still lists UI/UX + Figma) and send it to replace `assets/Mahesh-Patil-Resume.pdf`.
-4. 30 s personal brand film (owner's storyboard, revised): scene-by-scene plan in `work/showreel/PLAN.md`. Owner shoots and edits it himself; sends YouTube (Unlisted) link → embed on home page as showreel. Claude will not generate the footage.
+(Live check 2026-12-06: no errors, no broken images, no sideways scroll on desktop or phone; all 6 More Work sections filled; Kiro One film embedded.)
+1. Owner rebuilds AI drafts by hand, best first: Kiro One Republic Day, "Ride it home" (still shows placeholder "kiro-one.example"), Suryana "Off the chart"; Suryana deck slides in PowerPoint. Replace files, drop `ai` flags as each becomes his own.
+2. Updated CV PDF (remove UI/UX + Figma) → replace `assets/Mahesh-Patil-Resume.pdf`.
+3. Confirm/replace LinkedIn link (`SITE.socials` in js/data.js).
+4. Showreel at the top of the home page is empty: owner's 30 s brand film (`work/showreel/PLAN.md`) or reuse the Kiro One film cut-down.
+5. Real past work (Vivo / Coolpad / Genpact) if shareable → More Work.
+6. Remove `inProgress` from a case study once its work is final (all 3 currently show "In progress").
