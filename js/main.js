@@ -301,7 +301,7 @@
   $("#stats").hidden = !(SITE.stats && SITE.stats.length);
   $("#stats").innerHTML = (SITE.stats || []).map((s) => `<div class="stat"><strong>${escapeHtml(s.value)}</strong><span>${escapeHtml(s.label)}</span></div>`).join("");
   const ABBR = { "Photoshop": "Ps", "Illustrator": "Ai", "InDesign": "Id", "Premiere Pro": "Pr", "After Effects": "Ae", "CorelDRAW": "Cd", "PowerPoint": "Pp", "ChatGPT": "Gp", "Midjourney": "Mj", "Leonardo AI": "Le" };
-  $("#tools").innerHTML = SITE.tools.map((t) => `<li><span class="tool-ab" aria-hidden="true">${escapeHtml(ABBR[t] || t.slice(0, 2))}</span>${escapeHtml(t)}</li>`).join("");
+  $("#tools").innerHTML = SITE.tools.map((t) => `<li>${(SITE.toolIcons || {})[t] ? `<span class="tool-ab tool-logo" aria-hidden="true"><img src="${escapeHtml(SITE.toolIcons[t])}" alt="" loading="lazy"></span>` : `<span class="tool-ab" aria-hidden="true">${escapeHtml(ABBR[t] || t.slice(0, 2))}</span>`}${escapeHtml(t)}</li>`).join("");
 
   const email = $("#email-link");
   email.textContent = SITE.email;

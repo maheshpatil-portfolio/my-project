@@ -63,6 +63,17 @@ const SITE = {
     "Photoshop", "Illustrator", "InDesign", "Premiere Pro", "After Effects",
     "CorelDRAW", "PowerPoint", "ChatGPT", "Midjourney", "Leonardo AI",
   ],
+  // Tool logos (Simple Icons, CC0 SVGs; trademarks belong to their owners). Tools without one show a 2-letter tile.
+  toolIcons: {
+    "Photoshop": "assets/images/tools/photoshop.svg",
+    "Illustrator": "assets/images/tools/illustrator.svg",
+    "InDesign": "assets/images/tools/indesign.svg",
+    "Premiere Pro": "assets/images/tools/premiere-pro.svg",
+    "After Effects": "assets/images/tools/after-effects.svg",
+    "CorelDRAW": "assets/images/tools/coreldraw.svg",
+    "PowerPoint": "assets/images/tools/powerpoint.svg",
+    "ChatGPT": "assets/images/tools/chatgpt.svg",
+  },
 
   services: [
     { icon: "✦", title: "Branding & Visual Identity", text: "Brand materials, campaigns, retail and in-store branding, print and social creatives — always on-guideline." },

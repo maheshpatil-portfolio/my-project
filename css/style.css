@@ -569,3 +569,5 @@ body.viewer-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .sec-deco *, .sec-path * { animation: none !important; } .sec-path circle { display: none; } }
 main.deco-main { position: relative; overflow: hidden; }
 main.deco-main > :not(.sec-deco):not(.sec-path) { position: relative; z-index: 1; }
+.tool-ab.tool-logo { background: rgba(255,255,255,.06); }
+.tool-logo img { width: 1.15rem; height: 1.15rem; display: block; }
