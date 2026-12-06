@@ -5,7 +5,7 @@
 
 const SITE = {
   name: "Mahesh Patil",
-  role: "Graphic Designer & Motion Graphics Editor · 10+ yrs",
+  role: "Graphic Designer & Motion Graphics Editor · 11+ yrs",
   // Handwritten script line under the name in the intro.
   heroScript: "Designer & Motion Editor",
   tagline: "I build brand systems, campaigns, presentations and motion that stay consistent from the first sketch to the final frame.",
@@ -18,7 +18,7 @@ const SITE = {
   showPlaceholders: false,
 
   // Your résumé/CV PDF in assets/. Leave empty ("") to hide the "Download résumé" button.
-  resume: "assets/Mahesh-Patil-Resume.pdf?v=20261206",
+  resume: "assets/Mahesh-Patil-Resume.pdf?v=20261206b",
 
   // A PDF version of your portfolio (many companies in India ask for one). Leave "" to hide the button.
   portfolioPdf: "",
@@ -34,14 +34,14 @@ const SITE = {
   showreelBreakdown: [],
 
   about: [
-    "I'm Mahesh Patil, a Lead Graphic Designer with 10+ years of experience in branding, graphic design, motion graphics and visual storytelling. I've built brand, retail and marketing creative for Vivo and Coolpad, led a team of designers and video editors, and today create presentations, infographics and digital assets for global stakeholders at Genpact.",
+    "I'm Mahesh Patil, a Lead Graphic Designer with 11+ years of experience in branding, graphic design, motion graphics and visual storytelling. I've built brand, retail and marketing creative for Vivo and Coolpad, led a team of designers and video editors, and today create presentations, infographics and digital assets for global stakeholders at Genpact.",
     "I care about clean design, strong storytelling and brand consistency across digital, print and motion. I work closely with marketing, business and IT teams, and use AI tools like ChatGPT, Midjourney and Leonardo AI to explore concepts faster without compromising craft.",
     "I'm looking for my next full-time role as a lead or senior designer, where I can shape a brand's visual voice and help a creative team do its best work.",
   ],
 
   // Highlights. Leave empty [] to hide.
   stats: [
-    { value: "10+", label: "Years experience" },
+    { value: "11+", label: "Years experience" },
     { value: "6", label: "Companies" },
     { value: "3", label: "Awards" },
   ],
