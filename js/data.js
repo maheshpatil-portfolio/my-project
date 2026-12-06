@@ -266,7 +266,7 @@ const CASE_STUDIES = [
       {
         heading: "Launch film",
         text: ["Every feature, one film. AI-assisted footage; storyboard, edit, typography and sound direction by me."],
-        videos: ["https://youtu.be/rku-iv0pfvw"],
+        videos: ["https://youtu.be/6AP5FiuG2Ng"],
       },
       {
         heading: "Topical posts",
@@ -577,7 +577,7 @@ const CATEGORIES = [
     id: "motion", title: "Motion", script: "Graphics", ratio: "16 / 9",
     note: "Logo reveals, data animation and social promos. AI-assisted.",
     items: [
-      { video: "https://youtu.be/rku-iv0pfvw", brand: "Kiro One", title: "Launch film (1:42)", wide: true },
+      { video: "https://youtu.be/6AP5FiuG2Ng", brand: "Kiro One", title: "Launch film (1:42)", wide: true },
       { video: "assets/videos/kiro-one-logo-reveal.mp4", poster: "assets/videos/kiro-one-logo-reveal.webp", brand: "Kiro One", title: "Logo reveal", ai: "Claude", tag: "Made with AI" },
       { video: "assets/videos/suryana-results-opener.mp4", poster: "assets/videos/suryana-results-opener.webp", brand: "Suryana", title: "Results opener", ai: "Claude", tag: "Made with AI" },
       { video: "assets/videos/kesar-lane-post-promo.mp4", poster: "assets/videos/kesar-lane-post-promo.webp", brand: "Kesar Lane", title: "Post promo", ai: "Claude", tag: "Made with AI" },
