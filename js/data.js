@@ -276,8 +276,19 @@ const CASE_STUDIES = [
         ],
       },
       {
+        heading: "Print & in-store",
+        text: ["The same look from poster to shop floor. AI drafts for now."],
+        layout: "grid",
+        images: [
+          { src: "assets/images/concepts/kiro-one/ai/work-launch-poster.webp", ai: "ChatGPT", tagPos: "tr", alt: "Launch poster: the orange scooter with the line The city just got quieter and three specs", caption: "Launch poster" },
+          { src: "assets/images/concepts/kiro-one/ai/work-test-ride-flyer.webp", ai: "ChatGPT", tagPos: "tr", alt: "Test ride week flyer on an orange background", caption: "Flyer" },
+          { src: "assets/images/concepts/kiro-one/ai/work-showroom.webp", ai: "ChatGPT", tagPos: "tr", alt: "Showroom with fascia sign, standee and hanging danglers", caption: "Showroom" },
+          { src: "assets/images/concepts/kiro-one/ai/work-instore-kit.webp", ai: "ChatGPT", tagPos: "tr", alt: "In-store kit: standee, dangler, shelf strip, counter card and floor sticker", caption: "In-store kit" },
+        ],
+      },
+      {
         heading: "Coming next",
-        list: ["Posters", "Standee & dangler", "Rebuilt social posts", "30s launch video"],
+        list: ["Rebuilt versions by hand", "30s launch video"],
       },
     ],
   },
@@ -539,12 +550,14 @@ const CATEGORIES = [
     id: "retail", title: "Retail", script: "Branding", ratio: "4 / 3",
     note: "In-store branding: danglers, standees, signage and POSM.",
     items: [
+      { src: "assets/images/concepts/kiro-one/ai/work-showroom.webp", brand: "Kiro One", title: "Showroom branding", ai: "ChatGPT", tag: "Made with AI" },
+      { src: "assets/images/concepts/kiro-one/ai/work-instore-kit.webp", brand: "Kiro One", title: "In-store kit", ai: "ChatGPT", tag: "Made with AI" },
+      { src: "assets/images/concepts/kiro-one/ai/work-dangler-shelf-strip.webp", brand: "Kiro One", title: "Dangler and shelf strip", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/kesar-lane/ai/work-shop-signage.webp", brand: "Kesar Lane", title: "Shop signage", ai: "ChatGPT", tag: "Made with AI" },
+      { src: "assets/images/concepts/chai-theory/ai/work-shopfront.webp", brand: "Chai Theory", title: "Kiosk signage", ai: "ChatGPT", tag: "Made with AI" },
     ],
     placeholders: [
       "Vivo / Coolpad in-store branding photo",
-      "Dangler or shelf strip",
-      "POSM kit layout",
     ],
   },
   {
