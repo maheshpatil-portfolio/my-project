@@ -541,10 +541,9 @@ const CATEGORIES = [
       { src: "assets/images/concepts/kiro-one/ai/work-launch-poster.webp", brand: "Kiro One", title: "Launch poster", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/kiro-one/ai/work-test-ride-flyer.webp", brand: "Kiro One", title: "Test ride flyer", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/suryana-renewables/ai/work-annual-report.webp", brand: "Suryana", title: "Annual report", fit: "contain", ai: "ChatGPT", tag: "Made with AI" },
+      { src: "assets/images/concepts/kesar-lane/ai/work-standee.webp", brand: "Kesar Lane", title: "Roll-up standee", fit: "contain", bg: "#b9b1ab", ai: "ChatGPT", tag: "Made with AI" },
     ],
-    placeholders: [
-      "Roll-up standee",
-    ],
+    placeholders: [],
   },
   {
     id: "retail", title: "Retail", script: "Branding", ratio: "4 / 3",
@@ -565,9 +564,9 @@ const CATEGORIES = [
     note: "Logos and identities, with the idea behind each.",
     items: [
       { src: "assets/images/concepts/kesar-lane/campaign/logo.webp", brand: "Kesar Lane", title: "A diya flame on lotus leaves" },
+      { src: "assets/images/concepts/kiro-one/ai/work-logo.webp", brand: "Kiro One", title: "Wordmark with a wheel O", fit: "contain", bg: "#fcf9f5", ai: "ChatGPT", tag: "Made with AI" },
     ],
     placeholders: [
-      "Logo 2",
       "Logo 3",
     ],
   },
