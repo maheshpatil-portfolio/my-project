@@ -145,3 +145,5 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 - 2026-12-06: LinkedIn banner title changed to "Graphic & Motion Designer" (owner; banner only — site/resume unchanged).
 - 2026-12-06: LinkedIn article draft (topic 2: Using AI in design without losing the craft) in Claude Docs: https://claude.ai/artifact/WJT8or1UApx9382LoEtUjT — owner edits and publishes himself; nothing posted.
 - 2026-12-06: Article rewritten warmer, then shortened (~250 words) at owner request. Cover: work/linkedin/Article-cover-AI-craft.png (1920×1080, source article-cover.html).
+
+- 2026-12-06: Owner: this is the FINAL site. Deleted branches site-v1-backup, portfolio, trials and tag site-v1-2026-12-06; only `main` remains (= live). Future changes: make them on main only after owner approval (no trials branch).
