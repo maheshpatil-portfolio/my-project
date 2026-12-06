@@ -144,3 +144,4 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 - 2026-12-06: Owner: DO NOT post anything to LinkedIn (no drafts/publishing via Typefully) unless he explicitly asks.
 - 2026-12-06: LinkedIn banner title changed to "Graphic & Motion Designer" (owner; banner only — site/resume unchanged).
 - 2026-12-06: LinkedIn article draft (topic 2: Using AI in design without losing the craft) in Claude Docs: https://claude.ai/artifact/WJT8or1UApx9382LoEtUjT — owner edits and publishes himself; nothing posted.
+- 2026-12-06: Article rewritten warmer, then shortened (~250 words) at owner request. Cover: work/linkedin/Article-cover-AI-craft.png (1920×1080, source article-cover.html).
