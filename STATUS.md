@@ -142,3 +142,4 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 - 2026-12-06: LinkedIn Featured covers (1200×627 @2x): portfolio, Kiro One film, Suryana, Kesar Lane, resume — work/linkedin/Featured-*.png (source featured.html).
 - 2026-12-06: Typefully connected (social set 379649) to LinkedIn linkedin.com/in/mahesh-patil-14380896 — confirms the site's LinkedIn link is current. Free quota: 10 published posts/month (resets 1 Jan). Always save as draft and get owner OK before publishing.
 - 2026-12-06: Owner: DO NOT post anything to LinkedIn (no drafts/publishing via Typefully) unless he explicitly asks.
+- 2026-12-06: LinkedIn banner title changed to "Graphic & Motion Designer" (owner; banner only — site/resume unchanged).
