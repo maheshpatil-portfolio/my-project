@@ -278,7 +278,7 @@
           ? `<div class="cat-img" style="aspect-ratio:${escapeHtml(c.ratio || "16 / 9")}"><video src="${escapeHtml(it.video)}"${it.poster ? ` poster="${escapeHtml(it.poster)}"` : ""} muted loop playsinline preload="metadata" ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "controls" : "autoplay"} aria-label="${escapeHtml([it.brand, it.title].filter(Boolean).join(" — "))}"></video>${aiTag}</div>`
           : it.video ? videoHtml(it.video)
           : `<div class="cat-img" style="aspect-ratio:${escapeHtml(c.ratio || "4 / 3")}"><img src="${escapeHtml(it.src)}"${it.fit === "contain" ? ` class="fit-contain"${it.bg ? ` style="background:${escapeHtml(it.bg)}"` : ""}` : ""} alt="${escapeHtml([it.brand, it.title].filter(Boolean).join(" — "))}" loading="lazy">${it.ai ? `<span class="ai-tag tr">${escapeHtml(it.tag || "Made with AI")}</span>` : ""}</div>`;
-        return `<figure class="cat-item">${tile(media)}<figcaption><strong>${escapeHtml(it.brand || "")}</strong>${it.brand && it.title ? " · " : ""}${escapeHtml(it.title || "")}</figcaption></figure>`;
+        return `<figure class="cat-item${it.wide ? " cat-wide" : ""}">${tile(media)}<figcaption><strong>${escapeHtml(it.brand || "")}</strong>${it.brand && it.title ? " · " : ""}${escapeHtml(it.title || "")}</figcaption></figure>`;
       }).join("");
       const holders = showPh ? (c.placeholders || []).map((t) =>
         `<figure class="cat-item">${tile(`<div class="cat-ph" style="aspect-ratio:${escapeHtml(c.ratio || "4 / 3")}"><span>+ Add</span><p>${escapeHtml(t)}</p></div>`)}<figcaption>Placeholder</figcaption></figure>`).join("") : "";

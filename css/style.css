@@ -337,3 +337,4 @@ figcaption { margin-top: .6rem; font-size: .85rem; color: var(--muted); }
 
 /* Owner request (Dec 2026): no "Made with AI" badges on images; disclosure is one line per section/project instead. */
 .ai-tag { display: none !important; }
+.cat-item.cat-wide { grid-column: 1 / -1; }
