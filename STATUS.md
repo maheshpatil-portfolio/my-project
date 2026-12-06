@@ -54,6 +54,7 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 - After every push: wait for the live site to match (`curl` js/data.js vs local), then check it in Playwright via the proxy.
 
 ## Decisions (newest first)
+- 2026-12-06 — Replaced Kiro One logo (now white on near-black, square) and Kesar Lane standee ("Gifts that glow.", correct line logo) with corrected AI versions. All sections now filled except Motion (needs a real clip) and 3 social slots (offer, carousel, story) + the real Vivo/Coolpad photo slot.
 - 2026-12-06 — Suryana logo (corrected AI version matching the deck: striped half-sun, lowercase) added to Logo Folio, tagged. Logo Folio now has 3 logos, no placeholders. Waiting on corrected Kiro One logo + Kesar Lane standee from ChatGPT, 3 social posts, motion clip.
 - 2026-12-06 — AI-draft batch 3 added (tagged): Print = Kesar Lane roll-up standee (wrong AI logo + "TM"; fix in rebuild); Logo Folio = Kiro One wordmark. Category items now accept `bg` with `fit: "contain"`. Still missing: Suryana logo, 3 social (offer, carousel, story), motion clip.
 - 2026-12-06 — AI-draft batch 2 added (tagged): Retail = Kiro One showroom, in-store kit, dangler + shelf strip, Chai Theory kiosk signage (Chai Theory is still a draft case study). Kiro One page got a "Print & in-store" section. Owner also sent a plain gift-box photo with no branding: not added (it is a background, not a design). Still missing: Kesar Lane standee, Kiro One + Suryana logos, 3 social (offer, carousel, story), motion clip.

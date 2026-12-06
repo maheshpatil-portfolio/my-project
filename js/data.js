@@ -564,7 +564,7 @@ const CATEGORIES = [
     note: "Logos and identities, with the idea behind each.",
     items: [
       { src: "assets/images/concepts/kesar-lane/campaign/logo.webp", brand: "Kesar Lane", title: "A diya flame on lotus leaves" },
-      { src: "assets/images/concepts/kiro-one/ai/work-logo.webp", brand: "Kiro One", title: "Wordmark with a wheel O", fit: "contain", bg: "#fcf9f5", ai: "ChatGPT", tag: "Made with AI" },
+      { src: "assets/images/concepts/kiro-one/ai/work-logo.webp", brand: "Kiro One", title: "Wordmark with a wheel O", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/suryana-renewables/ai/work-logo.webp", brand: "Suryana", title: "A rising sun in stripes", ai: "ChatGPT", tag: "Made with AI" },
     ],
     placeholders: [],
