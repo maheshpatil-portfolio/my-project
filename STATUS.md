@@ -120,3 +120,4 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 4. Showreel at the top of the home page is empty: owner's 30 s brand film (`work/showreel/PLAN.md`) or reuse the Kiro One film cut-down.
 5. Real past work (Vivo / Coolpad / Genpact) if shareable → More Work.
 6. Remove `inProgress` from a case study once its work is final (all 3 currently show "In progress").
+- 2026-12-06: New designed résumé (site style: dark header, Poppins, saffron) with portfolio link, in `work/resume/` (source resume.html, render.js). UI/UX cert and Figma removed per positioning. Not yet replacing assets/Mahesh-Patil-Resume.pdf; waiting for owner OK.
