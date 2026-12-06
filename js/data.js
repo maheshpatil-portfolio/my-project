@@ -503,7 +503,7 @@ const PROJECTS = [];
 const CATEGORIES = [
   {
     id: "presentations", title: "Presentation", script: "Design", ratio: "16 / 9",
-    note: "Corporate decks, infographics and report pages. Suryana is a concept brand; slides tagged Made with AI are AI drafts being rebuilt.",
+    note: "Corporate decks, infographics and report pages. Suryana is a concept brand; visuals are AI-assisted.",
     items: [
       { src: "assets/images/concepts/suryana-renewables/ai/work-deck-cover.webp", brand: "Suryana", title: "Deck cover", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/suryana-renewables/ai/work-deck-revenue.webp", brand: "Suryana", title: "Data slide", ai: "ChatGPT", tag: "Made with AI" },
@@ -513,7 +513,7 @@ const CATEGORIES = [
   },
   {
     id: "social", title: "Social", script: "Media", ratio: "1 / 1", frame: "instagram",
-    note: "Posts, carousels and stories for brands. Kesar Lane, Kiro One and Suryana are concept brands; Kesar Lane product photos are AI-made, and posts tagged Made with AI are AI drafts being rebuilt.",
+    note: "Posts, carousels and stories for brands. Kesar Lane, Kiro One and Suryana are concept brands; visuals are AI-assisted.",
     items: [
       { src: "assets/images/concepts/kesar-lane/campaign/post-memory.webp", brand: "Kesar Lane", title: "Scent of a memory" },
       { src: "assets/images/concepts/kesar-lane/campaign/post-gifts.webp", brand: "Kesar Lane", title: "Gifts that glow" },
@@ -535,7 +535,7 @@ const CATEGORIES = [
   },
   {
     id: "print", title: "Print", script: "Media", ratio: "3 / 4",
-    note: "Posters, flyers, brochures and standees.",
+    note: "Posters, flyers, brochures and standees. Concept brands; visuals are AI-assisted.",
     items: [
       { src: "assets/images/concepts/kiro-one/ai/work-launch-poster.webp", brand: "Kiro One", title: "Launch poster", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/kiro-one/ai/work-test-ride-flyer.webp", brand: "Kiro One", title: "Test ride flyer", ai: "ChatGPT", tag: "Made with AI" },
@@ -546,7 +546,7 @@ const CATEGORIES = [
   },
   {
     id: "retail", title: "Retail", script: "Branding", ratio: "4 / 3",
-    note: "In-store branding: danglers, standees, signage and POSM.",
+    note: "In-store branding: danglers, standees, signage and POSM. Concept brands; visuals are AI-assisted.",
     items: [
       { src: "assets/images/concepts/kiro-one/ai/work-showroom.webp", brand: "Kiro One", title: "Showroom branding", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/kiro-one/ai/work-instore-kit.webp", brand: "Kiro One", title: "In-store kit", ai: "ChatGPT", tag: "Made with AI" },
@@ -560,7 +560,7 @@ const CATEGORIES = [
   },
   {
     id: "logos", title: "Logo", script: "Folio", ratio: "1 / 1",
-    note: "Logos and identities, with the idea behind each.",
+    note: "Logos and identities, with the idea behind each. Kiro One and Suryana logos are AI-assisted drafts.",
     items: [
       { src: "assets/images/concepts/kesar-lane/campaign/logo.webp", brand: "Kesar Lane", title: "A diya flame on lotus leaves" },
       { src: "assets/images/concepts/kiro-one/ai/work-logo.webp", brand: "Kiro One", title: "Wordmark with a wheel O", ai: "ChatGPT", tag: "Made with AI" },
@@ -570,7 +570,7 @@ const CATEGORIES = [
   },
   {
     id: "motion", title: "Motion", script: "Graphics", ratio: "16 / 9",
-    note: "Logo reveals, data animation and social promos. These first clips were animated by Claude (Made with AI); my own edits will replace them.",
+    note: "Logo reveals, data animation and social promos. AI-assisted.",
     items: [
       { video: "assets/videos/kiro-one-logo-reveal.mp4", poster: "assets/videos/kiro-one-logo-reveal.webp", brand: "Kiro One", title: "Logo reveal", ai: "Claude", tag: "Made with AI" },
       { video: "assets/videos/suryana-results-opener.mp4", poster: "assets/videos/suryana-results-opener.webp", brand: "Suryana", title: "Results opener", ai: "Claude", tag: "Made with AI" },

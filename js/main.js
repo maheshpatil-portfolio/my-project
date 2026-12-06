@@ -161,7 +161,7 @@
             ${script ? `<span class="script cs-script">${escapeHtml(script)}</span>` : ""}
           </div>
           <p class="cs-summary-line">${escapeHtml(c.summary)}</p>
-          <p class="cs-status">${escapeHtml([kinds, c.year].filter(Boolean).join(" · "))}${status ? ` · ${escapeHtml(status)}` : ""}${c.thumb && c.thumbAi ? " · Cover image made with AI" : ""}</p>
+          <p class="cs-status">${escapeHtml([kinds, c.year].filter(Boolean).join(" · "))}${status ? ` · ${escapeHtml(status)}` : ""}${c.thumb && c.thumbAi ? " · AI-assisted visuals" : ""}</p>
           <span class="cs-more">View project →</span>
         </div>
       </a>`;

@@ -48,7 +48,8 @@
 
   if (!c) {
     document.title = `Not found — ${SITE.name}`;
-    main.innerHTML = `<section class="section cs-missing"><h1>Case study not found</h1>
+    const hasAi = !!(c.thumbAi || (c.hero && c.hero.ai) || (c.sections || []).some((s) => (s.images || []).some((im) => im.ai)));
+  main.innerHTML = `<section class="section cs-missing"><h1>Case study not found</h1>
       <p>It may have moved or isn't published yet.</p><a class="link" href="index.html">Back to home</a></section>`;
     return;
   }
@@ -73,7 +74,7 @@
       <div class="section cs-info">
         ${meta.length ? `<dl class="cs-meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
         ${c.outcome && !c.inProgress ? `<div class="cs-outcome"><span>Outcome</span><p>${esc(c.outcome)}</p></div>` : ""}
-        ${c.concept ? `<p class="cs-note">Concept project: fictional brand and figures. AI images are labelled.</p>` : ""}
+        ${c.concept ? `<p class="cs-note">Concept project: fictional brand and figures.${hasAi ? " Visuals are AI-assisted (generated, then art-directed, edited and designed by me)." : ""}</p>` : ""}
       </div>
       ${(c.sections || []).map((s) => `
         <section class="section cs-section">
