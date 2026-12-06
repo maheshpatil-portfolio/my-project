@@ -48,7 +48,6 @@
 
   if (!c) {
     document.title = `Not found — ${SITE.name}`;
-    const hasAi = !!(c.thumbAi || (c.hero && c.hero.ai) || (c.sections || []).some((s) => (s.images || []).some((im) => im.ai)));
   main.innerHTML = `<section class="section cs-missing"><h1>Case study not found</h1>
       <p>It may have moved or isn't published yet.</p><a class="link" href="index.html">Back to home</a></section>`;
     return;
@@ -62,6 +61,7 @@
     ["Tools", (c.tools || []).join(", ")],
   ].filter(([, v]) => v);
 
+  const hasAi = !!(c.thumbAi || (c.hero && c.hero.ai) || (c.sections || []).some((s) => (s.images || []).some((im) => im.ai)));
   main.innerHTML = `
     <article class="cs">
       <header class="section cs-hero">
