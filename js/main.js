@@ -226,17 +226,45 @@
     </article>`).join("");
 
   /* ---------- Experience & recognition ---------- */
-  $("#timeline").innerHTML = (SITE.experience || []).map((x) => `
-    <li class="job">
-      <div class="job-head">
-        <div>
-          <h3>${escapeHtml(x.role)}</h3>
-          <p class="job-company">${escapeHtml(x.company)}</p>
-        </div>
-        <p class="job-meta">${escapeHtml(x.dates)}<br>${escapeHtml(x.location || "")}</p>
+  // Experience: logo tile, date pill, duration, location; numbered cards on a timeline.
+  const MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+  const ym = (t) => { const m = /([a-z]{3})\w*\s+(\d{4})/i.exec(t || ""); return m ? Number(m[2]) * 12 + MON[m[1].toLowerCase()] : null; };
+  const span = (dates) => {
+    const [from, to] = String(dates).split(/–|-/).map((x) => x.trim());
+    const now = new Date(), a = ym(from), b = /present/i.test(to || "") ? now.getFullYear() * 12 + now.getMonth() : ym(to);
+    if (a == null || b == null) return "";
+    const n = b - a + 1, y = Math.floor(n / 12), mo = n % 12;
+    return [y ? `${y} yr${y > 1 ? "s" : ""}` : "", mo ? `${mo} mo${mo > 1 ? "s" : ""}` : ""].filter(Boolean).join(" ");
+  };
+  const logoFor = (company) => {
+    const L = SITE.brandLogos || {};
+    const key = Object.keys(L).find((k) => company.toLowerCase().includes(k.split(" ")[0].toLowerCase()));
+    return key ? L[key] : null;
+  };
+  const JIC = {
+    cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  };
+  const jsvg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${JIC[k]}</svg>`;
+  $("#timeline").innerHTML = (SITE.experience || []).map((x, i) => {
+    const lg = logoFor(x.company || ""), cur = /present/i.test(x.dates || ""), d = span(x.dates);
+    return `
+    <li class="job${cur ? " is-current" : ""}">
+      <span class="job-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+      <div class="job-side">
+        ${lg ? `<div class="job-logo"><img src="${escapeHtml(lg.src)}" alt="${escapeHtml(x.company)}" style="--h:${Math.round((Number(lg.h) || 26) * 1.05)}px" loading="lazy"></div>` : ""}
+        <p class="job-pill">${jsvg("cal")}${escapeHtml(x.dates)}</p>
+        <p class="job-sub">${d ? `<span>${jsvg("clock")}${escapeHtml(d)}</span>` : ""}${x.location ? `<span>${jsvg("pin")}${escapeHtml(x.location)}</span>` : ""}</p>
       </div>
-      <ul>${(x.points || []).map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}</ul>
-    </li>`).join("");
+      <div class="job-main">
+        ${cur ? `<span class="job-now">Current role</span>` : ""}
+        <h3>${escapeHtml(x.role)}</h3>
+        <p class="job-company">${escapeHtml(x.company)}</p>
+        <ul>${(x.points || []).map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}</ul>
+      </div>
+    </li>`;
+  }).join("");
   const list = (id, items, fmt) => { const el = $(id); if (el) el.innerHTML = (items || []).map(fmt).join(""); };
   // Info cards: Lucide icons (ISC licence)
   const IC = {
