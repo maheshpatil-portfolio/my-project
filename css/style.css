@@ -509,3 +509,22 @@ body.viewer-open { overflow: hidden; }
   .job-side { grid-template-columns: 1fr; }
   .job-logo { grid-row: auto; }
 }
+
+/* ---------- About: lead + cards + dark side panel ---------- */
+.about-text .about-lead { position: relative; font-size: clamp(1.2rem, 1.9vw, 1.5rem); font-weight: 600; line-height: 1.5; letter-spacing: -.01em; padding-left: 1.4rem; border-left: 4px solid var(--accent); }
+.about-lead mark { background: linear-gradient(transparent 62%, rgba(232,149,47,.35) 62%); color: inherit; padding: 0 .1em; }
+.about-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.8rem; }
+.about-card { padding: 1.4rem; background: var(--card); border-radius: var(--radius); border: 1px solid rgba(0,0,0,.05); box-shadow: 0 10px 30px -20px rgba(0,0,0,.25); }
+.about-card h3 { display: flex; align-items: center; gap: .7rem; margin-bottom: .8rem; font-size: 1.05rem; }
+.about-text .about-card p { font-size: .95rem; margin: 0; color: #333; }
+.about-side { background: #161616; color: var(--on-dark, #f2f2ee); box-shadow: 0 20px 40px -24px rgba(0,0,0,.5); position: relative; overflow: hidden; }
+.about-side::after { content: ""; position: absolute; right: -60px; top: -60px; width: 180px; height: 180px; border-radius: 50%; border: 1px solid rgba(232,149,47,.25); box-shadow: 0 0 0 30px rgba(232,149,47,.04); pointer-events: none; }
+.about-side .stats { border-bottom-color: rgba(255,255,255,.1); }
+.about-side .stat strong { color: var(--accent); }
+.about-side .stat span { color: #a9a9a4; white-space: nowrap; font-size: .78rem; }
+.about-side h3 { color: #fff; }
+.about-side .tools { gap: .5rem; }
+.about-side .tools li { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .65rem .3rem .3rem; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; color: #e6e6e2; background: rgba(255,255,255,.03); transition: border-color .2s ease; }
+.about-side .tools li:hover { border-color: var(--accent); }
+.tool-ab { display: grid; place-items: center; width: 1.55rem; height: 1.55rem; border-radius: 5px; background: rgba(232,149,47,.16); color: var(--accent); font-weight: 700; font-size: .7rem; }
+@media (max-width: 640px) { .about-cards { grid-template-columns: 1fr; } .about-text .about-lead { padding-left: 1rem; } }

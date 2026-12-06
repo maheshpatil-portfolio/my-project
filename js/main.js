@@ -291,10 +291,17 @@
     return `<li class="lang-li"><span class="lang-top"><strong>${escapeHtml(name)}</strong><em>${escapeHtml(lvl)}</em></span>${n ? `<span class="lang-bar" aria-hidden="true">${"<i></i>".repeat(n)}${"<i class=off></i>".repeat(5 - n)}</span>` : ""}</li>`;
   });
 
-  $("#about-text").innerHTML = SITE.about.map((t) => `<p>${escapeHtml(t)}</p>`).join("");
+  // About: lead paragraph with highlights, the rest as labelled cards.
+  const AIC = ['<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/>',
+    '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'];
+  const hl = (t) => (SITE.aboutHighlights || []).reduce((acc, w) => acc.split(escapeHtml(w)).join(`<mark>${escapeHtml(w)}</mark>`), escapeHtml(t));
+  const [lead, ...rest] = SITE.about || [];
+  $("#about-text").innerHTML = (lead ? `<p class="about-lead">${hl(lead)}</p>` : "") +
+    (rest.length ? `<div class="about-cards">${rest.map((t, i) => `<div class="about-card"><h3><span class="ic-tile"><svg viewBox="0 0 24 24" aria-hidden="true">${AIC[i % AIC.length]}</svg></span>${escapeHtml((SITE.aboutLabels || [])[i] || "")}</h3><p>${escapeHtml(t)}</p></div>`).join("")}</div>` : "");
   $("#stats").hidden = !(SITE.stats && SITE.stats.length);
   $("#stats").innerHTML = (SITE.stats || []).map((s) => `<div class="stat"><strong>${escapeHtml(s.value)}</strong><span>${escapeHtml(s.label)}</span></div>`).join("");
-  $("#tools").innerHTML = SITE.tools.map((t) => `<li>${escapeHtml(t)}</li>`).join("");
+  const ABBR = { "Photoshop": "Ps", "Illustrator": "Ai", "InDesign": "Id", "Premiere Pro": "Pr", "After Effects": "Ae", "CorelDRAW": "Cd", "PowerPoint": "Pp", "ChatGPT": "Gp", "Midjourney": "Mj", "Leonardo AI": "Le" };
+  $("#tools").innerHTML = SITE.tools.map((t) => `<li><span class="tool-ab" aria-hidden="true">${escapeHtml(ABBR[t] || t.slice(0, 2))}</span>${escapeHtml(t)}</li>`).join("");
 
   const email = $("#email-link");
   email.textContent = SITE.email;

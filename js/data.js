@@ -48,6 +48,10 @@ const SITE = {
     "I'm looking for my next full-time role as a lead or senior designer, where I can shape a brand's visual voice and help a creative team do its best work.",
   ],
 
+  // About layout: words highlighted in the first paragraph, and labels for the next paragraphs (shown as cards).
+  aboutHighlights: ["Graphic Designer and Motion Graphic Designer", "11+ years"],
+  aboutLabels: ["How I work", "What I'm looking for"],
+
   // Highlights. Leave empty [] to hide.
   stats: [
     { value: "11+", label: "Years experience" },
