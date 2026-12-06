@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#333;font-family:Poppins,sans-serif;display:grid;gap:20px;padding:20px;width:1240px}
+.card{width:1200px;height:627px;background:#141414;color:#fff;position:relative;overflow:hidden}
+.card svg.bg{position:absolute;inset:0}
+.l{position:absolute;left:72px;top:0;bottom:0;width:440px;display:flex;flex-direction:column;justify-content:center;z-index:2}
+.kick{display:inline-flex;align-self:flex-start;font-size:15px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#141414;background:#e8952f;border-radius:99px;padding:7px 16px}
+h2{font-size:64px;font-weight:800;line-height:1.02;letter-spacing:-1.5px;margin-top:22px;background:linear-gradient(180deg,#fff,#b5b5b0);-webkit-background-clip:text;color:transparent}
+.script{font-family:'Mrs Saint Delafield',cursive;color:#e8952f;font-size:56px;line-height:1;margin:-4px 0 0 6px;transform:rotate(-5deg);transform-origin:left}
+p.sub{font-size:19px;color:#b9b9b4;margin-top:22px;line-height:1.45}
+.cta{margin-top:26px;font-size:16px;font-weight:600;color:#e8952f}
+.r{position:absolute;right:56px;top:50%;transform:translateY(-50%);z-index:1;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.08)}
+.r img{display:block}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play i{width:96px;height:96px;border-radius:50%;background:rgba(232,149,47,.95);display:grid;place-items:center;box-shadow:0 0 0 14px rgba(232,149,47,.2)}
+.play i:after{content:"";border-left:30px solid #141414;border-top:19px solid transparent;border-bottom:19px solid transparent;margin-left:8px}
+.tilt{transform:translateY(-50%) rotate(3deg)}
+</style></head><body>
+<template id="deco"><svg class="bg" viewBox="0 0 1200 627"><defs><pattern id="dp" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#fff" fill-opacity=".08"/></pattern></defs>
+<rect width="1200" height="627" fill="url(#dp)"/><circle cx="1130" cy="40" r="200" fill="none" stroke="#e8952f" stroke-opacity=".2" stroke-width="1.3"/>
+<circle cx="1130" cy="40" r="140" fill="none" stroke="#e8952f" stroke-opacity=".3" stroke-width="1.3" stroke-dasharray="2 9"/>
+<path d="M40 590 C 200 590, 280 520, 430 535 S 620 600, 760 560" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="6 8"/>
+<path d="M40 581l9 9-9 9-9-9z" fill="#e8952f"/><path d="M760 551l9 9-9 9-9-9z" fill="#e8952f"/></svg></template>
+
+<div class="card" id="c1"><div class="l"><span class="kick">Portfolio</span><h2>Mahesh Patil</h2><div class="script">Graphic &amp; Motion</div><p class="sub">Case studies, social, print, retail and motion work. 11+ years.</p><p class="cta">maheshpatil-portfolio.github.io/my-project →</p></div>
+<div class="r" style="width:600px;height:375px"><img src="site-hero.png" style="width:600px"></div></div>
+
+<div class="card" id="c2"><div class="l"><span class="kick">Motion film</span><h2>Kiro One</h2><div class="script">Launch film</div><p class="sub">A 1:34 product film for an electric scooter. Storyboard, edit, typography and sound direction.</p><p class="cta">Watch the film →</p></div>
+<div class="r" style="width:620px;height:349px"><img src="../../assets/images/concepts/kiro-one/ai/key-visual.webp" style="width:620px"><div class="play"><i></i></div></div></div>
+
+<div class="card" id="c3"><div class="l"><span class="kick">Case study</span><h2>Suryana</h2><div class="script">Presentations</div><p class="sub">An annual-results deck and infographic system for a solar company.</p><p class="cta">View the case study →</p></div>
+<div class="r" style="width:620px;height:349px"><img src="../../assets/images/concepts/suryana-renewables/ai/work-deck-cover.webp" style="width:620px"></div></div>
+
+<div class="card" id="c4"><div class="l"><span class="kick">Case study</span><h2>Kesar Lane</h2><div class="script">Festive campaign</div><p class="sub">A Diwali gifting campaign: social posts, print and motion.</p><p class="cta">View the case study →</p></div>
+<div class="r" style="width:440px;height:440px"><img src="../../assets/images/concepts/kesar-lane/campaign/post-memory.webp" style="width:440px"></div></div>
+
+<div class="card" id="c5"><div class="l"><span class="kick">Resume</span><h2>Resume</h2><div class="script">11+ years</div><p class="sub">Graphic Designer &amp; Motion Graphic Designer. Genpact, NetScore, Coolpad, Vivo.</p><p class="cta">Download PDF →</p></div>
+<div class="r tilt" style="width:350px;height:495px;right:120px;border-radius:8px"><img src="resume-p1-1.png" style="width:350px"></div></div>
+<script>document.querySelectorAll('.card').forEach(c=>c.prepend(document.getElementById('deco').content.cloneNode(true)));</script>
+</body></html>
