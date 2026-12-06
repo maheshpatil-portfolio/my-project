@@ -238,10 +238,30 @@
       <ul>${(x.points || []).map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}</ul>
     </li>`).join("");
   const list = (id, items, fmt) => { const el = $(id); if (el) el.innerHTML = (items || []).map(fmt).join(""); };
-  list("#achievements", SITE.achievements, (t) => `<li>${escapeHtml(t)}</li>`);
-  list("#education", SITE.education, (e) => `<li><strong>${escapeHtml(e.title)}</strong><span>${escapeHtml(e.place)}</span></li>`);
-  list("#certifications", SITE.certifications, (t) => `<li>${escapeHtml(t)}</li>`);
-  list("#languages", SITE.languages, (t) => `<li>${escapeHtml(t)}</li>`);
+  // Info cards: Lucide icons (ISC licence)
+  const IC = {
+    award: '<circle cx="12" cy="8" r="6"/><path d="M15.5 12.9 17 22l-5-3-5 3 1.5-9.1"/>',
+    cap: '<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+    badge: '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>',
+    lang: '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+    star: '<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+  };
+  const svg = (k, c = "") => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+  const head = (id, k) => { const h = $(id)?.closest(".info-card")?.querySelector("h3"); if (h && !h.querySelector("svg")) h.insertAdjacentHTML("afterbegin", `<span class="ic-tile">${svg(k)}</span>`); };
+  head("#achievements", "award"); head("#education", "cap"); head("#certifications", "badge"); head("#languages", "lang");
+  // "2 Bronze Awards at Genpact" -> bold award, muted place
+  list("#achievements", SITE.achievements, (t) => {
+    const m = t.match(/^(.*?)\s+at\s+(.*)$/);
+    return `<li class="ic-li">${svg("star", "li-ic")}<span>${m ? `<strong>${escapeHtml(m[1])}</strong><em>${escapeHtml(m[2])}</em>` : escapeHtml(t)}</span></li>`;
+  });
+  list("#education", SITE.education, (e) => `<li class="edu-li"><strong>${escapeHtml(e.title)}</strong><span>${escapeHtml(e.place)}</span></li>`);
+  list("#certifications", SITE.certifications, (t) => `<li class="cert-li">${svg("badge", "cert-ic")}<strong>${escapeHtml(t)}</strong></li>`);
+  const LEVEL = { native: 5, proficient: 4, fluent: 4, intermediate: 3, basic: 2 };
+  list("#languages", SITE.languages, (t) => {
+    const m = t.match(/^(.*?)\s*\((.*)\)$/); const name = m ? m[1] : t, lvl = m ? m[2] : "";
+    const n = LEVEL[lvl.toLowerCase()] || 0;
+    return `<li class="lang-li"><span class="lang-top"><strong>${escapeHtml(name)}</strong><em>${escapeHtml(lvl)}</em></span>${n ? `<span class="lang-bar" aria-hidden="true">${"<i></i>".repeat(n)}${"<i class=off></i>".repeat(5 - n)}</span>` : ""}</li>`;
+  });
 
   $("#about-text").innerHTML = SITE.about.map((t) => `<p>${escapeHtml(t)}</p>`).join("");
   $("#stats").hidden = !(SITE.stats && SITE.stats.length);
