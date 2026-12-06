@@ -154,13 +154,13 @@ for b in range(int((54.0 - 29.0) / (BEAT / 2))):
 
 # Riser 3.0 → 6.0 and impact at 6.0
 n = idx(3.0); x = rng.normal(0, 1, (n, 2))
-sweep = np.linspace(300, 9000, n) ** 1.0
+sweep = np.linspace(200, 1500, n) ** 1.0
 x = lowpass(x, sweep) * np.linspace(0, 1, n)[:, None] ** 2
-add(music, x, 3.0, gain=0.22)
+add(music, x, 3.0, gain=0.08)
 def impact():
     n = int(2.5 * SR); tt = np.arange(n) / SR
     boom = sine(38 + 60 * np.exp(-tt * 8), n) * np.exp(-tt * 2.2)
-    air = lp_fast(rng.normal(0, 1, n), 1800) * np.exp(-tt * 3.5)
+    air = lp_fast(rng.normal(0, 1, n), 500) * np.exp(-tt * 5)
     return boom * 1.0 + air * 0.6
 add(music, impact(), 6.0, gain=0.6)
 # lift into summary at 45 and 49
@@ -186,10 +186,10 @@ music *= fade[:, None]
 sfx = buf()
 def whoosh(length, f0, f1, g=1.0):
     n = int(length * SR); x = rng.normal(0, 1, n)
-    fc = np.geomspace(f0, f1, n)
-    y = lowpass(x, fc)
-    e = np.sin(np.linspace(0, np.pi, n)) ** 1.5
-    return y * e * g
+    fc = np.geomspace(min(f0, 300), min(f1, 900), n)
+    y = lowpass(lowpass(x, fc), fc)
+    e = np.sin(np.linspace(0, np.pi, n)) ** 3
+    return y * e * g * 0.25
 def blip(f, length=0.06, g=1.0):
     n = int(length * SR); tt = np.arange(n) / SR
     return (sine(f, n) * 0.8 + sine(f * 2, n) * 0.2) * np.exp(-tt * 60) * env(n, 0.002, 0, 1, 0.01) * g
@@ -216,8 +216,6 @@ add(sfx, click(0.6), 3.1)
 for k in range(4): add(sfx, click(0.35), 3.7 + k * 0.07, pan=0.1 * k)
 add(sfx, hum(2.4, 110, 118, 0.18), 4.0)
 add(sfx, blip(2200, 0.8, 0.12), 4.05)
-add(sfx, whoosh(0.6, 500, 4000, 0.18), 7.2, pan=-0.3)
-add(sfx, whoosh(0.6, 500, 4000, 0.18), 10.7, pan=-0.3)
 # 6.0 reveal: light sweep whoosh 7.6
 add(sfx, whoosh(1.2, 500, 5000, 0.35), 7.5, pan=-0.4)
 # scene-change whooshes (soft)
