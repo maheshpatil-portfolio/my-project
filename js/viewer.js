@@ -35,9 +35,32 @@
   }
   function close() { box.hidden = true; document.body.classList.remove("viewer-open"); img.src = ""; if (lastFocus) lastFocus.focus(); }
 
+  window.openViewer = open;
   document.addEventListener("click", (e) => {
     const el = e.target.closest(".cat-img img, .fig-img img");
-    if (el && !box.contains(el)) { e.preventDefault(); open(el); }
+    if (el && !box.contains(el) && !el.closest(".ig-card")) { e.preventDefault(); open(el); }
+  });
+
+  /* ---------- Instagram frame interactions (Social Media section) ---------- */
+  const toast = (msg) => { let t = document.querySelector(".ig-toast"); if (!t) { t = document.createElement("div"); t.className = "ig-toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1600); };
+  const setLike = (card, on) => { const b = card.querySelector(".ig-like"); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Unlike" : "Like");
+    if (on) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); } };
+  const burst = (card) => { const h = card.querySelector(".ig-burst"); h.classList.remove("go"); void h.offsetWidth; h.classList.add("go"); };
+  let clickTimer = null;
+  document.addEventListener("click", (e) => {
+    const card = e.target.closest(".ig-card"); if (!card) return;
+    const img = card.querySelector(".cat-img img");
+    if (e.target.closest(".ig-like")) { setLike(card, !card.querySelector(".ig-like").classList.contains("on")); return; }
+    if (e.target.closest(".ig-save")) { const b = e.target.closest(".ig-save"); const on = !b.classList.contains("on"); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); toast(on ? "Saved" : "Removed from saved"); return; }
+    if (e.target.closest(".ig-comment")) { if (img) open(img); return; }
+    if (e.target.closest(".ig-share")) { const url = location.href.split("#")[0] + "#cat-social";
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast("Link copied"), () => toast(url)); return; }
+    if (e.target.closest(".cat-img img")) {           // single tap = open large, double tap = like
+      e.preventDefault();
+      if (clickTimer) { clearTimeout(clickTimer); clickTimer = null; setLike(card, true); burst(card); return; }
+      clickTimer = setTimeout(() => { clickTimer = null; open(img); }, 260);
+    }
   });
   // keyboard: make images focusable and openable with Enter
   const mark = () => imgsIn(document).forEach((el) => { if (!el.hasAttribute("tabindex")) { el.tabIndex = 0; el.setAttribute("role", "button"); el.setAttribute("aria-label", "Open larger: " + (el.alt || "image")); } });

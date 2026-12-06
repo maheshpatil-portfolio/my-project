@@ -54,6 +54,7 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 - After every push: wait for the live site to match (`curl` js/data.js vs local), then check it in Playwright via the proxy.
 
 ## Decisions (newest first)
+- 2026-12-06 — Social Media section now uses a real Instagram-style frame (only that section, `frame: "instagram"`): brand avatar with story ring + handle ("kiroone"/"kesarlane"/"suryana", "Concept brand"), SVG action icons, caption line; interactions in `js/viewer.js`: hover lift, like toggle (red, pop), double-tap image = like + heart burst, single tap = large viewer, comment = large viewer, share = copy link (#cat-social) toast, save toggle + toast. No fake like counts. Reduced-motion respected.
 - 2026-12-06 — Owner: clicking a work image should open it large. Added `js/viewer.js` (loaded on index + project pages): click/Enter on any `.cat-img img` or `.fig-img img` opens a full-screen viewer with caption, ←/→ (and swipe) through the same grid/section, Esc/✕/backdrop to close.
 - 2026-12-06 — Owner replaced the Kiro One film link with https://youtu.be/6AP5FiuG2Ng (updated in Motion Graphics + Kiro One page).
 - 2026-12-06 — Kiro One launch film (v5, 1:42) is on YouTube (Unlisted): https://youtu.be/6AP5FiuG2Ng . Added as a full-width first item in Motion Graphics (`wide: true`) and as a "Launch film" section on the Kiro One page.

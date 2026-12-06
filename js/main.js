@@ -261,8 +261,18 @@
   window.addEventListener("scroll", () => nav.classList.toggle("scrolled", window.scrollY > 20), { passive: true });
 
   /* ---------- More work, by category ---------- */
-  const IG = `<div class="ig-head"><span class="ig-logo">Instagram</span><span class="ig-icons">♡ ⌯</span></div>`;
-  const IG_FOOT = `<div class="ig-foot"><span>♥&nbsp;&nbsp;◯&nbsp;&nbsp;➤</span><span>⌑</span></div>`;
+  // Instagram-style frame for the Social Media section (look + light interaction; no fake like counts)
+  const IG_BRANDS = { "Kiro One": ["kiroone", "#FF8A00", "#0B0F14", "K"], "Kesar Lane": ["kesarlane", "#E8A33D", "#2A1430", "K"], "Suryana": ["suryana", "#F28C28", "#0F1F3D", "S"] };
+  const SVG = {
+    heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.1C1.4 8 3.4 4.5 6.9 4.5c2 0 3.4 1.1 4.1 2.4.7-1.3 2.1-2.4 4.1-2.4 3.5 0 5.5 3.5 4.2 6.9-1.8 4.5-9.3 9.1-9.3 9.1z"/></svg>',
+    comment: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 1 1-3.9-7.1A8.4 8.4 0 0 1 20.5 11.6zM20.5 20.5l-2.6-3.3"/></svg>',
+    share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3 10 11.2M21.5 3l-7 18-3.6-8.2L2.5 9.2z"/></svg>',
+    save: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5z"/></svg>',
+  };
+  const IG = (it) => { const [h, c1, c2, ini] = IG_BRANDS[it.brand] || [String(it.brand || "brand").toLowerCase().replace(/\s+/g, ""), "#e8952f", "#222", (it.brand || "B")[0]];
+    return `<div class="ig-head"><span class="ig-ava" style="--c1:${c1};--c2:${c2}"><span>${escapeHtml(ini)}</span></span><span class="ig-user"><strong>${escapeHtml(h)}</strong><small>Concept brand</small></span><span class="ig-more" aria-hidden="true">•••</span></div>`; };
+  const IG_FOOT = (it) => `<div class="ig-foot"><button class="ig-btn ig-like" aria-label="Like" aria-pressed="false">${SVG.heart}</button><button class="ig-btn ig-comment" aria-label="Open large view">${SVG.comment}</button><button class="ig-btn ig-share" aria-label="Copy link">${SVG.share}</button><button class="ig-btn ig-save" aria-label="Save" aria-pressed="false">${SVG.save}</button></div>
+    <p class="ig-cap"><strong>${escapeHtml((IG_BRANDS[it.brand] || [it.brand || ""])[0])}</strong> ${escapeHtml(it.title || "")}</p>`;
   const showPh = preview || SITE.showPlaceholders;
   const catList = (typeof CATEGORIES === "undefined" ? [] : CATEGORIES)
     .filter((c) => (c.items || []).length || (showPh && (c.placeholders || []).length));
@@ -271,14 +281,14 @@
     $("#nav-more").hidden = false;
     $("#categories").innerHTML = catList.map((c, ci) => {
       const ig = c.frame === "instagram";
-      const tile = (inner) => ig ? `<div class="ig-card">${IG}${inner}${IG_FOOT}</div>` : inner;
+      const tile = (inner, it) => ig ? `<div class="ig-card">${IG(it || {})}<div class="ig-media">${inner}<span class="ig-burst" aria-hidden="true">${SVG.heart}</span></div>${IG_FOOT(it || {})}</div>` : inner;
       const items = (c.items || []).map((it) => {
         const aiTag = it.ai ? `<span class="ai-tag tr">${escapeHtml(it.tag || "Made with AI")}</span>` : "";
         const media = it.video && isVideoFile(it.video)
           ? `<div class="cat-img" style="aspect-ratio:${escapeHtml(c.ratio || "16 / 9")}"><video src="${escapeHtml(it.video)}"${it.poster ? ` poster="${escapeHtml(it.poster)}"` : ""} muted loop playsinline preload="metadata" ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "controls" : "autoplay"} aria-label="${escapeHtml([it.brand, it.title].filter(Boolean).join(" — "))}"></video>${aiTag}</div>`
           : it.video ? videoHtml(it.video)
           : `<div class="cat-img" style="aspect-ratio:${escapeHtml(c.ratio || "4 / 3")}"><img src="${escapeHtml(it.src)}"${it.fit === "contain" ? ` class="fit-contain"${it.bg ? ` style="background:${escapeHtml(it.bg)}"` : ""}` : ""} alt="${escapeHtml([it.brand, it.title].filter(Boolean).join(" — "))}" loading="lazy">${it.ai ? `<span class="ai-tag tr">${escapeHtml(it.tag || "Made with AI")}</span>` : ""}</div>`;
-        return `<figure class="cat-item${it.wide ? " cat-wide" : ""}">${tile(media)}<figcaption><strong>${escapeHtml(it.brand || "")}</strong>${it.brand && it.title ? " · " : ""}${escapeHtml(it.title || "")}</figcaption></figure>`;
+        return `<figure class="cat-item${it.wide ? " cat-wide" : ""}">${tile(media, it)}<figcaption><strong>${escapeHtml(it.brand || "")}</strong>${it.brand && it.title ? " · " : ""}${escapeHtml(it.title || "")}</figcaption></figure>`;
       }).join("");
       const holders = showPh ? (c.placeholders || []).map((t) =>
         `<figure class="cat-item">${tile(`<div class="cat-ph" style="aspect-ratio:${escapeHtml(c.ratio || "4 / 3")}"><span>+ Add</span><p>${escapeHtml(t)}</p></div>`)}<figcaption>Placeholder</figcaption></figure>`).join("") : "";
