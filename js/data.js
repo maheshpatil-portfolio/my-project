@@ -18,7 +18,7 @@ const SITE = {
   showPlaceholders: false,
 
   // Your résumé/CV PDF in assets/. Leave empty ("") to hide the "Download résumé" button.
-  resume: "assets/Mahesh-Patil-Resume.pdf?v=20261206e",
+  resume: "assets/Mahesh-Patil-Resume.pdf?v=20261206f",
 
   // A PDF version of your portfolio (many companies in India ask for one). Leave "" to hide the button.
   portfolioPdf: "",
@@ -62,6 +62,7 @@ const SITE = {
   // Tools, grouped (owner's list, Dec 2026). Same list on the resume.
   toolGroups: [
     { label: "Adobe", items: ["Photoshop", "Illustrator", "Premiere Pro", "After Effects", "InDesign"] },
+    { label: "Microsoft", items: ["Word", "Excel", "PowerPoint"] },
     { label: "AI tools", items: ["ChatGPT", "Claude", "Google Gemini", "Google Flow", "Google Vids", "Higgsfield", "ElevenLabs"] },
   ],
   // Tool logos (Simple Icons, CC0 SVGs; trademarks belong to their owners). Tools without one show a 2-letter tile.
@@ -71,6 +72,9 @@ const SITE = {
     "InDesign": "assets/images/tools/indesign.svg",
     "Premiere Pro": "assets/images/tools/premiere-pro.svg",
     "After Effects": "assets/images/tools/after-effects.svg",
+    "Word": "assets/images/tools/word.svg",
+    "Excel": "assets/images/tools/excel.svg",
+    "PowerPoint": "assets/images/tools/powerpoint.svg",
     "ChatGPT": "assets/images/tools/chatgpt.svg",
     "Claude": "assets/images/tools/claude.svg",
     "Google Gemini": "assets/images/tools/gemini.svg",
