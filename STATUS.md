@@ -54,7 +54,7 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 - After every push: wait for the live site to match (`curl` js/data.js vs local), then check it in Playwright via the proxy.
 
 ## Decisions
-- 2026-12-06 (trials branch): Trial 1 — site animations added in `js/anim.js` + CSS: hero name letters rise, script word writes in, scroll reveal with stagger, saffron scroll progress bar, image zoom on hover. Off for reduced-motion. NOT live; merge to main only when owner says "make it live".
+- 2026-12-06 (trials branch): Trial 1 — site animations added in `js/anim.js` + CSS: hero name letters rise, script word writes in, scroll reveal with stagger, saffron scroll progress bar, image zoom on hover. Off for reduced-motion. LIVE on main (owner said "make it live", 2026-12-06).
  (newest first)
 - 2026-12-06 — Owner: keep the current live site intact, do trials separately. Saved as branch `site-v1-backup` on GitHub (+ local tag `site-v1-2026-12-06`; tag push was refused by the proxy) (main = live). Trials happen on branch `trials` (not published by GitHub Pages); only merge to main when the owner approves. To restore: `git checkout main && git reset --hard origin/site-v1-backup` (force-push only with owner approval).
 - 2026-12-06 — Social Media section now uses a real Instagram-style frame (only that section, `frame: "instagram"`): brand avatar with story ring + handle ("kiroone"/"kesarlane"/"suryana", "Concept brand"), SVG action icons, caption line; interactions in `js/viewer.js`: hover lift, like toggle (red, pop), double-tap image = like + heart burst, single tap = large viewer, comment = large viewer, share = copy link (#cat-social) toast, save toggle + toast. No fake like counts. Reduced-motion respected.
