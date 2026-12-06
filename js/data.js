@@ -284,7 +284,7 @@ const CASE_STUDIES = [
     preview: "",
     role: "Logo, social design, layout & type (photos AI-generated)",
     year: "2026",
-    tools: ["Illustrator", "Photoshop", "ChatGPT (photos)"],
+    tools: ["Illustrator", "Photoshop", "AI image tools (photos)"],
     deliverables: ["Key visual", "9-post grid", "8-slide carousel", "6 stories", "Festive flyer & poster", "Pop-up stall dangler", "3 motion reels", "9 ad variants", "WhatsApp & email creatives"],
     outcome: "In progress — a 4-week Diwali campaign: 9-post grid, carousel, 6 stories, 3 motion reels and 9 ad variants from one key visual.",
     decisions: [
@@ -295,13 +295,13 @@ const CASE_STUDIES = [
     sections: [
       {
         heading: "Brand & social",
-        text: ["Logo, layout and type by me. Product photos made with AI (ChatGPT)."],
+        text: ["Logo, layout and type by me. Product photos made with AI."],
         layout: "grid",
         images: [
           { src: "assets/images/concepts/kesar-lane/campaign/logo.webp", alt: "Kesar Lane logo: a diya flame rising from lotus leaves above a gold serif wordmark on deep plum", caption: "Logo" },
-          { src: "assets/images/concepts/kesar-lane/campaign/post-memory.webp", alt: "Instagram post: Scent of a memory, a candle in an amber jar with the Kesar Lane label", caption: "Scent of a memory" },
-          { src: "assets/images/concepts/kesar-lane/campaign/post-gifts.webp", alt: "Instagram post: Gifts that glow, three amber candles, a plum gift box and a brass diya", caption: "Gifts that glow" },
-          { src: "assets/images/concepts/kesar-lane/campaign/post-calm.webp", alt: "Instagram post: Find your moment of calm, incense sticks in a brass lotus holder", caption: "Moment of calm" },
+          { src: "assets/images/concepts/kesar-lane/campaign/post-memory.webp", alt: "Instagram post: Scent of a memory, a lit candle in a red glass jar with the Kesar Lane label, warm bokeh lights behind", caption: "Scent of a memory" },
+          { src: "assets/images/concepts/kesar-lane/campaign/post-gifts.webp", alt: "Instagram post: Gifts that glow, a plum gift box with a gold ribbon on a brass plate, with diyas and marigolds", caption: "Gifts that glow" },
+          { src: "assets/images/concepts/kesar-lane/campaign/post-calm.webp", alt: "Instagram post: Find your moment of calm, a lit candle with the Kesar Lane label on a dark plum background", caption: "Moment of calm" },
         ],
       },
       {
@@ -490,10 +490,13 @@ const CATEGORIES = [
   },
   {
     id: "social", title: "Social", script: "Media", ratio: "1 / 1", frame: "instagram",
-    note: "Posts, carousels and stories for brands.",
-    items: [],
+    note: "Posts, carousels and stories for brands. Kesar Lane is a concept brand; its product photos are AI-made.",
+    items: [
+      { src: "assets/images/concepts/kesar-lane/campaign/post-memory.webp", brand: "Kesar Lane", title: "Scent of a memory" },
+      { src: "assets/images/concepts/kesar-lane/campaign/post-gifts.webp", brand: "Kesar Lane", title: "Gifts that glow" },
+      { src: "assets/images/concepts/kesar-lane/campaign/post-calm.webp", brand: "Kesar Lane", title: "Moment of calm" },
+    ],
     placeholders: [
-      "Festive post (Diwali / Independence Day)",
       "Product launch post",
       "Offer / sale post",
       "Carousel cover",
@@ -526,9 +529,10 @@ const CATEGORIES = [
   {
     id: "logos", title: "Logo", script: "Folio", ratio: "1 / 1",
     note: "Logos and identities, with the idea behind each.",
-    items: [],
+    items: [
+      { src: "assets/images/concepts/kesar-lane/campaign/logo.webp", brand: "Kesar Lane", title: "A diya flame on lotus leaves" },
+    ],
     placeholders: [
-      "Logo 1 (with a one-line idea)",
       "Logo 2",
       "Logo 3",
     ],
