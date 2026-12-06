@@ -390,3 +390,7 @@ body.viewer-open { overflow: hidden; }
 .ig-toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .ig-card, .ig-card:hover { transition: none; transform: none; } .ig-burst.go, .ig-like.pop { animation: none; } }
 .cat-grid.is-ig .cat-item > figcaption { display: none; }
+.ig-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ig-more { display: grid; place-items: center; width: 28px; height: 28px; }
+.ig-more svg { width: 22px; height: 22px; fill: #111; stroke: none; }
+.ig-burst svg { stroke: none; }

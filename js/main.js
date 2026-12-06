@@ -263,14 +263,16 @@
   /* ---------- More work, by category ---------- */
   // Instagram-style frame for the Social Media section (look + light interaction; no fake like counts)
   const IG_BRANDS = { "Kiro One": ["kiroone", "#FF8A00", "#0B0F14", "K"], "Kesar Lane": ["kesarlane", "#E8A33D", "#2A1430", "K"], "Suryana": ["suryana", "#F28C28", "#0F1F3D", "S"] };
+  // Icons: Lucide (ISC licence) – heart, message-circle, send, bookmark, ellipsis
   const SVG = {
-    heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.1C1.4 8 3.4 4.5 6.9 4.5c2 0 3.4 1.1 4.1 2.4.7-1.3 2.1-2.4 4.1-2.4 3.5 0 5.5 3.5 4.2 6.9-1.8 4.5-9.3 9.1-9.3 9.1z"/></svg>',
-    comment: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 1 1-3.9-7.1A8.4 8.4 0 0 1 20.5 11.6zM20.5 20.5l-2.6-3.3"/></svg>',
-    share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3 10 11.2M21.5 3l-7 18-3.6-8.2L2.5 9.2z"/></svg>',
-    save: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5z"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+    comment: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>',
+    share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>',
+    save: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>',
+    more: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>',
   };
   const IG = (it) => { const [h, c1, c2, ini] = IG_BRANDS[it.brand] || [String(it.brand || "brand").toLowerCase().replace(/\s+/g, ""), "#e8952f", "#222", (it.brand || "B")[0]];
-    return `<div class="ig-head"><span class="ig-ava" style="--c1:${c1};--c2:${c2}"><span>${escapeHtml(ini)}</span></span><span class="ig-user"><strong>${escapeHtml(h)}</strong><small>Concept brand</small></span><span class="ig-more" aria-hidden="true">•••</span></div>`; };
+    return `<div class="ig-head"><span class="ig-ava" style="--c1:${c1};--c2:${c2}"><span>${escapeHtml(ini)}</span></span><span class="ig-user"><strong>${escapeHtml(h)}</strong><small>Concept brand</small></span><span class="ig-more" aria-hidden="true">${SVG.more}</span></div>`; };
   const IG_FOOT = (it) => `<div class="ig-foot"><button class="ig-btn ig-like" aria-label="Like" aria-pressed="false">${SVG.heart}</button><button class="ig-btn ig-comment" aria-label="Open large view">${SVG.comment}</button><button class="ig-btn ig-share" aria-label="Copy link">${SVG.share}</button><button class="ig-btn ig-save" aria-label="Save" aria-pressed="false">${SVG.save}</button></div>
     <p class="ig-cap"><strong>${escapeHtml((IG_BRANDS[it.brand] || [it.brand || ""])[0])}</strong> ${escapeHtml(it.title || "")}</p>`;
   const showPh = preview || SITE.showPlaceholders;
