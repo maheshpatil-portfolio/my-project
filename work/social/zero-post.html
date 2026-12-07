@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{display:flex;gap:40px;padding:40px;background:#ccc;font-family:Poppins}
+.post{width:1080px;height:1080px;position:relative;overflow:hidden}
+.a{background:#FF8A00;color:#0B0F14}.b{background:#0B0F14;color:#fff}
+.logo{position:absolute;left:70px;top:64px;font:900 44px Poppins;letter-spacing:.18em}
+.b .logo b{color:#FF8A00}.a .logo b{color:#fff}
+.zero{position:absolute;left:150px;top:150px}
+.ph{position:absolute;left:400px;top:260px;width:700px;height:460px;border:4px dashed currentColor;opacity:.5;border-radius:24px;display:flex;align-items:center;justify-content:center;text-align:center;font:500 28px/1.4 Poppins}
+.lbl{position:absolute;left:250px;top:400px;width:200px;font:800 46px/1 Poppins;text-align:center}
+.lbl small{display:block;font:600 22px Poppins;letter-spacing:.12em;text-transform:uppercase;margin-top:6px;opacity:.75}
+h1{position:absolute;left:70px;bottom:70px;font:800 74px/1 Poppins;letter-spacing:-.02em}
+.b h1 em{font-style:normal;color:#FF8A00}.a h1 em{font-style:normal;color:#fff}
+.facts{position:absolute;right:70px;top:70px;display:flex;gap:36px;text-align:left}
+.facts div{font:800 44px/1 Poppins}.facts small{display:block;font:500 20px Poppins;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-top:6px}
+.rule{position:absolute;left:70px;right:70px;bottom:250px;height:3px;opacity:.25;background:currentColor}
+</style></head><body>
+<script>
+const zero=c=>`<svg class="zero" width="420" height="640" viewBox="0 0 420 640"><ellipse cx="210" cy="320" rx="170" ry="270" fill="none" stroke="${c}" stroke-width="70"/><g stroke="${c}" stroke-width="10" stroke-linecap="round" opacity=".55"><line x1="-200" y1="560" x2="120" y2="560"/><line x1="-200" y1="590" x2="60" y2="590"/><line x1="-200" y1="530" x2="40" y2="530"/></g></svg>`;
+for(const [k,c] of [['a','#0B0F14'],['b','#FF8A00']]) document.write(`<div class="post ${k}" id="${k}"><div class="logo">KIRO <b>ONE</b></div>${zero(c)}<div class="ph">your scooter cut-out<br>(side view, facing left,<br>front wheel inside the 0)</div><div class="rule"></div><h1>The city just<br>got <em>quieter.</em></h1><div class="facts"><div>0<small>emissions</small></div><div>120 km<small>per charge</small></div><div>Soon<small>launching</small></div></div></div>`);
+</script></body></html>
