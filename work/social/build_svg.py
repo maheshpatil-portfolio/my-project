@@ -38,8 +38,7 @@ svg=f'''<?xml version="1.0" encoding="UTF-8"?>
  <filter id="blur" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur stdDeviation="14"/></filter>
 </defs>
 <g id="01_Background"><rect width="1200" height="1200" fill="url(#bg)"/></g>
-<g id="02_Brush_Zero" fill="{B}"><path fill-rule="evenodd" d="{ring}"/>{''.join(f'<path d="{d}"/>' for d in streaks)}</g>
-<g id="03_Speed_Tail" fill="{B}">{''.join(f'<path d="{d}"/>' for d in tail)}</g>
+<g id="02_Brush_Zero" fill="{B}"><path fill-rule="evenodd" d="{open('out/zero-path.txt').read()}"/></g>
 <g id="04_Shadow"><ellipse cx="900" cy="878" rx="420" ry="22" fill="#000" fill-opacity=".4" filter="url(#blur)"/></g>
 <g id="05_Scooter"><image x="{sx}" y="{sy}" width="{1536*SC}" height="{1024*SC}" xlink:href="data:image/png;base64,{png}"/></g>
 <g id="06_Text" fill="{B}">

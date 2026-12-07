@@ -152,3 +152,4 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 - 2026-12-07: Owner asked for the zero post exactly as his reference image: made work/social/zero-orig.html → out/zero-orig.png (1200×1200, brush 0 drawn in SVG, scooter slot, same text/row).
 - 2026-12-07: Owner sent his scooter cut-out (transparent, AI render) → assembled reference post work/social/zero-full.html → out/zero-full.png. If posted, scooter is AI → "Made with AI" applies.
 - 2026-12-07: Made Illustrator-ready file work/social/out/Kiro-One-Zero-Post.svg (1200×1200, named groups: background, brush 0, tail, shadow, scooter embedded, live Poppins text, info row) matching his reference; generator build_svg.py. Needs Poppins (Adobe Fonts).
+- 2026-12-07: Zero brush now traced from the owner reference (trace0.py: visible strokes traced + ellipse fit for hidden part) and rebuilt in Kiro-One-Zero-Post.svg.
