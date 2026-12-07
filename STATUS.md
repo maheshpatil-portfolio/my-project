@@ -155,3 +155,4 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 - 2026-12-07: Zero brush now traced from the owner reference (trace0.py: visible strokes traced + ellipse fit for hidden part) and rebuilt in Kiro-One-Zero-Post.svg.
 - 2026-12-07: Typography options for the zero post: Poppins (current), Unbounded, Bebas Neue, Space Grotesk, Syne, Montserrat → work/social/out/type-*.svg/png, sheet type-options.png. Waiting for owner pick.
 - 2026-12-07: Owner built the Kiro One zero post himself in Illustrator (saved work/social/final-kiro-zero-owner.webp). Feedback given: add back "0 emissions", clear the mirror/swoosh overlap. Not on the site yet; scooter is AI → needs "Made with AI" tag if added.
+- 2026-12-07: Owner tried his rebuild on the site, then asked to keep the OLD Launch post → reverted to social-launch.webp. His rebuild (work/social/final-kiro-zero-owner-v2.webp) stays in working files only.
