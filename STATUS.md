@@ -147,3 +147,4 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 - 2026-12-06: Article rewritten warmer, then shortened (~250 words) at owner request. Cover: work/linkedin/Article-cover-AI-craft.png (1920×1080, source article-cover.html).
 
 - 2026-12-06: Owner: this is the FINAL site. trials merged into main; local tag deleted. Remote branch deletion was refused from the session (403), owner deleted them in GitHub (verified: only main remains). `main` = final and live. Future changes: make them on main only after owner approval (no trials branch).
+- 2026-12-07: Owner wants to make social posts by hand. Claude made 6 type-and-shape layout options (no AI images; dashed boxes = owner's photos), 1080×1350: 1 Kiro Republic Day, 2 Kiro Ride it home, 3 Kiro "0.", 4 Suryana Off the chart, 5 Suryana carousel cover, 6 Kesar Lane Diwali. Source work/social/options.html (render.js → out/). Next: owner picks which to build; not on the site.
