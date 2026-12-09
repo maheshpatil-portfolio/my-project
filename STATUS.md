@@ -115,8 +115,8 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 ## Next steps
 (Live check 2026-12-06: no errors, no broken images, no sideways scroll on desktop or phone; all 6 More Work sections filled; Kiro One film embedded.)
 1. Owner rebuilds AI drafts by hand, best first: Kiro One Republic Day, "Ride it home" (still shows placeholder "kiro-one.example"), Suryana "Off the chart"; Suryana deck slides in PowerPoint. Replace files, drop `ai` flags as each becomes his own.
-2. Updated CV PDF (remove UI/UX + Figma) → replace `assets/Mahesh-Patil-Resume.pdf`.
-3. Confirm/replace LinkedIn link (`SITE.socials` in js/data.js).
+2. ~~Updated CV PDF~~ done 2026-12-06.
+3. ~~Confirm LinkedIn link~~ done 2026-12-06 (Typefully confirmed).
 4. Showreel at the top of the home page is empty: owner's 30 s brand film (`work/showreel/PLAN.md`) or reuse the Kiro One film cut-down.
 5. Real past work (Vivo / Coolpad / Genpact) if shareable → More Work.
 6. Remove `inProgress` from a case study once its work is final (all 3 currently show "In progress").
@@ -160,3 +160,4 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 - 2026-12-08: Job hunt: Brandtech+ GenAI Motion Designer (17378) is CLOSED. Now applying to Deloitte "Specialist Deputy Manager-Brand, Marketing & Communication-Graphic Design" (Req 352409, Hyderabad, 2–11 PM shift) via LinkedIn; cover letter written in chat. Owner wants ONE step at a time, short and simple — no long lists or options. Easiest flow: owner pastes job description here → fit check + cover letter → he clicks Apply. Console agent = same job using $100 credit; cannot search LinkedIn.
 - 2026-12-08: Scaffolded TypeScript CLI for the Console agent: work/agents/job-hunter-app (index.ts: sessions.create → events.stream → events.send user.message → prints agent.message; ends on idle non-requires_action; denies tool calls that ask; typed error chain). Typechecks; not run here (no API credentials in this container).
 - 2026-12-09: Owner asked to remove Chai Theory from the live site: removed "Kiosk signage" (chai-theory work-shopfront) from More Work → Retail. Retail now 4 items (Kiro One ×3, Kesar Lane ×1). Chai Theory case study stays a hidden draft. data.js cache-bust ?v=20261209a.
+- 2026-12-09: Live check: all pages OK desktop+phone, no errors/broken images. Pending: 37 "Made with AI" drafts to rebuild (start: Ride it home — has placeholder kiro-one.example), 3 case studies still "In progress", no showreel, no real past work.
