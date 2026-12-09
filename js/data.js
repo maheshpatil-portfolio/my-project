@@ -603,7 +603,6 @@ const CATEGORIES = [
       { src: "assets/images/concepts/kiro-one/ai/work-instore-kit.webp", brand: "Kiro One", title: "In-store kit", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/kiro-one/ai/work-dangler-shelf-strip.webp", brand: "Kiro One", title: "Dangler and shelf strip", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/kesar-lane/ai/work-shop-signage.webp", brand: "Kesar Lane", title: "Shop signage", ai: "ChatGPT", tag: "Made with AI" },
-      { src: "assets/images/concepts/chai-theory/ai/work-shopfront.webp", brand: "Chai Theory", title: "Kiosk signage", ai: "ChatGPT", tag: "Made with AI" },
     ],
     placeholders: [
       "Vivo / Coolpad in-store branding photo",
