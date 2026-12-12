@@ -61,7 +61,6 @@
     ["Tools", (c.tools || []).join(", ")],
   ].filter(([, v]) => v);
 
-  const hasAi = !!(c.thumbAi || (c.hero && c.hero.ai) || (c.sections || []).some((s) => (s.images || []).some((im) => im.ai)));
   main.innerHTML = `
     <article class="cs">
       <header class="section cs-hero">
@@ -74,7 +73,7 @@
       <div class="section cs-info">
         ${meta.length ? `<dl class="cs-meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
         ${c.outcome && !c.inProgress ? `<div class="cs-outcome"><span>Outcome</span><p>${esc(c.outcome)}</p></div>` : ""}
-        ${c.concept ? `<p class="cs-note">Concept project: fictional brand and figures.${hasAi ? " Visuals are AI-assisted (generated, then art-directed, edited and designed by me)." : ""}</p>` : ""}
+        ${c.concept ? `<p class="cs-note">Concept project: fictional brand and figures.</p>` : ""}
       </div>
       ${(c.sections || []).map((s) => `
         <section class="section cs-section">

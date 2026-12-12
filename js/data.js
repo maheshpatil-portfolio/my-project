@@ -311,12 +311,12 @@ const CASE_STUDIES = [
       },
       {
         heading: "Launch film",
-        text: ["Every feature, one film. AI-assisted footage; storyboard, edit, typography and sound direction by me."],
+        text: ["Every feature, one film. Storyboard, edit, typography and sound direction by me."],
         videos: ["https://youtu.be/6AP5FiuG2Ng"],
       },
       {
         heading: "Topical posts",
-        text: ["One idea per occasion, one fixed frame. Concepts by me; these first versions are AI-generated and are being rebuilt by hand."],
+        text: ["One idea per occasion, one fixed frame."],
         layout: "grid",
         images: [
           { src: "assets/images/concepts/kiro-one/ai/social-republic-day.webp", ai: "ChatGPT", tagPos: "tr", alt: "Republic Day post: the scooter headlight drawn as the Ashoka Chakra", caption: "Republic Day" },
@@ -328,7 +328,7 @@ const CASE_STUDIES = [
       },
       {
         heading: "Print & in-store",
-        text: ["The same look from poster to shop floor. AI drafts for now."],
+        text: ["The same look from poster to shop floor."],
         layout: "grid",
         images: [
           { src: "assets/images/concepts/kiro-one/ai/work-launch-poster.webp", ai: "ChatGPT", tagPos: "tr", alt: "Launch poster: the orange scooter with the line The city just got quieter and three specs", caption: "Launch poster" },
@@ -356,9 +356,9 @@ const CASE_STUDIES = [
     thumbAi: true,
     colors: ["#2A1430", "#E8A33D"],
     preview: "",
-    role: "Logo, social design, layout & type (photos AI-generated)",
+    role: "Logo, social design, layout & type",
     year: "2026",
-    tools: ["Illustrator", "Photoshop", "AI image tools (photos)"],
+    tools: ["Illustrator", "Photoshop", "AI image tools"],
     deliverables: ["Key visual", "9-post grid", "8-slide carousel", "6 stories", "Festive flyer & poster", "Pop-up stall dangler", "3 motion reels", "9 ad variants", "WhatsApp & email creatives"],
     outcome: "In progress — a 4-week Diwali campaign: 9-post grid, carousel, 6 stories, 3 motion reels and 9 ad variants from one key visual.",
     decisions: [
@@ -369,7 +369,7 @@ const CASE_STUDIES = [
     sections: [
       {
         heading: "Brand & social",
-        text: ["Logo, layout and type by me. Product photos made with AI."],
+        text: ["Logo, layout and type by me."],
         layout: "grid",
         images: [
           { src: "assets/images/concepts/kesar-lane/campaign/logo.webp", alt: "Kesar Lane logo: a diya flame rising from lotus leaves above a gold serif wordmark on deep plum", caption: "Logo" },
@@ -554,7 +554,7 @@ const PROJECTS = [];
 const CATEGORIES = [
   {
     id: "presentations", title: "Presentation", script: "Design", ratio: "16 / 9",
-    note: "Corporate decks, infographics and report pages. Suryana is a concept brand; visuals are AI-assisted.",
+    note: "Corporate decks, infographics and report pages. Suryana is a concept brand.",
     items: [
       { src: "assets/images/concepts/suryana-renewables/ai/work-deck-cover.webp", brand: "Suryana", title: "Deck cover", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/suryana-renewables/ai/work-deck-revenue.webp", brand: "Suryana", title: "Data slide", ai: "ChatGPT", tag: "Made with AI" },
@@ -564,7 +564,7 @@ const CATEGORIES = [
   },
   {
     id: "social", title: "Social", script: "Media", ratio: "1 / 1", frame: "instagram",
-    note: "Posts, carousels and stories for brands. Kesar Lane, Kiro One and Suryana are concept brands; visuals are AI-assisted.",
+    note: "Posts, carousels and stories for brands. Kesar Lane, Kiro One and Suryana are concept brands.",
     items: [
       { src: "assets/images/concepts/kesar-lane/campaign/post-memory.webp", brand: "Kesar Lane", title: "Scent of a memory" },
       { src: "assets/images/concepts/kesar-lane/campaign/post-gifts.webp", brand: "Kesar Lane", title: "Gifts that glow" },
@@ -586,7 +586,7 @@ const CATEGORIES = [
   },
   {
     id: "print", title: "Print", script: "Media", ratio: "3 / 4",
-    note: "Posters, flyers, brochures and standees. Concept brands; visuals are AI-assisted.",
+    note: "Posters, flyers, brochures and standees. Concept brands.",
     items: [
       { src: "assets/images/concepts/kiro-one/ai/work-launch-poster.webp", brand: "Kiro One", title: "Launch poster", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/kiro-one/ai/work-test-ride-flyer.webp", brand: "Kiro One", title: "Test ride flyer", ai: "ChatGPT", tag: "Made with AI" },
@@ -597,7 +597,7 @@ const CATEGORIES = [
   },
   {
     id: "retail", title: "Retail", script: "Branding", ratio: "4 / 3",
-    note: "In-store branding: danglers, standees, signage and POSM. Concept brands; visuals are AI-assisted.",
+    note: "In-store branding: danglers, standees, signage and POSM. Concept brands.",
     items: [
       { src: "assets/images/concepts/kiro-one/ai/work-showroom.webp", brand: "Kiro One", title: "Showroom branding", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/kiro-one/ai/work-instore-kit.webp", brand: "Kiro One", title: "In-store kit", ai: "ChatGPT", tag: "Made with AI" },
@@ -610,7 +610,7 @@ const CATEGORIES = [
   },
   {
     id: "logos", title: "Logo", script: "Folio", ratio: "1 / 1",
-    note: "Logos and identities, with the idea behind each. Kiro One and Suryana logos are AI-assisted drafts.",
+    note: "Logos and identities, with the idea behind each.",
     items: [
       { src: "assets/images/concepts/kesar-lane/campaign/logo.webp", brand: "Kesar Lane", title: "A diya flame on lotus leaves" },
       { src: "assets/images/concepts/kiro-one/ai/work-logo.webp", brand: "Kiro One", title: "Wordmark with a wheel O", ai: "ChatGPT", tag: "Made with AI" },
@@ -620,7 +620,7 @@ const CATEGORIES = [
   },
   {
     id: "motion", title: "Motion", script: "Graphics", ratio: "16 / 9",
-    note: "Logo reveals, data animation and social promos. AI-assisted.",
+    note: "Logo reveals, data animation and social promos.",
     items: [
       { video: "https://youtu.be/6AP5FiuG2Ng", brand: "Kiro One", title: "Launch film (1:34)", wide: true },
       { video: "assets/videos/kiro-one-logo-reveal.mp4", poster: "assets/videos/kiro-one-logo-reveal.webp", brand: "Kiro One", title: "Logo reveal", ai: "Claude", tag: "Made with AI" },
