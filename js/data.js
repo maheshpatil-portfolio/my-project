@@ -279,10 +279,10 @@ const CASE_STUDIES = [
     inProgress: true,
     summary: "A 360° electric-scooter launch: posters, in-store kit, social and motion.",
     categories: ["graphic", "motion"],
-    thumb: "assets/images/concepts/kiro-one/ai/key-visual.webp",
+    thumb: "assets/images/concepts/kiro-one/ai/key-visual-v2.webp",
     thumbPosition: "right center",
     thumbAi: true,
-    hero: { src: "assets/images/concepts/kiro-one/ai/showroom-kit.webp", ai: "ChatGPT", alt: "Concept of a Kiro One showroom with standee, ceiling danglers, display platform and fascia signage",
+    hero: { src: "assets/images/concepts/kiro-one/ai/showroom-kit-v2.webp", ai: "ChatGPT", alt: "Concept of a Kiro One showroom with standee, ceiling danglers, display platform and fascia signage",
             caption: "In-store kit" },
     colors: ["#0B0F14", "#FF8A00"],
     preview: "",
@@ -305,8 +305,8 @@ const CASE_STUDIES = [
         heading: "Visual direction",
         layout: "grid",
         images: [
-          { src: "assets/images/concepts/kiro-one/ai/key-visual.webp", ai: "ChatGPT", alt: "Mango-orange electric scooter on a wet night-city street", caption: "Key visual" },
-          { src: "assets/images/concepts/kiro-one/ai/poster-series.webp", ai: "ChatGPT", alt: "Three poster layouts with the scooter and blank headline and spec areas", caption: "Poster series" },
+          { src: "assets/images/concepts/kiro-one/ai/key-visual-v2.webp", ai: "ChatGPT", alt: "Mango-orange electric scooter on a wet night-city street", caption: "Key visual" },
+          { src: "assets/images/concepts/kiro-one/ai/poster-series-v2.webp", ai: "ChatGPT", alt: "Three poster layouts with the scooter and blank headline and spec areas", caption: "Poster series" },
         ],
       },
       {
