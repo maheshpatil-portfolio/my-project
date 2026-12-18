@@ -54,6 +54,13 @@
   }
 
   document.title = `${c.title} — ${SITE.name}`;
+  // SEO: per-case description + canonical (Google renders JS).
+  const md = document.querySelector('meta[name="description"]');
+  if (md) md.setAttribute("content", `${c.title}: ${c.summary || ""} Case study by ${SITE.name}, Graphic Designer & Motion Graphic Designer, Hyderabad.`.replace(/\s+/g, " ").trim());
+  const canon = document.createElement("link");
+  canon.rel = "canonical";
+  canon.href = `https://maheshpatil.com/project.html?p=${encodeURIComponent(c.slug)}`;
+  document.head.appendChild(canon);
   const q = preview ? "&preview" : "";
   const next = list.length > 1 ? list[(i + 1) % list.length] : null;
   const meta = [
