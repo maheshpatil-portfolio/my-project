@@ -10,7 +10,7 @@ const SITE = {
   heroScript: "Graphic & Motion",
   tagline: "I build brand systems, campaigns, presentations and motion that stay consistent from the first sketch to the final frame.",
   location: "Hyderabad, India",
-  email: "maheshpatil1@hotmail.com",
+  email: "hello@maheshpatil.com",
   availability: "Open to full-time roles",
 
   // true = show the "+ Add" placeholder boxes in More Work on the normal link (while work is in progress).
@@ -18,7 +18,7 @@ const SITE = {
   showPlaceholders: false,
 
   // Your résumé/CV PDF in assets/. Leave empty ("") to hide the "Download résumé" button.
-  resume: "assets/Mahesh-Patil-Resume.pdf?v=20261218a",
+  resume: "assets/Mahesh-Patil-Resume.pdf?v=20261218b",
 
   // A PDF version of your portfolio (many companies in India ask for one). Leave "" to hide the button.
   portfolioPdf: "",
