@@ -179,3 +179,4 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 - Owner asked for a WhatsApp button and a contact form in the Contact section. He gave his WhatsApp number (stored in the patch as `SITE.whatsapp`).
 - WhatsApp button is LIVE (owner approved 2026-12-18): `SITE.whatsapp` in data.js, `#wa-btn` in index.html, `.wa-btn` in style.css. Cache version `20261218c`.
 - Next: build the contact form (static site, so it needs a form service; owner must create the key himself with his own email).
+- Contact form built with Web3Forms (owner created the public access key himself; messages go to the inbox of his Web3Forms login). Tested locally with a mocked send (validation, success message, 1440 + 390). NOT live yet: `work/whatsapp/contact-form.patch`, preview `work/whatsapp/form-preview.png`. After approval: `git apply`, push, then ask owner to send one real test message (sandbox cannot reach api.web3forms.com).
