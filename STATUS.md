@@ -173,3 +173,9 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 - 2026-12-18: Professional email set up: hello@maheshpatil.com (free Porkbun forwarding to his personal inbox; tested OK). Site contact email (SITE.email) and resume now use hello@maheshpatil.com; resume re-rendered and published (?v=20261218b). Forwarding only receives; replying "as" hello@ needs extra setup later. Do not use the paid "Free Trial" hosted inbox on Porkbun (expires 2027-01-02 on its own).
 - 2026-12-18: SEO for Google Search (owner asked): index description rewritten (role + Hyderabad + 11+ years; removed wrong "in-house" from og text), canonical, JSON-LD Person, per-case description + canonical set in case.js, sitemap.xml (home + 3 case pages), robots.txt. Next: owner adds https://maheshpatil.com to Google Search Console (URL prefix → HTML tag); he pastes the tag here → add to index.html <head> → he clicks Verify → submit sitemap.xml.
 - 2026-12-18: Google Search Console: owner verified maheshpatil.com (Domain property via DNS TXT in Porkbun; keep that record) and submitted https://maheshpatil.com/sitemap.xml. Status showed "Couldn't fetch" right after submitting (normal for new properties; recheck in 1–2 days). Sitemap serves 200 application/xml.
+
+
+## 2026-12-18: WhatsApp button + contact form (in progress)
+- Owner asked for a WhatsApp button and a contact form in the Contact section. He gave his WhatsApp number (stored in the patch as `SITE.whatsapp`).
+- WhatsApp button is built and tested locally (1440 + 390, no errors) but NOT live yet: patch at `work/whatsapp/wa-button.patch`, preview `work/whatsapp/preview.png`. Apply with `git apply work/whatsapp/wa-button.patch` once he approves.
+- Next: after approval publish the button, then build the contact form (static site, so it needs a form service; owner must create the key himself with his own email).
