@@ -1,0 +1,33 @@
+import worker from "./worker.js";
+import { generateKeyPairSync, createSign } from "node:crypto";
+const { publicKey, privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
+const jwk = { ...publicKey.export({ format: "jwk" }), kid: "k1", alg: "RS256", use: "sig" };
+const b = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+const sign = (claims, kid = "k1") => { const h = b({ alg: "RS256", kid }) + "." + b(claims); return h + "." + createSign("RSA-SHA256").update(h).sign(privateKey).toString("base64url"); };
+const now = Math.floor(Date.now() / 1000);
+const good = { aud: "my-dashboard-1263e", iss: "https://securetoken.google.com/my-dashboard-1263e", exp: now + 600, email: "Owner@example.com", email_verified: true };
+let sent = null, apiStatus = 200, apiBody = { stop_reason: "end_turn", content: [{ type: "thinking", thinking: "" }, { type: "text", text: "FIT: Good" }] };
+globalThis.fetch = async (url, init) => {
+  if (String(url).includes("securetoken")) return new Response(JSON.stringify({ keys: [jwk] }));
+  sent = { url, headers: init.headers, body: JSON.parse(init.body) }; return new Response(JSON.stringify(apiBody), { status: apiStatus });
+};
+const env = { ANTHROPIC_API_KEY: "sk-test", OWNER_EMAIL: "owner@example.com" };
+const call = async (token, body = { task: "job", input: "Designer role" }, origin = "https://maheshpatil.com", e = env) => {
+  const r = await worker.fetch(new Request("https://w.example", { method: "POST", headers: { origin, authorization: "Bearer " + token, "content-type": "application/json" }, body: JSON.stringify(body) }), e);
+  return [r.status, await r.json()];
+};
+const show = async (name, p) => console.log(name.padEnd(22), JSON.stringify(await p));
+await show("owner ok", call(sign(good)));
+console.log("  sent model/effort:", sent.body.model, sent.body.output_config.effort, sent.body.fallbacks, sent.headers["anthropic-version"], "| key in header:", sent.headers["x-api-key"] === "sk-test");
+await show("other email", call(sign({ ...good, email: "x@example.com" })));
+await show("expired", call(sign({ ...good, exp: now - 5 })));
+await show("wrong project", call(sign({ ...good, aud: "other" })));
+await show("tampered", call(sign(good).slice(0, -6) + "AAAAAA"));
+await show("no token", call(""));
+await show("wrong origin", call(sign(good), undefined, "https://evil.example"));
+await show("bad task", call(sign(good), { task: "x", input: "y" }));
+await show("no key set", call(sign(good), undefined, undefined, { OWNER_EMAIL: "owner@example.com" }));
+await show("no owner set", call(sign(good), undefined, undefined, { ANTHROPIC_API_KEY: "k" }));
+apiStatus = 401; await show("api 401", call(sign(good)));
+apiStatus = 200; apiBody = { stop_reason: "refusal", content: [] }; await show("refusal", call(sign(good)));
+const o = await worker.fetch(new Request("https://w.example", { method: "OPTIONS" }), env); console.log("options", o.status, o.headers.get("access-control-allow-origin"));
