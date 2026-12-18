@@ -21,7 +21,7 @@
     .band { background: var(--band); color: var(--on-band); border-radius: 20px; padding: 22px; display: grid; gap: 18px; }
     .band-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .band .sub { color: var(--on-band-muted); font-size: .9rem; margin-top: 4px; overflow-wrap: anywhere; }
-    .counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 14px 12px; }
     .count b { display: block; font-size: 1.7rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
     .count b small { font-size: .95rem; font-weight: 500; color: var(--on-band-muted); }
     .count span { font-size: .8rem; color: var(--on-band-muted); }
@@ -88,6 +88,7 @@
       <div><button class="btn" id="import-btn">Import</button></div>
     </section>
     <div id="sections" style="display:grid;gap:28px"></div>
+    <p><button class="ghost" id="setup-toggle" style="color:var(--muted);border-color:var(--line)">Update setup</button></p>
   </div>
 
   <script type="module">
@@ -107,7 +108,8 @@
     const $ = (id) => document.getElementById(id);
     const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
     const say = (t) => { $("msg").textContent = t || ""; };
-    let config = null, items = [], unsub = [];
+    let config = null, items = [], unsub = [], showImport = false;
+    $("setup-toggle").addEventListener("click", () => { showImport = !showImport; render(); if (showImport) $("import").scrollIntoView({ block: "center" }); });
 
     function gate(text, { login = false, out = false, msg = "" } = {}) {
       $("app").hidden = true; $("gate").hidden = false;
@@ -174,7 +176,7 @@
 
     function render() {
       if ($("app").hidden) return;
-      $("import").hidden = !!config;
+      $("import").hidden = !!config && !showImport;
       const box = $("sections"), counts = $("counts");
       if (box.contains(document.activeElement) && document.activeElement.tagName !== "BODY" && box.childElementCount) { paintCounts(); return; }
       box.textContent = "";
@@ -209,7 +211,7 @@
         box.appendChild(sec);
       });
       counts.textContent = "";
-      groups().slice(0, 3).forEach((g) => { const c = el("div", "count"); const b = el("b"); b.id = "c-" + g.id; c.appendChild(b); c.appendChild(el("span", "", g.countLabel || g.title || "")); counts.appendChild(c); });
+      groups().slice(0, 4).forEach((g) => { const c = el("div", "count"); const b = el("b"); b.id = "c-" + g.id; c.appendChild(b); c.appendChild(el("span", "", g.countLabel || g.title || "")); counts.appendChild(c); });
       paintCounts();
     }
 
@@ -230,7 +232,7 @@
       data.items.slice(0, 400).forEach((it) => batch.set(doc(db, "items", String(it.id)), it.data));
       batch.set(doc(db, "meta", "config"), data.config);
       say("");
-      batch.commit().then(() => { $("import-text").value = ""; }).catch(() => say("Could not import. Check your connection and try again."));
+      batch.commit().then(() => { $("import-text").value = ""; showImport = false; render(); window.scrollTo(0, 0); }).catch(() => say("Could not import. Check your connection and try again."));
     });
   </script>
 </body>
