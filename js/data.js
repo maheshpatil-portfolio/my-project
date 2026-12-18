@@ -18,7 +18,7 @@ const SITE = {
   showPlaceholders: false,
 
   // Your résumé/CV PDF in assets/. Leave empty ("") to hide the "Download résumé" button.
-  resume: "assets/Mahesh-Patil-Resume.pdf?v=20261206f",
+  resume: "assets/Mahesh-Patil-Resume.pdf?v=20261218a",
 
   // A PDF version of your portfolio (many companies in India ask for one). Leave "" to hide the button.
   portfolioPdf: "",
