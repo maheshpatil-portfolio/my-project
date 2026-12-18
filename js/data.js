@@ -11,6 +11,8 @@ const SITE = {
   tagline: "I build brand systems, campaigns, presentations and motion that stay consistent from the first sketch to the final frame.",
   location: "Hyderabad, India",
   email: "hello@maheshpatil.com",
+  // WhatsApp number with country code, digits only. Empty = no button.
+  whatsapp: "919986566224",
   availability: "Open to full-time roles",
 
   // true = show the "+ Add" placeholder boxes in More Work on the normal link (while work is in progress).

@@ -177,5 +177,5 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 
 ## 2026-12-18: WhatsApp button + contact form (in progress)
 - Owner asked for a WhatsApp button and a contact form in the Contact section. He gave his WhatsApp number (stored in the patch as `SITE.whatsapp`).
-- WhatsApp button is built and tested locally (1440 + 390, no errors) but NOT live yet: patch at `work/whatsapp/wa-button.patch`, preview `work/whatsapp/preview.png`. Apply with `git apply work/whatsapp/wa-button.patch` once he approves.
-- Next: after approval publish the button, then build the contact form (static site, so it needs a form service; owner must create the key himself with his own email).
+- WhatsApp button is LIVE (owner approved 2026-12-18): `SITE.whatsapp` in data.js, `#wa-btn` in index.html, `.wa-btn` in style.css. Cache version `20261218c`.
+- Next: build the contact form (static site, so it needs a form service; owner must create the key himself with his own email).

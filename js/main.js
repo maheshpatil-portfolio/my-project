@@ -217,6 +217,12 @@
   [["#resume-btn", SITE.resume], ["#resume-btn-2", SITE.resume], ["#pdf-btn", SITE.portfolioPdf], ["#pdf-btn-2", SITE.portfolioPdf]]
     .forEach(([sel, href]) => { if (href) { const el = $(sel); el.href = href; el.hidden = false; } });
 
+  if (SITE.whatsapp) {
+    const wa = $("#wa-btn");
+    wa.href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hi Mahesh, I saw your portfolio.")}`;
+    wa.hidden = false;
+  }
+
   /* ---------- Services, about, tools, contact ---------- */
   $("#services-list").innerHTML = SITE.services.map((s, i) => `
     <article class="service">
