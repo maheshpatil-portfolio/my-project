@@ -180,3 +180,5 @@ Owner works on designs in another chat. Self-contained brief to paste there: `wo
 - WhatsApp button is LIVE (owner approved 2026-12-18): `SITE.whatsapp` in data.js, `#wa-btn` in index.html, `.wa-btn` in style.css. Cache version `20261218c`.
 - Next: build the contact form (static site, so it needs a form service; owner must create the key himself with his own email).
 - Contact form built with Web3Forms (owner created the public access key himself; messages go to the inbox of his Web3Forms login). Tested locally with a mocked send (validation, success message, 1440 + 390). LIVE (owner approved 2026-12-18): `SITE.formKey` in data.js, `#cform` in index.html, `.cform` in style.css, handler in main.js. Cache version `20261218d`. Owner sent a real test message and said it is done (2026-12-18).
+- 2026-12-18: owner declined a QR code on the resume ("click is better"; resume links are already clickable).
+- "Page not found" page built and tested locally (1440 + 390), NOT live yet: `work/404/404.html`, preview `work/404/preview.png`. After approval: copy it to the repo root as `404.html` and push (GitHub Pages serves it for wrong links).
