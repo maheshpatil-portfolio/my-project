@@ -52,12 +52,22 @@
     .btn { font: inherit; font-weight: 700; padding: 10px 18px; border-radius: 99px; border: 0; background: var(--accent); color: #151515; cursor: pointer; }
     .empty { padding: 18px 16px; color: var(--muted); font-size: .9rem; }
     .msg { font-size: .9rem; color: var(--bad); min-height: 1.2em; }
+    #msg:empty { display: none; }
     .gate { min-height: 100vh; display: grid; place-items: center; background: var(--band); color: var(--on-band); padding: 24px 16px; text-align: center; }
     .gate-in { display: grid; gap: 16px; justify-items: center; max-width: 420px; }
     .gate p { color: var(--on-band-muted); }
     .gate .msg { color: #ff9a8f; }
     textarea { width: 100%; min-height: 140px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .8rem; }
-    @media (max-width: 480px) { .count b { font-size: 1.35rem; } h1 { font-size: 1.6rem; } .band { padding: 18px; } }
+    .ai { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 12px; }
+    .ai textarea { min-height: 110px; font-family: inherit; font-size: .9rem; }
+    .ai-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn2 { font: inherit; font-weight: 600; font-size: .9rem; padding: 9px 16px; border-radius: 99px; border: 1px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+    .btn:disabled, .btn2:disabled, .mini:disabled { opacity: .45; cursor: wait; }
+    .mini { font: inherit; font-size: .78rem; font-weight: 600; padding: 5px 10px; border-radius: 99px; border: 1px solid var(--accent); background: none; color: var(--accent-ink); cursor: pointer; white-space: nowrap; }
+    .ai-out { background: var(--band); color: var(--on-band); border-radius: 16px; padding: 18px; display: grid; gap: 12px; }
+    .ai-out .txt { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.6; }
+    .ai-out .sub { color: var(--on-band-muted); font-size: .85rem; }
+    @media (max-width: 480px) { .row.has-ai { flex-wrap: wrap; } .row.has-ai .t { flex: 1 1 100%; } .row.has-ai select { margin-left: auto; } .count b { font-size: 1.35rem; } h1 { font-size: 1.6rem; } .band { padding: 18px; } }
   </style>
 </head>
 <body>
@@ -81,6 +91,23 @@
       <div class="bar" aria-hidden="true"><i id="bar"></i></div>
     </div>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <section id="ai-box">
+      <div class="head"><h2>AI helper</h2><span>About ₹2–4 per click</span></div>
+      <div class="ai">
+        <p class="hint">Paste a job post to check your fit and get a cover letter.</p>
+        <textarea id="ai-job" aria-label="Job post" placeholder="Paste the job post here" maxlength="30000"></textarea>
+        <div class="ai-row">
+          <button class="btn ai-go" id="ai-job-btn" type="button">Check this job</button>
+          <button class="btn2 ai-go" id="ai-plan-btn" type="button">Plan my week</button>
+        </div>
+        <p class="hint">For a video plan, click "Plan video" on any idea in your YouTube list.</p>
+      </div>
+      <div class="ai-out" id="ai-out" hidden>
+        <div class="head"><h2 id="ai-title" style="color:var(--on-band)">Answer</h2><button class="ghost" id="ai-copy" type="button" hidden>Copy</button></div>
+        <p class="sub" id="ai-status" role="status" aria-live="polite"></p>
+        <div class="txt" id="ai-text"></div>
+      </div>
+    </section>
     <section id="import" hidden>
       <h2>Set up your lists</h2>
       <p class="hint">Paste the setup text here, then click Import. You do this only once.</p>
@@ -109,6 +136,39 @@
     const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
     const say = (t) => { $("msg").textContent = t || ""; };
     let config = null, items = [], unsub = [], showImport = false;
+    const HELPER = "https://dashboardhelper.maheshpatil.workers.dev";
+    let aiBusy = false;
+    function aiLock(on) { aiBusy = on; document.querySelectorAll(".ai-go, .mini").forEach((b) => { b.disabled = on; }); }
+    async function ask(task, input, title) {
+      if (aiBusy) return;
+      const out = $("ai-out"), st = $("ai-status"), tx = $("ai-text");
+      out.hidden = false; $("ai-title").textContent = title; tx.textContent = ""; $("ai-copy").hidden = true;
+      st.textContent = "Working on it… this can take up to a minute.";
+      out.scrollIntoView({ behavior: "smooth", block: "start" });
+      aiLock(true);
+      try {
+        const token = await auth.currentUser.getIdToken();
+        const r = await fetch(HELPER, { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + token }, body: JSON.stringify({ task, input }) });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok || !data.text) { st.textContent = data.error || "Something went wrong. Try again."; return; }
+        tx.textContent = data.text; $("ai-copy").hidden = false;
+        st.textContent = data.cut ? "The answer was cut short. Click again for a fresh one." : "";
+      } catch (e) {
+        st.textContent = "Could not reach the helper. Check your connection and try again.";
+      } finally { aiLock(false); }
+    }
+    $("ai-job-btn").addEventListener("click", () => {
+      const v = $("ai-job").value.trim();
+      if (v.length < 40) { $("ai-job").focus(); $("ai-out").hidden = false; $("ai-title").textContent = "Job check"; $("ai-text").textContent = ""; $("ai-copy").hidden = true; $("ai-status").textContent = "Paste the full job post first."; return; }
+      ask("job", v, "Job check");
+    });
+    $("ai-plan-btn").addEventListener("click", () => {
+      const lists = groups().map((g) => ({ list: g.title || g.id, items: items.filter((i) => i.group === g.id).sort((a, b) => (a.order || 0) - (b.order || 0)).map((i) => [i.project, i.title, i.status, i.note].filter(Boolean).join(" | ")) }));
+      ask("plan", JSON.stringify(lists), "Plan for this week");
+    });
+    $("ai-copy").addEventListener("click", () => {
+      navigator.clipboard.writeText($("ai-text").textContent).then(() => { $("ai-copy").textContent = "Copied"; setTimeout(() => { $("ai-copy").textContent = "Copy"; }, 2000); }).catch(() => {});
+    });
     $("setup-toggle").addEventListener("click", () => { showImport = !showImport; render(); if (showImport) $("import").scrollIntoView({ block: "center" }); });
 
     function gate(text, { login = false, out = false, msg = "" } = {}) {
@@ -153,6 +213,12 @@
       if (g.primary === "project" && it.title) t.appendChild(el("small", "", it.title));
       if (it.note) t.appendChild(el("small", "", it.note));
       r.appendChild(t);
+      if (g.id === "video" && !(g.done || []).includes(it.status)) {
+        r.classList.add("has-ai");
+        const v = el("button", "mini", "Plan video"); v.type = "button"; v.disabled = aiBusy;
+        v.addEventListener("click", () => ask("video", it.title || "", "Video plan: " + (it.title || "")));
+        r.appendChild(v);
+      }
       const s = el("select"); s.id = "st-" + it.id; s.setAttribute("aria-label", "Status");
       const opts = [...(g.statuses || [])]; if (!opts.includes(it.status)) opts.push(it.status);
       opts.forEach((o) => { const op = el("option", "", o); op.value = o; op.selected = o === it.status; s.appendChild(op); });
