@@ -223,6 +223,32 @@
     wa.hidden = false;
   }
 
+  /* ---------- Contact form (Web3Forms) ---------- */
+  if (SITE.formKey) {
+    const form = $("#cform"), status = $("#cform-status"), btn = form.querySelector("button");
+    form.hidden = false;
+    const say = (text, kind) => { status.textContent = text; status.dataset.kind = kind || ""; };
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(form));
+      if (d.botcheck) return;
+      if (!d.name.trim() || !d.message.trim() || !/^\S+@\S+\.\S+$/.test(d.email.trim())) { say("Please fill in your name, a valid email and a message.", "err"); return; }
+      btn.disabled = true; say("Sending…");
+      try {
+        const r = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ access_key: SITE.formKey, subject: `Portfolio message from ${d.name.trim()}`, from_name: "maheshpatil.com", name: d.name.trim(), email: d.email.trim(), message: d.message.trim() }),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.success) throw new Error("send failed");
+        form.reset(); say("Thank you. Your message is sent. I'll reply soon.", "ok");
+      } catch (err) {
+        say(`Could not send. Please email ${SITE.email} instead.`, "err");
+      } finally { btn.disabled = false; }
+    });
+  }
+
   /* ---------- Services, about, tools, contact ---------- */
   $("#services-list").innerHTML = SITE.services.map((s, i) => `
     <article class="service">

@@ -13,6 +13,8 @@ const SITE = {
   email: "hello@maheshpatil.com",
   // WhatsApp number with country code, digits only. Empty = no button.
   whatsapp: "919986566224",
+  // Contact form: Web3Forms public access key (messages go to the owner's inbox). Empty = no form.
+  formKey: "57b3d10a-0194-41f7-871b-e9173fa20a7d",
   availability: "Open to full-time roles",
 
   // true = show the "+ Add" placeholder boxes in More Work on the normal link (while work is in progress).
