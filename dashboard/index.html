@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Mahesh Patil</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#ececea; --card:#f7f7f5; --ink:#151515; --muted:#62625e; --line:#d6d6d1; --band:#151515; --on-band:#f2f2f0; --on-band-muted:#a6a6a2; --accent:#e8952f; --accent-ink:#9a5410; --ok:#1f7a45; --ok-bg:#dff1e5; --wait-bg:#fbe9d2; --idle-bg:#e4e4e0; --bad:#a5372c; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.5; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 60px; display: grid; gap: 28px; }
+    h1 { font-size: 1.9rem; font-weight: 800; line-height: 1.1; margin: 0; }
+    h2 { font-size: 1.15rem; font-weight: 700; margin: 0; }
+    p { margin: 0; }
+    .band { background: var(--band); color: var(--on-band); border-radius: 20px; padding: 22px; display: grid; gap: 18px; }
+    .band-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .band .sub { color: var(--on-band-muted); font-size: .9rem; margin-top: 4px; overflow-wrap: anywhere; }
+    .counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .count b { display: block; font-size: 1.7rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .count b small { font-size: .95rem; font-weight: 500; color: var(--on-band-muted); }
+    .count span { font-size: .8rem; color: var(--on-band-muted); }
+    .bar { height: 8px; border-radius: 99px; background: #3a3a38; overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .3s; }
+    section { display: grid; gap: 12px; }
+    .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .head span, .hint { font-size: .85rem; color: var(--muted); }
+    .list { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .group { padding: 10px 16px 6px; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); border-top: 1px solid var(--line); }
+    .group:first-child { border-top: 0; }
+    .row { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line); }
+    .list > .row:first-child { border-top: 0; }
+    .row .t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .row .t small { display: block; color: var(--muted); font-size: .82rem; }
+    .row.is-done .t > span { color: var(--muted); text-decoration: line-through; }
+    select { font: inherit; font-size: .85rem; font-weight: 600; padding: 6px 10px; border-radius: 99px; border: 1px solid transparent; background: var(--idle-bg); color: var(--ink); max-width: 46%; cursor: pointer; }
+    select[data-tone="ok"] { background: var(--ok-bg); color: var(--ok); }
+    select[data-tone="wait"] { background: var(--wait-bg); color: var(--accent-ink); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .del, .ghost { border: 0; background: none; font: inherit; cursor: pointer; border-radius: 8px; }
+    .del { color: var(--muted); font-size: 1.1rem; line-height: 1; padding: 4px 6px; }
+    .del:hover { color: var(--bad); }
+    .ghost { color: var(--on-band-muted); font-size: .85rem; padding: 6px 10px; border: 1px solid #3a3a38; border-radius: 99px; white-space: nowrap; }
+    .add { display: flex; gap: 8px; flex-wrap: wrap; }
+    input, textarea { font: inherit; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+    .add input { flex: 1; min-width: 140px; }
+    .btn { font: inherit; font-weight: 700; padding: 10px 18px; border-radius: 99px; border: 0; background: var(--accent); color: #151515; cursor: pointer; }
+    .empty { padding: 18px 16px; color: var(--muted); font-size: .9rem; }
+    .msg { font-size: .9rem; color: var(--bad); min-height: 1.2em; }
+    .gate { min-height: 100vh; display: grid; place-items: center; background: var(--band); color: var(--on-band); padding: 24px 16px; text-align: center; }
+    .gate-in { display: grid; gap: 16px; justify-items: center; max-width: 420px; }
+    .gate p { color: var(--on-band-muted); }
+    .gate .msg { color: #ff9a8f; }
+    textarea { width: 100%; min-height: 140px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .8rem; }
+    @media (max-width: 480px) { .count b { font-size: 1.35rem; } h1 { font-size: 1.6rem; } .band { padding: 18px; } }
+  </style>
+</head>
+<body>
+  <div class="gate" id="gate">
+    <div class="gate-in">
+      <h1>Dashboard</h1>
+      <p id="gate-text">Checking…</p>
+      <button class="btn" id="login" hidden>Sign in with Google</button>
+      <button class="ghost" id="gate-out" hidden>Sign out</button>
+      <p class="msg" id="gate-msg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="wrap" id="app" hidden>
+    <div class="band">
+      <div class="band-top">
+        <div><h1>Dashboard</h1><p class="sub" id="who"></p></div>
+        <button class="ghost" id="logout">Sign out</button>
+      </div>
+      <div class="counts" id="counts"></div>
+      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    </div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <section id="import" hidden>
+      <h2>Set up your lists</h2>
+      <p class="hint">Paste the setup text here, then click Import. You do this only once.</p>
+      <textarea id="import-text" aria-label="Setup text"></textarea>
+      <div><button class="btn" id="import-btn">Import</button></div>
+    </section>
+    <div id="sections" style="display:grid;gap:28px"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, collection, doc, onSnapshot, updateDoc, addDoc, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const app = initializeApp({
+      apiKey: "AIzaSyDpBKeK2Y6SFwL6k5npKgX9P89pIImlgMQ",
+      authDomain: "my-dashboard-1263e.firebaseapp.com",
+      projectId: "my-dashboard-1263e",
+      storageBucket: "my-dashboard-1263e.firebasestorage.app",
+      messagingSenderId: "109112041693",
+      appId: "1:109112041693:web:a9af17a09f59391f477b34",
+    });
+    const auth = getAuth(app), db = getFirestore(app);
+    const $ = (id) => document.getElementById(id);
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    const say = (t) => { $("msg").textContent = t || ""; };
+    let config = null, items = [], unsub = [];
+
+    function gate(text, { login = false, out = false, msg = "" } = {}) {
+      $("app").hidden = true; $("gate").hidden = false;
+      $("gate-text").textContent = text; $("login").hidden = !login; $("gate-out").hidden = !out; $("gate-msg").textContent = msg;
+    }
+    const stop = () => { unsub.forEach((u) => u()); unsub = []; config = null; items = []; };
+    const denied = () => { stop(); gate("This account has no access.", { out: true }); };
+
+    $("login").addEventListener("click", () => {
+      signInWithPopup(auth, new GoogleAuthProvider()).catch((e) => {
+        if (e && (e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request")) return;
+        $("gate-msg").textContent = e && e.code === "auth/popup-blocked" ? "Your browser blocked the sign-in window. Allow pop-ups for this site and try again." : "Sign-in did not work. Try again.";
+      });
+    });
+    const out = () => signOut(auth);
+    $("logout").addEventListener("click", out); $("gate-out").addEventListener("click", out);
+
+    onAuthStateChanged(auth, (user) => {
+      stop();
+      if (!user) return gate("Private page. Sign in to continue.", { login: true });
+      $("who").textContent = "Signed in as " + (user.email || "");
+      gate("Loading…");
+      unsub.push(onSnapshot(doc(db, "meta", "config"), (snap) => {
+        if (snap.metadata.fromCache && !snap.exists()) return;
+        config = snap.exists() ? snap.data() : null;
+        $("gate").hidden = true; $("app").hidden = false; render();
+      }, denied));
+      unsub.push(onSnapshot(collection(db, "items"), (snap) => {
+        items = snap.docs.map((d) => ({ ...d.data(), id: d.id })); render();
+      }, denied));
+    });
+
+    const groups = () => (config && Array.isArray(config.groups) ? config.groups : []);
+    const tone = (g, s) => ((g.done || []).includes(s) ? "ok" : (g.wait || []).includes(s) ? "wait" : "");
+
+    function row(g, it) {
+      const done = (g.done || []).includes(it.status);
+      const r = el("div", "row" + (done && g.strike ? " is-done" : ""));
+      const t = el("div", "t");
+      t.appendChild(el("span", "", g.primary === "project" ? it.project || "" : it.title || ""));
+      if (g.primary === "project" && it.title) t.appendChild(el("small", "", it.title));
+      if (it.note) t.appendChild(el("small", "", it.note));
+      r.appendChild(t);
+      const s = el("select"); s.id = "st-" + it.id; s.setAttribute("aria-label", "Status");
+      const opts = [...(g.statuses || [])]; if (!opts.includes(it.status)) opts.push(it.status);
+      opts.forEach((o) => { const op = el("option", "", o); op.value = o; op.selected = o === it.status; s.appendChild(op); });
+      s.dataset.tone = tone(g, it.status);
+      s.addEventListener("change", () => {
+        say("");
+        updateDoc(doc(db, "items", it.id), { status: s.value, changedAt: new Date().toISOString() }).then(() => s.blur()).catch(() => say("Could not save. Check your connection and try again."));
+      });
+      r.appendChild(s);
+      if (g.canAdd) {
+        const d = el("button", "del", "×"); d.type = "button"; d.setAttribute("aria-label", "Remove");
+        let armed = false;
+        d.addEventListener("click", () => {
+          if (!armed) { armed = true; d.textContent = "Remove?"; setTimeout(() => { armed = false; d.textContent = "×"; }, 3000); return; }
+          deleteDoc(doc(db, "items", it.id)).catch(() => say("Could not remove. Try again."));
+        });
+        r.appendChild(d);
+      }
+      return r;
+    }
+
+    function render() {
+      if ($("app").hidden) return;
+      $("import").hidden = !!config;
+      const box = $("sections"), counts = $("counts");
+      if (box.contains(document.activeElement) && document.activeElement.tagName !== "BODY" && box.childElementCount) { paintCounts(); return; }
+      box.textContent = "";
+      groups().forEach((g) => {
+        let mine = items.filter((i) => i.group === g.id).sort((a, b) => (a.order || 0) - (b.order || 0));
+        if (g.groupBy === "project") { const seen = [...new Set(mine.map((i) => i.project))]; mine = seen.flatMap((p) => mine.filter((i) => i.project === p)); }
+        const sec = el("section"), head = el("div", "head");
+        head.appendChild(el("h2", "", g.title || g.id)); const hs = el("span"); hs.id = "h-" + g.id; head.appendChild(hs); sec.appendChild(head);
+        if (g.hint) sec.appendChild(el("p", "hint", g.hint));
+        const list = el("div", "list");
+        if (!mine.length) list.appendChild(el("p", "empty", "Nothing here yet."));
+        let last = null;
+        mine.forEach((it) => {
+          if (g.groupBy === "project" && it.project !== last) { last = it.project; list.appendChild(el("div", "group", it.project || "Other")); }
+          list.appendChild(row(g, it));
+        });
+        sec.appendChild(list);
+        if (g.canAdd) {
+          const f = el("form", "add"), fields = g.primary === "project" ? [["project", g.addLabel || "Name"], ["title", g.addLabel2 || "Details"]] : [["title", g.addLabel || "New item"]];
+          const inputs = fields.map(([k, ph]) => { const i = el("input"); i.id = "add-" + g.id + "-" + k; i.placeholder = ph; i.maxLength = 120; i.autocomplete = "off"; i.dataset.k = k; f.appendChild(i); return i; });
+          const b = el("button", "btn", "Add"); b.type = "submit"; f.appendChild(b);
+          f.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const data = { group: g.id, status: (g.statuses || [""])[0], changedAt: new Date().toISOString(), order: mine.reduce((m, i) => Math.max(m, i.order || 0), 0) + 1 };
+            inputs.forEach((i) => { data[i.dataset.k] = i.value.trim(); });
+            if (!data[fields[0][0]]) { inputs[0].focus(); return; }
+            document.activeElement.blur();
+            addDoc(collection(db, "items"), data).catch(() => say("Could not add. Try again."));
+          });
+          sec.appendChild(f);
+        }
+        box.appendChild(sec);
+      });
+      counts.textContent = "";
+      groups().slice(0, 3).forEach((g) => { const c = el("div", "count"); const b = el("b"); b.id = "c-" + g.id; c.appendChild(b); c.appendChild(el("span", "", g.countLabel || g.title || "")); counts.appendChild(c); });
+      paintCounts();
+    }
+
+    function paintCounts() {
+      groups().forEach((g) => {
+        const mine = items.filter((i) => i.group === g.id), n = mine.filter((i) => (g.done || []).includes(i.status)).length;
+        const b = $("c-" + g.id); if (b) { b.textContent = n; b.appendChild(el("small", "", " / " + mine.length)); }
+        const h = $("h-" + g.id); if (h) h.textContent = n + " of " + mine.length;
+        if (g.bar) $("bar").style.width = (mine.length ? Math.round((n / mine.length) * 100) : 0) + "%";
+      });
+    }
+
+    $("import-btn").addEventListener("click", () => {
+      let data;
+      try { data = JSON.parse($("import-text").value); } catch (e) { return say("That text is not complete. Copy the whole block and paste again."); }
+      if (!data || !data.config || !Array.isArray(data.items)) return say("That text is not complete. Copy the whole block and paste again.");
+      const batch = writeBatch(db);
+      data.items.slice(0, 400).forEach((it) => batch.set(doc(db, "items", String(it.id)), it.data));
+      batch.set(doc(db, "meta", "config"), data.config);
+      say("");
+      batch.commit().then(() => { $("import-text").value = ""; }).catch(() => say("Could not import. Check your connection and try again."));
+    });
+  </script>
+</body>
+</html>
