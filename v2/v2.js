@@ -75,8 +75,9 @@
   $("#faq-list").innerHTML = V2.faq.map((f, i) => `<details${i === 0 ? " open" : ""}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
 
   // More work gallery (from CATEGORIES in data.js)
-  const cats = (typeof CATEGORIES !== "undefined" ? CATEGORIES : []).filter((c) => c.items && c.items.length);
-  const MIN = { "16 / 9": "340px", "4 / 3": "290px", "1 / 1": "230px", "3 / 4": "220px" };
+  const ORDER = ["logos", "social"];   // shown first, the rest keep their data.js order
+  const cats = (typeof CATEGORIES !== "undefined" ? CATEGORIES : []).filter((c) => c.items && c.items.length)
+    .map((c, i) => ({ c, r: ORDER.includes(c.id) ? ORDER.indexOf(c.id) : ORDER.length + i })).sort((a, b) => a.r - b.r).map((x) => x.c);
   const ytId = (u) => { const m = String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : ""; };
   let galItems = [];
   $("#gal-tabs").innerHTML = cats.map((c, i) => `<button class="step-tab" role="tab" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-i="${i}">${esc(c.title)}${c.script ? " " + esc(c.script) : ""}</button>`).join("");
@@ -85,9 +86,7 @@
     document.querySelectorAll("#gal-tabs .step-tab").forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; });
     $("#gal-note").textContent = c.note || "";
     const grid = $("#gal-grid");
-    grid.style.setProperty("--min", MIN[c.ratio] || "240px");
-    grid.style.setProperty("--ratio", c.ratio || "1 / 1");
-    grid.classList.toggle("one-col", c.ratio === "16 / 9");
+    grid.classList.toggle("fit", (c.ratio || "1 / 1") !== "1 / 1");   // non-square work sits inside the same square box
     galItems = c.items;
     grid.innerHTML = c.items.map((it, k) => {
       const yt = it.video && ytId(it.video);
@@ -96,8 +95,8 @@
       const img = `<span class="gi-img"><img src="${esc(thumb)}" alt="${esc((it.brand ? it.brand + ": " : "") + (it.title || ""))}" loading="lazy"></span>`;
       const play = it.video ? `<span class="gi-play" aria-hidden="true">▶</span>` : "";
       return yt
-        ? `<a class="gal-item${it.wide ? " wide" : ""}" style="--i:${k}" href="https://youtu.be/${yt}" target="_blank" rel="noopener">${img}${play}${cap}</a>`
-        : `<button class="gal-item${it.wide ? " wide" : ""}" style="--i:${k}" data-k="${k}" type="button">${img}${play}${cap}</button>`;
+        ? `<a class="gal-item" style="--i:${k}" href="https://youtu.be/${yt}" target="_blank" rel="noopener">${img}${play}${cap}</a>`
+        : `<button class="gal-item" style="--i:${k}" data-k="${k}" type="button">${img}${play}${cap}</button>`;
     }).join("");
   }
   $("#gal-tabs").addEventListener("click", (e) => { const b = e.target.closest(".step-tab"); if (b) showCat(+b.dataset.i); });
@@ -106,7 +105,7 @@
     if (c < 0 || !["ArrowRight", "ArrowLeft"].includes(e.key)) return;
     const n = (c + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length; tabs[n].focus(); showCat(n);
   });
-  if (cats.length) showCat(Math.max(0, cats.findIndex((c) => c.id === "social"))); else $("#gallery").hidden = true;
+  if (cats.length) showCat(0); else $("#gallery").hidden = true;
 
   // Lightbox
   const lb = $("#lb"); let lbK = 0, lastFocus = null;
