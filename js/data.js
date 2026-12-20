@@ -636,3 +636,23 @@ const CATEGORIES = [
     placeholders: [],
   },
 ];
+
+// Copy used only by the v2 preview page (/v2/). Everything else on v2 comes from SITE and CASE_STUDIES above.
+const V2 = {
+  heroTitle: ["Design that stays", "on brand,", "everywhere."],   // last line is shown in saffron
+  heroPoints: ["Branding & campaigns", "Presentations & infographics", "Motion graphics", "Social, print & retail"],
+  servicesIntro: "11+ years of in-house design for technology, retail and consumer brands.",
+  photoCard: { title: "One designer from the first sketch to the final frame", text: "Print, social, presentations and motion, all in one consistent look." },
+  process: [
+    { title: "Brief", text: "I start with the goal, the audience, the brand rules and the deadline, and agree what a good result looks like before designing anything.", get: "A clear, agreed brief", tiles: ["Who is it for?", "What must it say?", "Brand rules", "Where will it run?", "Deadline", "What success looks like"] },
+    { title: "Ideas", text: "Quick sketches, references and two or three routes, so we pick a direction together early.", get: "2–3 routes to choose from", tiles: ["Sketches", "Mood references", "Route A", "Route B", "Type & colour", "Feedback"] },
+    { title: "Design", text: "The chosen route becomes one system: key visual, layouts, social, print and presentation formats.", get: "A complete, consistent set", tiles: ["Key visual", "Social posts", "Posters & print", "Presentation slides", "Infographics", "Brand check"] },
+    { title: "Motion & delivery", text: "Motion versions where they help, then print-ready and web-ready files, named and organised for the team.", get: "Final files, ready to use", tiles: ["Motion cut", "Print-ready PDFs", "Web exports", "Source files", "Handover", "Updates"] },
+  ],
+  faq: [
+    { q: "Are you open to new roles?", a: "Yes. I'm open to full-time Graphic Designer and Motion Graphic Designer roles, based in Hyderabad." },
+    { q: "Are the case studies real clients?", a: "Suryana, Kiro One and Kesar Lane are concept brands I created to show my process. The companies in \"Worked with\" are where I have worked." },
+    { q: "Which tools do you use?", a: "Photoshop, Illustrator, InDesign, Premiere Pro and After Effects, plus PowerPoint for presentations and AI tools like ChatGPT, Claude and Google Gemini for concepting." },
+    { q: "Do you use AI in your work?", a: "For ideas and early concepts, yes. Some concept-brand visuals on this site were created with AI tools, and that is marked in the footer." },
+  ],
+};
