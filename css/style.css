@@ -596,3 +596,17 @@ main.deco-main > :not(.sec-deco):not(.sec-path) { position: relative; z-index: 1
 .about-side .tool-group { margin: 1rem 0 .5rem; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #a9a9a4; }
 .about-side h3 + .tool-group { margin-top: .2rem; }
 .footer-note { flex-basis: 100%; margin: 0; font-size: .78rem; opacity: .7; }
+
+/* ---------- Worked-with logos: slow continuous loop ---------- */
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee .brands-list.logos { display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: 0; width: max-content; animation: logo-loop 32s linear infinite; }
+.marquee .brands-list.logos li { flex: none; padding-right: clamp(3rem, 7vw, 6.5rem); }
+.marquee:hover .brands-list.logos { animation-play-state: paused; }
+@keyframes logo-loop { to { transform: translateX(-50%); } }
+@media (max-width: 700px) { .marquee .brands-list.logos { display: flex; animation-duration: 24s; } .marquee .brands-list.logos li { padding-right: 2.6rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee .brands-list.logos { animation: none; width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 1.2rem 1.5rem; }
+  .marquee .brands-list.logos li { padding-right: 0; }
+  .marquee .brands-list.logos li.dup { display: none; }
+}

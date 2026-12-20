@@ -207,9 +207,15 @@
     const logos = SITE.brandLogos || {};
     const allLogos = SITE.brands.every((x) => logos[x]);
     $("#brands-list").classList.toggle("logos", allLogos);
-    $("#brands-list").innerHTML = SITE.brands.map((x) => logos[x]
-      ? `<li><img src="${escapeHtml(logos[x].src)}" alt="${escapeHtml(x)}" title="${escapeHtml(x)}" style="--h:${Number(logos[x].h) || 26}px" loading="lazy"></li>`
-      : `<li>${escapeHtml(x)}</li>`).join("");
+    const brandLi = (x, dup) => logos[x]
+      ? `<li${dup ? ' class="dup" aria-hidden="true"' : ""}><img src="${escapeHtml(logos[x].src)}" alt="${dup ? "" : escapeHtml(x)}" title="${escapeHtml(x)}" style="--h:${Number(logos[x].h) || 26}px" loading="lazy"></li>`
+      : `<li>${escapeHtml(x)}</li>`;
+    // Logos scroll in a slow loop: the list is drawn twice and moved by half its width (CSS).
+    $("#brands-list").innerHTML = SITE.brands.map((x) => brandLi(x)).join("") + (allLogos ? SITE.brands.map((x) => brandLi(x, true)).join("") : "");
+    if (allLogos && !$("#brands-list").parentElement.classList.contains("marquee")) {
+      const view = document.createElement("div"); view.className = "marquee";
+      $("#brands-list").before(view); view.appendChild($("#brands-list"));
+    }
     $("#brands").hidden = false;
   }
 
