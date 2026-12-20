@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 2000"><metadata><?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="XMP Core 6.0.0"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmpMM:DocumentID="xmp.did:cb9f5498-bb58-4572-8043-8c369e6bfb9b" xmpMM:InstanceID="xmp.iid:cb9f5498-bb58-4572-8043-8c369e6bfb9b" dcterms:provenance="https://cai-manifests.adobe.com/manifests/urn-c2pa-e15b8243-bd1f-42b1-95e6-080accb66b76-adobe"> </rdf:Description></rdf:RDF></x:xmpmeta>
+<?xpacket end="w"?></metadata>
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #070707;
+      }
+
+      .cls-2 {
+        fill: #0a0a0a;
+      }
+
+      .cls-3 {
+        fill: #070808;
+      }
+
+      .cls-4 {
+        fill: #fff;
+      }
+
+      .cls-5 {
+        fill: #f36f21;
+      }
+    </style>
+  </defs>
+  <rect class="cls-3" width="2000" height="2000"/>
+  <g>
+    <polygon class="cls-4" points="1510.58 1085.74 1474.88 1085.94 1385.27 989.57 1384.46 1085.94 1338.81 1086.04 1338.6 913.59 1376.7 912.95 1464.09 1007.22 1464.36 913.07 1510.47 913.03 1510.58 1085.74"/>
+    <path class="cls-4" d="M478.5,1085.81l-60.43.21-64.35-68.43c-2.1-2.24-4.21-3.62-8.05-2.98l-.16,71.37-45.5.16v-173s45.48-.03,45.48-.03l.72,73.45,72.03-73.35,58.16.05-82.74,81.87L478.5,1085.81Z"/>
+    <polygon class="cls-4" points="1692.31 1014.89 1608.99 1015.35 1608.8 1046.82 1700 1046.78 1699.98 1086.14 1563.6 1086.23 1563.49 913.09 1699.82 912.96 1699.98 949.43 1608.91 949.57 1608.75 976.72 1692.22 976.68 1692.31 1014.89"/>
+    <rect class="cls-4" x="518.51" y="912.9" width="45" height="173.3"/>
+    <circle class="cls-5" cx="1196.67" cy="1000" r="102.06"/>
+    <circle class="cls-2" cx="1196.62" cy="998.78" r="55.14"/>
+    <path class="cls-4" d="M731.1,1086.26l-45.53-64.51-16.06.15.09,64.04-44.9.06-.05-172.95,88.63.15c15.25.02,29.36,3.39,42.39,10.61,19.65,11.36,27.97,32.66,23.09,55.06-4.32,19.79-21.86,34.74-44.84,38.4l55.14,68.77L731.1,1086.26Z"/>
+    <path class="cls-1" d="M714.81,985.37l-45.02.59.04-36.5,43.74.49c10.58.12,18.22,7.15,18.55,16.89C732.42,976.06,725.98,985.23,714.81,985.37Z"/>
+    <path class="cls-4" d="M957.47,1078.98c-32.05,15.72-70.61,13.86-100.24-4.29-26.98-16.51-42.16-43.68-42.65-73.71-.5-30.83,14.45-59.13,41.41-76.14,34.73-21.91,80-21.06,114.05,2.38,26.66,18.34,40.08,48.67,37.07,80.83C1004.36,1037.43,986.72,1064.62,957.47,1078.98Z"/>
+    <circle class="cls-2" cx="911" cy="997.64" r="51.23"/>
+  </g>
+</svg>

@@ -377,7 +377,7 @@ const CASE_STUDIES = [
         text: ["Logo, layout and type by me."],
         layout: "grid",
         images: [
-          { src: "assets/images/concepts/kesar-lane/campaign/logo.webp", alt: "Kesar Lane logo: a diya flame rising from lotus leaves above a gold serif wordmark on deep plum", caption: "Logo" },
+          { src: "assets/images/concepts/kesar-lane/campaign/logo-v2.webp", alt: "Kesar Lane logo: a diya flame rising from lotus leaves above a gold serif wordmark on deep plum", caption: "Logo" },
           { src: "assets/images/concepts/kesar-lane/campaign/post-memory-v2.webp", alt: "Instagram post: Scent of a memory, a hand lights a red glass candle with the Kesar Lane label on a wooden table, with old books, jasmine and a brass diya", caption: "Scent of a memory" },
           { src: "assets/images/concepts/kesar-lane/campaign/post-gifts-v2.webp", alt: "Instagram post: Gifts that glow, two hands hold a plum gift box with a gold ribbon, with lit diyas and marigolds around", caption: "Gifts that glow" },
           { src: "assets/images/concepts/kesar-lane/campaign/post-calm.webp", alt: "Instagram post: Find your moment of calm, a lit candle with the Kesar Lane label on a dark plum background", caption: "Moment of calm" },
@@ -626,9 +626,9 @@ const CATEGORIES = [
     id: "logos", title: "Logo", script: "Folio", ratio: "1 / 1",
     note: "Logos and identities, with the idea behind each.",
     items: [
-      { src: "assets/images/concepts/kesar-lane/campaign/logo.webp", brand: "Kesar Lane", title: "A diya flame on lotus leaves" },
-      { src: "assets/images/concepts/kiro-one/ai/work-logo.webp", brand: "Kiro One", title: "Wordmark with a wheel O", ai: "ChatGPT", tag: "Made with AI" },
-      { src: "assets/images/concepts/suryana-renewables/ai/work-logo.webp", brand: "Suryana", title: "A rising sun in stripes", ai: "ChatGPT", tag: "Made with AI" },
+      { src: "assets/images/concepts/kesar-lane/campaign/logo-v2.webp", brand: "Kesar Lane", title: "A diya flame on lotus leaves" },
+      { src: "assets/images/concepts/kiro-one/brand/logo.webp", brand: "Kiro One", title: "Wordmark with a wheel O" },
+      { src: "assets/images/concepts/suryana-renewables/brand/logo.webp", brand: "Suryana", title: "A rising sun in stripes", ai: "ChatGPT", tag: "Made with AI" },
     ],
     placeholders: [],
   },
