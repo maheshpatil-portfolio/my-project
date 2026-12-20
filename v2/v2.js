@@ -88,72 +88,127 @@
   }), { rootMargin: "-45% 0px -50% 0px" });
   ["work", "services", "process", "about", "contact"].forEach((id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
 
-  /* ---------- MP particles ---------- */
-  const canvas = $("#mp"), ctx = canvas.getContext("2d"), hero = $(".hero");
+  /* ---------- Scroll particles ----------
+     One fixed layer of small diamonds that change shape as you scroll:
+     hero = pen nib (design), What I do = turning globe, Selected work = play button (motion).
+     The shape follows its section; particles move away from the pointer. */
+  const canvas = $("#fx"), ctx = canvas.getContext("2d");
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const ACCENT = [232, 149, 47], GOLD = [246, 194, 124], LIGHT = [236, 236, 232];
-  let W = 0, H = 0, parts = [], raf = 0, visible = true, started = 0;
+  const COLORS = [[232, 149, 47], [246, 194, 124], [236, 236, 232]];
+  let W = 0, H = 0, N = 0, parts = [], shapes = {}, cur = "nib", raf = 0, lastT = 0, morphAt = 0;
   const mouse = { x: -9999, y: -9999 };
 
+  // Draw a shape in a 400x400 box and pick N random points inside it (unit coords -1..1).
+  function sample(drawFn) {
+    const S = 400, c = document.createElement("canvas"); c.width = c.height = S;
+    const g = c.getContext("2d"); g.translate(S / 2, S / 2); g.scale(S / 2.2, S / 2.2);
+    g.fillStyle = g.strokeStyle = "#fff"; drawFn(g);
+    const d = g.getImageData(0, 0, S, S).data, pts = [];
+    for (let y = 0; y < S; y += 2) for (let x = 0; x < S; x += 2) if (d[(y * S + x) * 4 + 3] > 128) pts.push([(x / S) * 2.2 - 1.1, (y / S) * 2.2 - 1.1]);
+    const out = [];
+    for (let k = 0; k < N; k++) out.push(pts[(Math.random() * pts.length) | 0]);
+    return out;
+  }
+  function makeShapes() {
+    shapes.nib = sample((g) => {
+      g.beginPath();
+      g.moveTo(0, 1); g.lineTo(-0.56, 0.08); g.quadraticCurveTo(-0.66, -0.2, -0.46, -0.46); g.lineTo(-0.32, -0.98);
+      g.lineTo(0.32, -0.98); g.lineTo(0.46, -0.46); g.quadraticCurveTo(0.66, -0.2, 0.56, 0.08); g.closePath(); g.fill();
+      g.globalCompositeOperation = "destination-out";
+      g.beginPath(); g.arc(0, -0.2, 0.13, 0, 6.29); g.fill();
+      g.lineWidth = 0.06; g.beginPath(); g.moveTo(0, -0.1); g.lineTo(0, 0.96); g.stroke();
+      g.fillRect(-0.4, -0.72, 0.8, 0.07);
+    });
+    shapes.play = sample((g) => {
+      g.lineWidth = 0.13; g.beginPath(); g.arc(0, 0, 0.92, 0, 6.29); g.stroke();
+      g.beginPath(); g.moveTo(-0.26, -0.44); g.lineTo(0.5, 0); g.lineTo(-0.26, 0.44); g.closePath(); g.fill();
+    });
+    // Globe: points on a sphere (rotated every frame).
+    const ga = Math.PI * (3 - Math.sqrt(5));
+    shapes.globe = [];
+    for (let k = 0; k < N; k++) { const y = 1 - (k / (N - 1)) * 2, r = Math.sqrt(1 - y * y), t = ga * k; shapes.globe.push([Math.cos(t) * r, y, Math.sin(t) * r]); }
+  }
+
+  // Where each shape sits on screen (follows its section while scrolling).
+  function anchor(name) {
+    const mobile = W < 860;
+    if (name === "nib") { const r = $(".hero-art").getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, s: Math.min(r.width, r.height) * 0.46 }; }
+    if (name === "globe") { const r = $("#services .sec-head").getBoundingClientRect(); return mobile ? { x: W * 0.84, y: r.top + 12, s: 32 } : { x: r.left + r.width * 0.66, y: r.top + r.height * 0.4, s: Math.min(110, W * 0.08) }; }
+    const r = $("#work .sec-head").getBoundingClientRect(); return mobile ? { x: W * 0.85, y: r.top + 22, s: 30 } : { x: r.left + r.width * 0.64, y: r.top + r.height * 0.45, s: Math.min(80, W * 0.06) };
+  }
+  function activeShape() {
+    const mid = H * 0.55, top = (s) => document.querySelector(s).getBoundingClientRect().top;
+    if (top("#about") < mid) return "off";
+    if (top("#work") < mid) return "play";
+    if (top("#services") < mid) return "globe";
+    return "nib";
+  }
+
   function build() {
-    const r = canvas.getBoundingClientRect();
-    if (!r.width) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = r.width; H = r.height;
+    W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const off = document.createElement("canvas");
-    off.width = Math.round(W); off.height = Math.round(H);
-    const o = off.getContext("2d");
-    let size = H * 0.72;
-    o.font = `800 ${size}px Poppins, system-ui, sans-serif`;
-    const tw = o.measureText("MP").width;
-    if (tw > W * 0.9) { size *= (W * 0.9) / tw; o.font = `800 ${size}px Poppins, system-ui, sans-serif`; }
-    o.textAlign = "center"; o.textBaseline = "middle"; o.fillStyle = "#fff";
-    o.fillText("MP", off.width / 2, off.height * 0.53);
-    const data = o.getImageData(0, 0, off.width, off.height).data;
-    const step = Math.max(5, Math.round(size / 30));
-    const old = parts; parts = [];
-    for (let y = 0; y < off.height; y += step) for (let x = 0; x < off.width; x += step) {
-      if (data[(y * off.width + x) * 4 + 3] > 140) {
-        const prev = old[parts.length], k = Math.random();
-        const c = k < 0.55 ? ACCENT : k < 0.8 ? GOLD : LIGHT;
-        parts.push({ hx: x + (Math.random() - 0.5) * step * 0.5, hy: y + (Math.random() - 0.5) * step * 0.5,
-          x: prev ? prev.x : W / 2 + (Math.random() - 0.5) * W * 1.4, y: prev ? prev.y : H / 2 + (Math.random() - 0.5) * H * 1.4,
-          vx: 0, vy: 0, s: step * (0.3 + Math.random() * 0.18), c, a: c === LIGHT ? 0.7 : 0.95, ph: Math.random() * 6.28 });
-      }
+    const n = W < 860 ? 700 : 1300;
+    if (n !== N) {
+      N = n; makeShapes();
+      const a = anchor("nib");
+      parts = shapes.nib.map((p, k) => ({ x: a.x + (Math.random() - 0.5) * W, y: a.y + (Math.random() - 0.5) * H, vx: 0, vy: 0,
+        c: COLORS[k % 7 < 4 ? 0 : k % 7 < 6 ? 1 : 2], sz: 1.6 + Math.random() * 1.7, al: 0, ph: Math.random() * 6.28 }));
     }
-    if (still) { parts.forEach((p) => { p.x = p.hx; p.y = p.hy; }); draw(); return; }
-    started = performance.now();
+    if (still) { stillDraw(); return; }
     if (!raf) raf = requestAnimationFrame(tick);
   }
-  function draw() {
+  function diamond(x, y, s) { ctx.moveTo(x, y - s); ctx.lineTo(x + s, y); ctx.lineTo(x, y + s); ctx.lineTo(x - s, y); }
+  function render() {
     ctx.clearRect(0, 0, W, H);
     for (const p of parts) {
-      ctx.fillStyle = `rgba(${p.c[0]},${p.c[1]},${p.c[2]},${p.a})`;
-      ctx.beginPath(); ctx.moveTo(p.x, p.y - p.s); ctx.lineTo(p.x + p.s, p.y); ctx.lineTo(p.x, p.y + p.s); ctx.lineTo(p.x - p.s, p.y); ctx.fill();
+      if (p.al < 0.02) continue;
+      ctx.fillStyle = `rgba(${p.c[0]},${p.c[1]},${p.c[2]},${(p.c[2] > 200 ? 0.7 : 0.95) * p.al})`;
+      ctx.beginPath(); diamond(p.x, p.y, p.sz); ctx.fill();
     }
+  }
+  function stillDraw() {
+    const a = anchor("nib"); shapes.nib.forEach((t, k) => { const p = parts[k]; p.x = a.x + t[0] * a.s; p.y = a.y + t[1] * a.s; p.al = 1; });
+    render();
   }
   function tick(t) {
     raf = 0;
-    if (!visible) return;
-    const R = Math.max(80, W * 0.16), R2 = R * R, pull = 0.012 + 0.05 * Math.min(1, (t - started) / 1800);
-    for (const p of parts) {
-      const tx = p.hx + Math.sin(t / 1400 + p.ph) * 1.4, ty = p.hy + Math.cos(t / 1700 + p.ph) * 1.4;
-      p.vx += (tx - p.x) * pull; p.vy += (ty - p.y) * pull;
+    const name = activeShape();
+    if (name !== cur) { cur = name; morphAt = t; }
+    const off = name === "off", a = off ? null : anchor(name);
+    const rot = t / 4000, cr = Math.cos(rot), sr = Math.sin(rot), tilt = 0.35, ct = Math.cos(tilt), st = Math.sin(tilt);
+    const settle = Math.min(1, (t - morphAt) / 900), pull = 0.03 + 0.06 * settle;
+    const R = 90, R2 = R * R;
+    for (let k = 0; k < N; k++) {
+      const p = parts[k];
+      let tx, ty, depth = 1;
+      if (off) { tx = p.x + p.vx; ty = p.y + p.vy; p.al += (0 - p.al) * 0.06; }
+      else {
+        if (name === "globe") {
+          const g = shapes.globe[k]; const x1 = g[0] * cr + g[2] * sr, z1 = -g[0] * sr + g[2] * cr; const y1 = g[1] * ct - z1 * st, z2 = g[1] * st + z1 * ct;
+          tx = a.x + x1 * a.s; ty = a.y + y1 * a.s; depth = 0.45 + 0.55 * (z2 + 1) / 2;
+        } else {
+          const s = shapes[name][k]; tx = a.x + s[0] * a.s + Math.sin(t / 1500 + p.ph) * 1.2; ty = a.y + s[1] * a.s + Math.cos(t / 1800 + p.ph) * 1.2;
+        }
+        p.vx += (tx - p.x) * pull; p.vy += (ty - p.y) * pull;
+        p.al += (depth - p.al) * 0.08;
+      }
       const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
-      if (d2 < R2) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 4.5; p.vx += (dx / d) * f; p.vy += (dy / d) * f; }
-      p.vx *= 0.84; p.vy *= 0.84; p.x += p.vx; p.y += p.vy;
+      if (d2 < R2) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 4; p.vx += (dx / d) * f; p.vy += (dy / d) * f; }
+      p.vx *= 0.82; p.vy *= 0.82; p.x += p.vx; p.y += p.vy;
     }
-    draw();
-    raf = requestAnimationFrame(tick);
+    render();
+    if (!document.hidden) raf = requestAnimationFrame(tick);
   }
   if (!still) {
-    hero.addEventListener("pointermove", (e) => { const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
-    hero.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
-    new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(tick); }).observe(hero);
+    window.addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+    document.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && !raf) raf = requestAnimationFrame(tick); });
+  } else {
+    window.addEventListener("scroll", () => requestAnimationFrame(() => { stillDraw(); }), { passive: true });
   }
   let timer = 0;
   window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(build, 150); });
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(build, 200));
+  setTimeout(build, 150);
 })();
