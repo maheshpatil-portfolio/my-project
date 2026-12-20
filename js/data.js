@@ -325,7 +325,7 @@ const CASE_STUDIES = [
         images: [
           { src: "assets/images/concepts/kiro-one/ai/social-republic-day-v2.webp", ai: "ChatGPT", tagPos: "tr", alt: "Republic Day post: the orange scooter on a wet road at sunset, with India Gate and the flag behind and DAY in tricolour", caption: "Republic Day" },
           { src: "assets/images/concepts/kiro-one/ai/social-environment-day-v2.webp", ai: "ChatGPT", tagPos: "tr", alt: "World Environment Day post: a hand holds a charging plug whose cable grows into a plant, with an orange scooter behind", caption: "Environment Day" },
-          { src: "assets/images/concepts/kiro-one/ai/social-diwali.webp", ai: "ChatGPT", tagPos: "tr", alt: "Diwali post: a row of diyas lighting the road behind the scooter", caption: "Diwali" },
+          { src: "assets/images/concepts/kiro-one/ai/social-diwali-v2.webp", ai: "ChatGPT", tagPos: "tr", alt: "Diwali post: a winding row of diyas lights the road for a rider at night, with the line Light up the road home", caption: "Diwali" },
           { src: "assets/images/concepts/kiro-one/ai/social-launch.webp", ai: "ChatGPT", tagPos: "tr", alt: "Launch post: the scooter riding out of a large zero on an orange background", caption: "Launch" },
           { src: "assets/images/concepts/kiro-one/ai/social-ride-it-home-v4.webp", ai: "ChatGPT", tagPos: "tr", alt: "Pop-out post: the scooter rides out of a phone screen, with the lines Book it on your phone and Ride it home", caption: "Ride it home" },
           { src: "assets/images/concepts/kiro-one/ai/social-city-quieter-v2.webp", ai: "ChatGPT", tagPos: "tr", alt: "Launch post: the orange scooter in a sunset city street, with the line The city just got quieter and a bar with 0 emissions, launching 2026 and 120 km range", caption: "City launch" },
@@ -577,7 +577,7 @@ const CATEGORIES = [
       // Kiro One topical posts: complete layouts from ChatGPT, shown as placeholders until the owner's rebuilt versions arrive (then drop ai/tag)
       { src: "assets/images/concepts/kiro-one/ai/social-republic-day-v2.webp", brand: "Kiro One", title: "Republic Day", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/kiro-one/ai/social-environment-day-v2.webp", brand: "Kiro One", title: "Environment Day", ai: "ChatGPT", tag: "Made with AI" },
-      { src: "assets/images/concepts/kiro-one/ai/social-diwali.webp", brand: "Kiro One", title: "Diwali", ai: "ChatGPT", tag: "Made with AI" },
+      { src: "assets/images/concepts/kiro-one/ai/social-diwali-v2.webp", brand: "Kiro One", title: "Diwali", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/kiro-one/ai/social-launch.webp", brand: "Kiro One", title: "Launch", ai: "ChatGPT", tag: "Made with AI" },
       // Pop-out posts: complete ChatGPT layouts, placeholders until the owner's rebuilt versions arrive
       { src: "assets/images/concepts/kiro-one/ai/social-ride-it-home-v4.webp", brand: "Kiro One", title: "Ride it home", ai: "ChatGPT", tag: "Made with AI" },
