@@ -1,0 +1,93 @@
+diff --git a/404.html b/404.html
+index 5d44e2d..bc83e03 100644
+--- a/404.html
++++ b/404.html
+@@ -9,7 +9,7 @@
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+-  <link rel="stylesheet" href="/css/style.css?v=20261218d">
++  <link rel="stylesheet" href="/css/style.css?v=20261220a">
+   <style>
+     body { background: var(--dark); min-height: 100vh; display: flex; flex-direction: column; }
+     .nf { flex: 1; display: grid; place-items: center; padding-top: 7rem; padding-bottom: 4rem; }
+diff --git a/css/style.css b/css/style.css
+index fbc9ea1..1ac8a2e 100644
+--- a/css/style.css
++++ b/css/style.css
+@@ -596,3 +596,17 @@ main.deco-main > :not(.sec-deco):not(.sec-path) { position: relative; z-index: 1
+ .about-side .tool-group { margin: 1rem 0 .5rem; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #a9a9a4; }
+ .about-side h3 + .tool-group { margin-top: .2rem; }
+ .footer-note { flex-basis: 100%; margin: 0; font-size: .78rem; opacity: .7; }
++
++/* ---------- Worked-with logos: slow continuous loop ---------- */
++.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
++.marquee .brands-list.logos { display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: 0; width: max-content; animation: logo-loop 32s linear infinite; }
++.marquee .brands-list.logos li { flex: none; padding-right: clamp(3rem, 7vw, 6.5rem); }
++.marquee:hover .brands-list.logos { animation-play-state: paused; }
++@keyframes logo-loop { to { transform: translateX(-50%); } }
++@media (max-width: 700px) { .marquee .brands-list.logos { display: flex; animation-duration: 24s; } .marquee .brands-list.logos li { padding-right: 2.6rem; } }
++@media (prefers-reduced-motion: reduce) {
++  .marquee { -webkit-mask-image: none; mask-image: none; }
++  .marquee .brands-list.logos { animation: none; width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 1.2rem 1.5rem; }
++  .marquee .brands-list.logos li { padding-right: 0; }
++  .marquee .brands-list.logos li.dup { display: none; }
++}
+diff --git a/index.html b/index.html
+index c2694ee..feefa19 100644
+--- a/index.html
++++ b/index.html
+@@ -19,7 +19,7 @@
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+-  <link rel="stylesheet" href="css/style.css?v=20261218d">
++  <link rel="stylesheet" href="css/style.css?v=20261220a">
+   <script type="application/ld+json">
+   {"@context":"https://schema.org","@type":"Person","name":"Mahesh Patil","url":"https://maheshpatil.com/","jobTitle":"Graphic Designer & Motion Graphic Designer","email":"mailto:hello@maheshpatil.com","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/mahesh-patil-14380896"],"knowsAbout":["Graphic design","Motion graphics","Branding","Social media design","Presentation design","Video editing"]}
+   </script>
+@@ -226,7 +226,7 @@
+   </div>
+ 
+   <script src="js/data.js?v=20261220h"></script>
+-  <script src="js/main.js?v=20261218d"></script>
++  <script src="js/main.js?v=20261220a"></script>
+   <script src="js/viewer.js?v=20261206zo"></script>
+   <script src="js/deco.js?v=20261206zo"></script>
+   <script src="js/anim.js?v=20261206zo"></script>
+diff --git a/js/main.js b/js/main.js
+index e5196d2..f4ef414 100644
+--- a/js/main.js
++++ b/js/main.js
+@@ -207,9 +207,15 @@
+     const logos = SITE.brandLogos || {};
+     const allLogos = SITE.brands.every((x) => logos[x]);
+     $("#brands-list").classList.toggle("logos", allLogos);
+-    $("#brands-list").innerHTML = SITE.brands.map((x) => logos[x]
+-      ? `<li><img src="${escapeHtml(logos[x].src)}" alt="${escapeHtml(x)}" title="${escapeHtml(x)}" style="--h:${Number(logos[x].h) || 26}px" loading="lazy"></li>`
+-      : `<li>${escapeHtml(x)}</li>`).join("");
++    const brandLi = (x, dup) => logos[x]
++      ? `<li${dup ? ' class="dup" aria-hidden="true"' : ""}><img src="${escapeHtml(logos[x].src)}" alt="${dup ? "" : escapeHtml(x)}" title="${escapeHtml(x)}" style="--h:${Number(logos[x].h) || 26}px" loading="lazy"></li>`
++      : `<li>${escapeHtml(x)}</li>`;
++    // Logos scroll in a slow loop: the list is drawn twice and moved by half its width (CSS).
++    $("#brands-list").innerHTML = SITE.brands.map((x) => brandLi(x)).join("") + (allLogos ? SITE.brands.map((x) => brandLi(x, true)).join("") : "");
++    if (allLogos && !$("#brands-list").parentElement.classList.contains("marquee")) {
++      const view = document.createElement("div"); view.className = "marquee";
++      $("#brands-list").before(view); view.appendChild($("#brands-list"));
++    }
+     $("#brands").hidden = false;
+   }
+ 
+diff --git a/project.html b/project.html
+index 3191ac4..270e4ae 100644
+--- a/project.html
++++ b/project.html
+@@ -18,7 +18,7 @@
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+-  <link rel="stylesheet" href="css/style.css?v=20261218d">
++  <link rel="stylesheet" href="css/style.css?v=20261220a">
+ </head>
+ <body class="case-page">
+   <header class="nav">
