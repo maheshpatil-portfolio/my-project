@@ -356,7 +356,7 @@ const CASE_STUDIES = [
     inProgress: true,
     summary: "A Diwali gifting campaign for a home-fragrance brand: social, print and motion.",
     categories: ["graphic", "motion"],
-    thumb: "assets/images/concepts/kesar-lane/campaign/post-memory.webp",
+    thumb: "assets/images/concepts/kesar-lane/campaign/post-memory-v2.webp",
     thumbAi: true,
     colors: ["#2A1430", "#E8A33D"],
     preview: "",
@@ -377,8 +377,8 @@ const CASE_STUDIES = [
         layout: "grid",
         images: [
           { src: "assets/images/concepts/kesar-lane/campaign/logo.webp", alt: "Kesar Lane logo: a diya flame rising from lotus leaves above a gold serif wordmark on deep plum", caption: "Logo" },
-          { src: "assets/images/concepts/kesar-lane/campaign/post-memory.webp", alt: "Instagram post: Scent of a memory, a lit candle in a red glass jar with the Kesar Lane label, warm bokeh lights behind", caption: "Scent of a memory" },
-          { src: "assets/images/concepts/kesar-lane/campaign/post-gifts.webp", alt: "Instagram post: Gifts that glow, a plum gift box with a gold ribbon on a brass plate, with diyas and marigolds", caption: "Gifts that glow" },
+          { src: "assets/images/concepts/kesar-lane/campaign/post-memory-v2.webp", alt: "Instagram post: Scent of a memory, a hand lights a red glass candle with the Kesar Lane label on a wooden table, with old books, jasmine and a brass diya", caption: "Scent of a memory" },
+          { src: "assets/images/concepts/kesar-lane/campaign/post-gifts-v2.webp", alt: "Instagram post: Gifts that glow, two hands hold a plum gift box with a gold ribbon, with lit diyas and marigolds around", caption: "Gifts that glow" },
           { src: "assets/images/concepts/kesar-lane/campaign/post-calm.webp", alt: "Instagram post: Find your moment of calm, a lit candle with the Kesar Lane label on a dark plum background", caption: "Moment of calm" },
         ],
       },
@@ -570,8 +570,8 @@ const CATEGORIES = [
     id: "social", title: "Social", script: "Media", ratio: "1 / 1", frame: "instagram",
     note: "Posts, carousels and stories for brands. Kesar Lane, Kiro One and Suryana are concept brands.",
     items: [
-      { src: "assets/images/concepts/kesar-lane/campaign/post-memory.webp", brand: "Kesar Lane", title: "Scent of a memory" },
-      { src: "assets/images/concepts/kesar-lane/campaign/post-gifts.webp", brand: "Kesar Lane", title: "Gifts that glow" },
+      { src: "assets/images/concepts/kesar-lane/campaign/post-memory-v2.webp", brand: "Kesar Lane", title: "Scent of a memory" },
+      { src: "assets/images/concepts/kesar-lane/campaign/post-gifts-v2.webp", brand: "Kesar Lane", title: "Gifts that glow" },
       { src: "assets/images/concepts/kesar-lane/campaign/post-calm.webp", brand: "Kesar Lane", title: "Moment of calm" },
       // Kiro One topical posts: complete layouts from ChatGPT, shown as placeholders until the owner's rebuilt versions arrive (then drop ai/tag)
       { src: "assets/images/concepts/kiro-one/ai/social-republic-day.webp", brand: "Kiro One", title: "Republic Day", ai: "ChatGPT", tag: "Made with AI" },
@@ -580,7 +580,7 @@ const CATEGORIES = [
       { src: "assets/images/concepts/kiro-one/ai/social-launch.webp", brand: "Kiro One", title: "Launch", ai: "ChatGPT", tag: "Made with AI" },
       // Pop-out posts: complete ChatGPT layouts, placeholders until the owner's rebuilt versions arrive
       { src: "assets/images/concepts/kiro-one/ai/social-ride-it-home-v2.webp", brand: "Kiro One", title: "Ride it home", ai: "ChatGPT", tag: "Made with AI" },
-      { src: "assets/images/concepts/kesar-lane/ai/social-gifts-popout.webp", brand: "Kesar Lane", title: "Gifts out of the box", ai: "ChatGPT", tag: "Made with AI" },
+      { src: "assets/images/concepts/kesar-lane/ai/social-gifts-popout-v2.webp", brand: "Kesar Lane", title: "Gifts out of the box", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/suryana-renewables/ai/social-off-the-chart.webp", brand: "Suryana", title: "Off the chart", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/kesar-lane/ai/social-offer.webp", brand: "Kesar Lane", title: "Diwali sale", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/kesar-lane/ai/social-carousel-cover.webp", brand: "Kesar Lane", title: "Carousel cover", ai: "ChatGPT", tag: "Made with AI" },
