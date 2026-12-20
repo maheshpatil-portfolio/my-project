@@ -584,7 +584,7 @@ const CATEGORIES = [
       { src: "assets/images/concepts/kiro-one/ai/social-city-quieter.webp", brand: "Kiro One", title: "The city just got quieter", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/kesar-lane/ai/social-gifts-popout-v3.webp", brand: "Kesar Lane", title: "Gifts out of the box", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/suryana-renewables/ai/social-off-the-chart.webp", brand: "Suryana", title: "Off the chart", ai: "ChatGPT", tag: "Made with AI" },
-      { src: "assets/images/concepts/kesar-lane/ai/social-offer-v2.webp", brand: "Kesar Lane", title: "Diwali sale", ai: "ChatGPT", tag: "Made with AI" },
+      { src: "assets/images/concepts/kesar-lane/ai/social-offer-v3.webp", brand: "Kesar Lane", title: "Diwali sale", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/kesar-lane/ai/social-carousel-cover.webp", brand: "Kesar Lane", title: "Carousel cover", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/kiro-one/ai/social-story.webp", brand: "Kiro One", title: "Story", fit: "contain", bg: "#0B0F14", ai: "ChatGPT", tag: "Made with AI" },
     ],
