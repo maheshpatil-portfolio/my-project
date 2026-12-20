@@ -591,6 +591,14 @@ const CATEGORIES = [
     placeholders: [],
   },
   {
+    id: "stories", title: "Stories", script: "& Status", ratio: "9 / 16",
+    note: "Instagram stories and WhatsApp status. Kiro One is a concept brand.",
+    items: [
+      { src: "assets/images/concepts/kiro-one/ai/story-120km.webp", brand: "Kiro One", title: "120 km on one charge", ai: "AI tools", tag: "Made with AI" },
+    ],
+    placeholders: [],
+  },
+  {
     id: "print", title: "Print", script: "Media", ratio: "3 / 4",
     note: "Posters, flyers, brochures and standees. Concept brands.",
     items: [

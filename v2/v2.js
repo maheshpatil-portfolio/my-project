@@ -75,7 +75,7 @@
   $("#faq-list").innerHTML = V2.faq.map((f, i) => `<details${i === 0 ? " open" : ""}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
 
   // More work gallery (from CATEGORIES in data.js)
-  const ORDER = ["logos", "social"];   // shown first, the rest keep their data.js order
+  const ORDER = ["logos", "social", "stories"];   // shown first, the rest keep their data.js order
   const cats = (typeof CATEGORIES !== "undefined" ? CATEGORIES : []).filter((c) => c.items && c.items.length)
     .map((c, i) => ({ c, r: ORDER.includes(c.id) ? ORDER.indexOf(c.id) : ORDER.length + i })).sort((a, b) => a.r - b.r).map((x) => x.c);
   const ytId = (u) => { const m = String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : ""; };
