@@ -356,7 +356,7 @@ const CASE_STUDIES = [
     inProgress: true,
     summary: "A Diwali gifting campaign for a home-fragrance brand: social, print and motion.",
     categories: ["graphic", "motion"],
-    thumb: "assets/images/concepts/kesar-lane/campaign/post-memory-v2.webp",
+    thumb: "assets/images/concepts/kesar-lane/campaign/card-cover.webp",
     thumbAi: true,
     colors: ["#2A1430", "#E8A33D"],
     preview: "",
