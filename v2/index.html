@@ -10,7 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="v2.css?v=20261220b">
+  <link rel="stylesheet" href="lenis.css?v=1.1.20">
+  <link rel="stylesheet" href="v2.css?v=20261220c">
 </head>
 <body>
   <canvas id="fx" aria-hidden="true"></canvas>
@@ -19,7 +20,7 @@
     <div class="wrap top-in">
       <a class="logo" href="#main" aria-label="Mahesh Patil, back to top"><span class="logo-mark" aria-hidden="true">MP</span><span data-site="name"></span></a>
       <nav class="nav" aria-label="Main">
-        <a href="#work">Work</a><a href="#services">What I do</a><a href="#process">How I work</a><a href="#about">About</a><a href="#contact">Contact</a>
+        <a href="#work">Work</a><a href="#gallery">More work</a><a href="#services">What I do</a><a href="#about">About</a><a href="#contact">Contact</a>
       </nav>
       <div class="top-cta">
         <a class="btn btn-line btn-sm" id="resume-top" href="#" download>Resume</a>
@@ -28,7 +29,7 @@
       <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
     </div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
-      <a href="#work">Work</a><a href="#services">What I do</a><a href="#process">How I work</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#work">Work</a><a href="#gallery">More work</a><a href="#services">What I do</a><a href="#process">How I work</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
   </header>
 
@@ -81,9 +82,19 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <div><h2>Selected work</h2><p class="muted">Concept brands, built end to end.</p></div>
-          <a class="more" href="/#more-work">More work <span aria-hidden="true">↗</span></a>
+          <a class="more" href="#gallery">More work <span aria-hidden="true">↓</span></a>
         </div>
         <div class="work-grid" id="work-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div><h2>More work</h2><p class="muted" id="gal-note"></p></div>
+          <div class="steps gal-tabs" role="tablist" aria-label="Work categories" id="gal-tabs"></div>
+        </div>
+        <div class="gal-grid" id="gal-grid"></div>
       </div>
     </section>
 
@@ -141,6 +152,14 @@
   </footer>
 
   <script src="../js/data.js?v=20261220i"></script>
-  <script src="v2.js?v=20261220b"></script>
+  <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Work viewer">
+    <button class="lb-close" id="lb-close" aria-label="Close">×</button>
+    <button class="lb-nav lb-prev" id="lb-prev" aria-label="Previous">‹</button>
+    <figure class="lb-fig"><div class="lb-media" id="lb-media"></div><figcaption id="lb-cap"></figcaption></figure>
+    <button class="lb-nav lb-next" id="lb-next" aria-label="Next">›</button>
+  </div>
+
+  <script src="lenis.min.js?v=1.1.20"></script>
+  <script src="v2.js?v=20261220c"></script>
 </body>
 </html>

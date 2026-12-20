@@ -74,6 +74,73 @@
   // FAQ
   $("#faq-list").innerHTML = V2.faq.map((f, i) => `<details${i === 0 ? " open" : ""}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
 
+  // More work gallery (from CATEGORIES in data.js)
+  const cats = (typeof CATEGORIES !== "undefined" ? CATEGORIES : []).filter((c) => c.items && c.items.length);
+  const MIN = { "16 / 9": "340px", "4 / 3": "290px", "1 / 1": "230px", "3 / 4": "220px" };
+  const ytId = (u) => { const m = String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : ""; };
+  let galItems = [];
+  $("#gal-tabs").innerHTML = cats.map((c, i) => `<button class="step-tab" role="tab" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-i="${i}">${esc(c.title)}${c.script ? " " + esc(c.script) : ""}</button>`).join("");
+  function showCat(i) {
+    const c = cats[i];
+    document.querySelectorAll("#gal-tabs .step-tab").forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; });
+    $("#gal-note").textContent = c.note || "";
+    const grid = $("#gal-grid");
+    grid.style.setProperty("--min", MIN[c.ratio] || "240px");
+    grid.style.setProperty("--ratio", c.ratio || "1 / 1");
+    grid.classList.toggle("one-col", c.ratio === "16 / 9");
+    galItems = c.items;
+    grid.innerHTML = c.items.map((it, k) => {
+      const yt = it.video && ytId(it.video);
+      const thumb = yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : up(it.poster || it.src || "");
+      const cap = `<span class="gi-cap"><b>${esc(it.brand || "")}</b>${esc(it.title || "")}</span>`;
+      const img = `<span class="gi-img"><img src="${esc(thumb)}" alt="${esc((it.brand ? it.brand + ": " : "") + (it.title || ""))}" loading="lazy"></span>`;
+      const play = it.video ? `<span class="gi-play" aria-hidden="true">▶</span>` : "";
+      return yt
+        ? `<a class="gal-item${it.wide ? " wide" : ""}" style="--i:${k}" href="https://youtu.be/${yt}" target="_blank" rel="noopener">${img}${play}${cap}</a>`
+        : `<button class="gal-item${it.wide ? " wide" : ""}" style="--i:${k}" data-k="${k}" type="button">${img}${play}${cap}</button>`;
+    }).join("");
+  }
+  $("#gal-tabs").addEventListener("click", (e) => { const b = e.target.closest(".step-tab"); if (b) showCat(+b.dataset.i); });
+  $("#gal-tabs").addEventListener("keydown", (e) => {
+    const tabs = [...document.querySelectorAll("#gal-tabs .step-tab")], c = tabs.indexOf(document.activeElement);
+    if (c < 0 || !["ArrowRight", "ArrowLeft"].includes(e.key)) return;
+    const n = (c + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length; tabs[n].focus(); showCat(n);
+  });
+  if (cats.length) showCat(Math.max(0, cats.findIndex((c) => c.id === "social"))); else $("#gallery").hidden = true;
+
+  // Lightbox
+  const lb = $("#lb"); let lbK = 0, lastFocus = null;
+  const viewable = () => galItems.map((it, k) => ({ it, k })).filter(({ it }) => !(it.video && ytId(it.video)));
+  function lbShow(k) {
+    const list = viewable(), pos = Math.max(0, list.findIndex((x) => x.k === k)), it = list[pos].it; lbK = list[pos].k;
+    $("#lb-media").innerHTML = it.video
+      ? `<video src="${esc(up(it.video))}" ${it.poster ? `poster="${esc(up(it.poster))}"` : ""} controls autoplay playsinline></video>`
+      : `<img src="${esc(up(it.src))}" alt="${esc((it.brand ? it.brand + ": " : "") + (it.title || ""))}">`;
+    $("#lb-cap").textContent = [it.brand, it.title].filter(Boolean).join(" · ");
+    $("#lb-prev").hidden = $("#lb-next").hidden = list.length < 2;
+  }
+  function lbStep(d) { const list = viewable(), pos = list.findIndex((x) => x.k === lbK); lbShow(list[(pos + d + list.length) % list.length].k); }
+  function lbOpen(k) { lastFocus = document.activeElement; lb.hidden = false; lbShow(k); if (window.__lenis) window.__lenis.stop(); document.body.style.overflow = "hidden"; $("#lb-close").focus(); }
+  function lbClose() { lb.hidden = true; $("#lb-media").innerHTML = ""; document.body.style.overflow = ""; if (window.__lenis) window.__lenis.start(); if (lastFocus) lastFocus.focus(); }
+  $("#gal-grid").addEventListener("click", (e) => { const b = e.target.closest("button.gal-item"); if (b) lbOpen(+b.dataset.k); });
+  $("#lb-close").addEventListener("click", lbClose);
+  $("#lb-prev").addEventListener("click", () => lbStep(-1));
+  $("#lb-next").addEventListener("click", () => lbStep(1));
+  lb.addEventListener("click", (e) => { if (e.target === lb) lbClose(); });
+  document.addEventListener("keydown", (e) => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") lbClose(); else if (e.key === "ArrowRight") lbStep(1); else if (e.key === "ArrowLeft") lbStep(-1);
+    else if (e.key === "Tab") { const f = [...lb.querySelectorAll("button:not([hidden]), video")]; if (!f.length) return; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+  });
+
+  // Smooth scrolling (Lenis), skipped for people who prefer less motion
+  if (window.Lenis && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const lenis = new Lenis({ lerp: 0.085, smoothWheel: true, anchors: { offset: -80 } });
+    window.__lenis = lenis;
+    const loop = (t) => { lenis.raf(t); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+
   // Mobile menu
   const mb = $("#menu-btn"), mn = $("#mobile-nav");
   mb.addEventListener("click", () => { const open = mn.hidden; mn.hidden = !open; mb.setAttribute("aria-expanded", open); mb.textContent = open ? "Close" : "Menu"; });
@@ -86,7 +153,7 @@
   const spy = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
   }), { rootMargin: "-45% 0px -50% 0px" });
-  ["work", "services", "process", "about", "contact"].forEach((id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+  ["work", "gallery", "services", "about", "contact"].forEach((id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
 
   /* ---------- Scroll particles ----------
      One fixed layer of small diamonds that change shape as you scroll:
@@ -138,7 +205,7 @@
   }
   function activeShape() {
     const mid = H * 0.55, top = (s) => document.querySelector(s).getBoundingClientRect().top;
-    if (top("#about") < mid) return "off";
+    if (top("#gallery") < mid) return "off";
     if (top("#work") < mid) return "play";
     if (top("#services") < mid) return "globe";
     return "nib";
