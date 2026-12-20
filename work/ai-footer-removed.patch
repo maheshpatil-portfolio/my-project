@@ -1,0 +1,48 @@
+diff --git a/404.html b/404.html
+index 8849f5f..37dd741 100644
+--- a/404.html
++++ b/404.html
+@@ -42,7 +42,6 @@
+     <div class="wrap">
+       <p>© 2026 Mahesh Patil</p>
+       <p>Hyderabad, India</p>
+-      <p class="footer-note">Concept brand visuals created with AI tools.</p>
+     </div>
+   </footer>
+   <script data-goatcounter="https://mahesh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+diff --git a/index.html b/index.html
+index dfed627..c7a58e6 100644
+--- a/index.html
++++ b/index.html
+@@ -206,7 +206,6 @@
+     <div class="wrap">
+       <p>© <span id="year"></span> <span data-site="name"></span></p>
+       <p data-site="location"></p>
+-      <p class="footer-note">Concept brand visuals created with AI tools.</p>
+     </div>
+   </footer>
+ 
+diff --git a/project.html b/project.html
+index e183318..f89bfb5 100644
+--- a/project.html
++++ b/project.html
+@@ -38,7 +38,6 @@
+     <div class="wrap">
+       <p>© <span id="year"></span> <span data-site="name"></span></p>
+       <p data-site="location"></p>
+-      <p class="footer-note">Concept brand visuals created with AI tools.</p>
+     </div>
+   </footer>
+ 
+diff --git a/v2/index.html b/v2/index.html
+index 399d8f6..01f9ab0 100644
+--- a/v2/index.html
++++ b/v2/index.html
+@@ -147,7 +147,6 @@
+     </div>
+     <div class="wrap foot-bottom">
+       <p class="small muted">© <span id="year"></span> <span data-site="name"></span></p>
+-      <p class="small muted">Concept brand visuals created with AI tools.</p>
+     </div>
+   </footer>
+ 
