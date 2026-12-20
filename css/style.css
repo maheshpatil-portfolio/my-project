@@ -611,9 +611,4 @@ main.deco-main > :not(.sec-deco):not(.sec-path) { position: relative; z-index: 1
   .marquee .brands-list.logos li.dup { display: none; }
 }
 
-/* ---------- Hero monogram: MP in particles (desktop only) ---------- */
-.hero > .wrap { position: relative; }
-.hero-mp { position: absolute; right: var(--gutter); width: min(40%, 520px); pointer-events: none; z-index: 1; }
-@media (min-width: 1100px) { .hero-deco .hd-desk { display: none; } }
-@media (max-width: 1099px) { .hero-mp { display: none; } }
 .cat-grid.r-stories { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 260px)); }
