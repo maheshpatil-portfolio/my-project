@@ -574,6 +574,7 @@ const CATEGORIES = [
       { src: "assets/images/concepts/kesar-lane/campaign/post-memory-v2.webp", brand: "Kesar Lane", title: "Scent of a memory" },
       { src: "assets/images/concepts/kesar-lane/campaign/post-gifts-v2.webp", brand: "Kesar Lane", title: "Gifts that glow" },
       { src: "assets/images/concepts/kesar-lane/campaign/post-calm.webp", brand: "Kesar Lane", title: "Moment of calm" },
+      { src: "assets/images/concepts/kesar-lane/ai/social-three-scents.webp", brand: "Kesar Lane", title: "3 scents. 3 moods.", ai: "ChatGPT", tag: "Made with AI" },
       // Kiro One topical posts: complete layouts from ChatGPT, shown as placeholders until the owner's rebuilt versions arrive (then drop ai/tag)
       { src: "assets/images/concepts/kiro-one/ai/social-republic-day-v2.webp", brand: "Kiro One", title: "Republic Day", ai: "ChatGPT", tag: "Made with AI" },
       { src: "assets/images/concepts/kiro-one/ai/social-environment-day-v2.webp", brand: "Kiro One", title: "Environment Day", ai: "ChatGPT", tag: "Made with AI" },
